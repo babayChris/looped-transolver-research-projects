@@ -1,0 +1,52 @@
+{
+  "as_of": "2026-11-28",
+  "status": "planning_estimates_no_training_run",
+  "gpu": "NVIDIA A10G 24GB, compact Darcy pilot",
+  "gpu_hour_usd": 1.2072,
+  "price_source": "https://www.baseten.co/pricing/",
+  "runtime_overhead_fraction": 0.25,
+  "contingency_fraction": 0.20,
+  "model_assumptions": {
+    "width": 64,
+    "heads": 4,
+    "slices": 32,
+    "mlp_ratio": 2,
+    "block_evaluations": 4,
+    "arms": ["U4", "S1x4", "U1"],
+    "input_channels": 3,
+    "output_channels": 1,
+    "parameter_count_method": "Analytic count from pinned upstream shapes; not a PyTorch instantiation."
+  },
+  "stages": [
+    {
+      "id": "C0",
+      "name": "Compact model correctness and throughput profiling",
+      "fixed_gpu_hours": [0.5, 1.5],
+      "note": "GPU time after implementation and environment setup; hardware fit and access unverified."
+    },
+    {
+      "id": "C1",
+      "name": "Compact Darcy screen",
+      "configurations": 3,
+      "seeds": 1,
+      "epochs": 100,
+      "training_cases_budget": 1000,
+      "global_batch_size": 4,
+      "gpus_per_run": 1,
+      "optimizer_update_seconds": [0.05, 0.25],
+      "note": "Unmeasured A10G envelope for four-call width-64 models; shallow control charged conservatively."
+    },
+    {
+      "id": "C2",
+      "name": "Compact Darcy follow-up, conditional",
+      "configurations": 3,
+      "seeds": 3,
+      "epochs": 300,
+      "training_cases_budget": 1000,
+      "global_batch_size": 4,
+      "gpus_per_run": 1,
+      "optimizer_update_seconds": [0.05, 0.25],
+      "note": "Nine fresh runs. Exploratory three-seed evidence, not the original five-seed full-size confirmation."
+    }
+  ]
+}

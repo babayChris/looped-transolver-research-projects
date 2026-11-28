@@ -4,6 +4,8 @@
 
 ## Resource recommendation
 
+For a cheaper first experiment, see the [compact pilot](compact-pilot.md) and [its budget](../budgets/compact-baseten.json). It changes model width, depth, and scope and uses its own A10G timing assumptions. The roughly $20–$100 pilot estimate cannot be substituted for the full study below.
+
 Use one GPU for each small-benchmark training run and run independent seeds in parallel if multiple GPUs are available. Start with roughly 5–15 reference GPU-hours for P0/P1. A useful multi-seed result on the small task requires roughly 45–170 reference GPU-hours cumulatively. Adding aircraft confirmation increases the total to roughly 130–520 reference GPU-hours.
 
 For an owned machine, rental cash spend can be zero while electricity, opportunity cost, and machine occupancy remain. No remote access or hardware availability has been inferred, and no jobs have been scheduled.

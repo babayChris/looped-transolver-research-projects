@@ -2,6 +2,8 @@
 
 **Date:** 2026-11-28. **Status:** Planned. **Audience:** researchers building compact neural PDE surrogates, particularly for CFD. **Hardware:** owner's existing GPUs; inventory pending.
 
+Cost-saving entry point: the [compact pilot](compact-pilot.md) is now the recommended first experiment. It retains matched compact controls and separately budgets a three-seed exploratory follow-up. The larger protocol below remains available for stronger confirmation and cross-task validation.
+
 ## Question and hypothesis
 
 Can a Transolver++ model with shared blocks reduce **total trainable parameters by at least 50%** and achieve **at least 5% lower relative field error** than an untied baseline at comparable training and inference computation?

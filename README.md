@@ -8,6 +8,14 @@ Can repeating shared Transolver++ blocks produce a smaller, more accurate PDE su
 
 ## Recommendation
 
+For the cheapest starting experiment, use the [compact pilot](docs/compact-pilot.md): width 64, four block evaluations, four heads, and 32 slices. The proposed shared model has about **36K parameters**, compared with **117K** for its compact untied control (analytic counts pending implementation). A separate Baseten A10G budget estimates **$20–$100** for screening and a conditional three-seed follow-up, using unmeasured timing assumptions. This is a smaller research scope; comparison against the larger baseline remains future work.
+
+```bash
+python3 scripts/estimate_compute.py --config budgets/compact-baseten.json
+```
+
+The original, larger study is scoped below:
+
 Start with a profiling and screening allocation of roughly **5–15 reference GPU-hours**. If the baseline is correct and sharing looks competitive, expand to **45–170 reference GPU-hours in total** for the small-benchmark confirmation. Confirming transfer to aircraft CFD adds about **90–350 reference GPU-hours**. A million-point volumetric study is a later, substantially larger project.
 
 | Scope | Additional reference GPU-hours | Cumulative reference GPU-hours | What it answers |
@@ -22,6 +30,7 @@ These are **assumption-driven planning ranges**. They include 25% non-training r
 ## Read the writeup
 
 - [Research plan](docs/research-plan.md): evidence, proposed architecture, controls, metrics, and decision rules.
+- [Compact pilot](docs/compact-pilot.md): smaller models and a lower-cost Baseten starting budget.
 - [Compute scope](docs/compute-scope.md): run counts, update-time assumptions, memory, hardware calibration, elapsed time, and optional rental equivalent.
 - [Sources and provenance](docs/sources.md): primary sources, pinned upstream code, discrepancies, and limits of the search.
 - [Editable budget](budgets/scenarios.json) and [calculator](scripts/estimate_compute.py).

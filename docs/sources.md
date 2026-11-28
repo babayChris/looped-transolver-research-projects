@@ -32,6 +32,8 @@ The inspected tree does not contain a complete standard-benchmark training path.
 
 ## Search scope and unverified assumptions
 
+Compact-pilot pricing addendum (2026-11-28): [Baseten training pricing](https://www.baseten.co/pricing/) lists A10G 24GB at $0.02012/minute ($1.2072/hour) and A100 80GB at approximately $4/hour. The separate compact budget uses the A10G rate and an unmeasured timing envelope; neither model fit nor training throughput has been verified. Parameter counts in the compact plan are analytic counts of the pinned source shapes, not instantiated-model measurements.
+
 Searches covered Transolver++, looped/recurrent-depth transformers, self-composing neural operators, Transolver with weight sharing, and the official code's training settings. Representative query strings included `"Transolver++" "looped"`, `"Transolver" "recurrent depth"`, `"Transolver" "weight sharing" recurrent`, and `"Self-composing neural operators"`. Sources were selected for direct relevance, primary provenance, and accessible paper sections or code; no exhaustive database export or screening counts were produced.
 
 This search did not establish whether another work already implements the exact proposed sharing pattern. The plan therefore makes no novelty claim. Neither source existence nor publication status establishes that a finding transfers to our model.
