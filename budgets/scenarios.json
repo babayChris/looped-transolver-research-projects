@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-11-28",
+  "status": "planning_estimates_no_training_run",
+  "gpu": "NVIDIA A100 SXM 80GB",
+  "gpu_hour_usd": 2.19,
+  "price_source": "https://www.runpod.io/pricing",
+  "runtime_overhead_fraction": 0.25,
+  "contingency_fraction": 0.20,
+  "stages": [
+    {
+      "id": "P0",
+      "name": "Correctness and throughput profiling",
+      "fixed_gpu_hours": [2, 4],
+      "note": "Planning allocation; not a hardware measurement. Engineering and download time excluded."
+    },
+    {
+      "id": "P1",
+      "name": "Darcy architecture screen",
+      "configurations": 4,
+      "seeds": 1,
+      "epochs": 100,
+      "training_cases_budget": 1000,
+      "global_batch_size": 4,
+      "gpus_per_run": 1,
+      "optimizer_update_seconds": [0.05, 0.20],
+      "note": "Unmeasured A100 update-time envelope, including input transfer and checkpoint recomputation."
+    },
+    {
+      "id": "P2",
+      "name": "Darcy confirmation",
+      "configurations": 3,
+      "seeds": 5,
+      "epochs": 500,
+      "training_cases_budget": 1000,
+      "global_batch_size": 4,
+      "gpus_per_run": 1,
+      "optimizer_update_seconds": [0.05, 0.20],
+      "note": "Fresh full runs; P1 is not subtracted or reused as confirmatory evidence."
+    },
+    {
+      "id": "P3",
+      "name": "Aircraft CFD confirmation, conditional",
+      "configurations": 3,
+      "seeds": 5,
+      "epochs": 200,
+      "training_cases_budget": 140,
+      "global_batch_size": 1,
+      "gpus_per_run": 1,
+      "optimizer_update_seconds": [0.5, 2.0],
+      "note": "Paper-sized data budget; full dataset and geometry split must be verified first."
+    },
+    {
+      "id": "P4",
+      "name": "Million-point volumetric extension, optional",
+      "configurations": 3,
+      "seeds": 3,
+      "epochs": 200,
+      "training_cases_budget": 190,
+      "global_batch_size": 1,
+      "gpus_per_run": 4,
+      "optimizer_update_seconds": [1.0, 4.0],
+      "note": "Wall seconds per optimizer update across four point-sharded GPUs. Sensitivity scenario, not a calibrated forecast."
+    }
+  ]
+}
