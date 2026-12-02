@@ -1,0 +1,94 @@
+{
+  "scope": "Exploratory validation screen; no test cases evaluated",
+  "arms": {
+    "S1x4": {
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "unique_parameters": 36326,
+      "mean_validation_relative_l2": 0.3409684328113993,
+      "per_seed_validation_relative_l2": [
+        0.3388581052795053,
+        0.3409561712667346,
+        0.34309102188795804
+      ],
+      "mean_training_seconds": 61.24613968265476,
+      "mean_checkpoint_bytes": 155083.0,
+      "mean_optimizer_tensor_bytes": 288684.0,
+      "median_inference_ms": 2.2379580041160807
+    },
+    "U1": {
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "unique_parameters": 36326,
+      "mean_validation_relative_l2": 0.3430940388391415,
+      "per_seed_validation_relative_l2": [
+        0.3452068790793419,
+        0.3409096334129572,
+        0.3431656040251255
+      ],
+      "mean_training_seconds": 23.494599096993625,
+      "mean_checkpoint_bytes": 155083.0,
+      "mean_optimizer_tensor_bytes": 288684.0,
+      "median_inference_ms": 0.8071250049397349
+    },
+    "U4": {
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "unique_parameters": 117461,
+      "mean_validation_relative_l2": 0.33161765822519856,
+      "per_seed_validation_relative_l2": [
+        0.3286679642647505,
+        0.3240768514201045,
+        0.34210815899074076
+      ],
+      "mean_training_seconds": 67.61169651232679,
+      "mean_checkpoint_bytes": 498495.0,
+      "mean_optimizer_tensor_bytes": 938028.0,
+      "median_inference_ms": 2.280959000927396
+    }
+  },
+  "infrastructure_exclusions": 0,
+  "comparisons": {
+    "S1x4_vs_U4": {
+      "relative_improvement": -0.028197456782746766,
+      "exploratory_95_interval": [
+        -0.05843842573287618,
+        -0.002964326522259795
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "validation-selected checkpoints; exploratory, not confirmatory inference",
+      "parameter_reduction": 0.6907399051600105
+    },
+    "U1_vs_U4": {
+      "relative_improvement": -0.03460726631797595,
+      "exploratory_95_interval": [
+        -0.06453828814589596,
+        -0.0037903535433236025
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "validation-selected checkpoints; exploratory, not confirmatory inference",
+      "parameter_reduction": 0.6907399051600105
+    },
+    "S1x4_vs_U1": {
+      "relative_improvement": 0.006195403554472123,
+      "exploratory_95_interval": [
+        -0.002719196021235537,
+        0.019268966240012234
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "validation-selected checkpoints; exploratory, not confirmatory inference"
+    }
+  }
+}

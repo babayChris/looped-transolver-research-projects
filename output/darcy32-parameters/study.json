@@ -1,0 +1,14 @@
+{
+  "output": "runs/darcy32-parameters",
+  "configurations": [
+    "configs/parameters-w64.json",
+    "configs/parameters-w32.json",
+    "configs/parameters-w16.json",
+    "configs/parameters-w8.json",
+    "configs/parameters-w4.json"
+  ],
+  "baseline_width": 64,
+  "tolerance": 0.02,
+  "primary_arm": "S1x4",
+  "protocol": "docs/parameter-reduction-protocol.md"
+}

@@ -1,0 +1,33 @@
+{
+  "data": "data/local-darcy.npz",
+  "output": "runs/parameter-smoke",
+  "arms": [
+    "U4",
+    "S1x4"
+  ],
+  "seeds": [
+    99
+  ],
+  "epochs": 3,
+  "batch_size": 8,
+  "lr": 0.001,
+  "device": "mps",
+  "threads": 4,
+  "eval_seeds": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "stride": 1,
+  "validation_cases": 100,
+  "split_seed": 42,
+  "width": 4,
+  "heads": 4,
+  "slices": 32,
+  "mlp_ratio": 2,
+  "checkpointing": true,
+  "eval_every": 3,
+  "checkpoint_every": 3,
+  "protocol": "docs/parameter-reduction-protocol.md"
+}

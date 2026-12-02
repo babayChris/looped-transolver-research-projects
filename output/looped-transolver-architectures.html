@@ -1,0 +1,203 @@
+<div id="lt-architectures">
+  <style>
+    #lt-architectures { color: var(--foreground); }
+    #lt-architectures .lt-heading { margin-bottom: calc(var(--font-size-base) * .5); }
+    #lt-architectures .lt-control { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--font-size-base) * .5); margin-bottom: var(--font-size-base); }
+    #lt-architectures .lt-buttons { display: flex; flex-wrap: wrap; gap: calc(var(--font-size-base) * .25); }
+    #lt-architectures .lt-row { margin-top: var(--font-size-base); }
+    #lt-architectures .lt-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: calc(var(--font-size-base) * .25); }
+    #lt-architectures .lt-label strong { font-weight: 500; }
+    #lt-architectures .lt-scene { display: block; width: 100%; overflow: visible; }
+    #lt-architectures .lt-scene text { fill: var(--foreground); font-family: inherit; font-size: inherit; }
+    #lt-architectures .lt-scene .lt-secondary { fill: var(--muted-foreground); }
+    #lt-architectures .lt-scene path, #lt-architectures .lt-scene rect, #lt-architectures .lt-scene line { vector-effect: non-scaling-stroke; }
+    #lt-architectures .lt-detail { margin-top: calc(var(--font-size-base) * .5); }
+    #lt-architectures .lt-anatomy { margin-top: var(--font-size-base); }
+    #lt-architectures summary { color: var(--foreground); }
+  </style>
+  <h2 class="lt-heading">Depth and weight sharing</h2>
+  <div class="lt-control" aria-label="Highlighted block application">
+    <span>Block application</span>
+    <div class="lt-buttons">
+      <button type="button" class="btn" aria-pressed="true" data-step="1">1</button>
+      <button type="button" class="btn" aria-pressed="false" data-step="2">2</button>
+      <button type="button" class="btn" aria-pressed="false" data-step="3">3</button>
+      <button type="button" class="btn" aria-pressed="false" data-step="4">4</button>
+    </div>
+  </div>
+  <section class="lt-row" aria-label="Standard untied architecture">
+    <div class="lt-label"><strong>Standard stack · U4</strong><span class="text-small tabular-nums">117,461 parameters · 4 calls</span></div>
+    <svg class="lt-scene" data-arm="U4" role="img" aria-label="Embedding, four different blocks A B C D, then output head"></svg>
+  </section>
+  <section class="lt-row" aria-label="Looped shared architecture">
+    <div class="lt-label"><strong>Looped stack · S1×4</strong><span class="text-small tabular-nums">36,326 parameters · 4 calls</span></div>
+    <svg class="lt-scene" data-arm="S1x4" role="img" aria-label="Embedding, the same block A applied four times, then output head"></svg>
+  </section>
+  <section class="lt-row" aria-label="Shallow untied architecture">
+    <div class="lt-label"><strong>Shallow control · U1</strong><span class="text-small tabular-nums">36,326 parameters · 1 call</span></div>
+    <svg class="lt-scene" data-arm="U1" role="img" aria-label="Embedding, one block A applied once, then output head"></svg>
+  </section>
+  <div class="lt-detail text-small" id="lt-selected" aria-live="polite"></div>
+  <hr>
+  <section aria-label="Compact recurrent representation">
+    <div class="lt-label"><strong>Looped model · stored architecture</strong><span class="text-small">69.1% fewer parameters</span></div>
+    <svg class="lt-scene" id="lt-loop" role="img" aria-label="A single stored block A with a feedback arrow for four applications"></svg>
+  </section>
+  <details class="lt-anatomy">
+    <summary>Inside each Transolver++ block</summary>
+    <svg class="lt-scene" id="lt-inside" role="img" aria-label="Normalize mesh features, recompute learned slices, attend among slices, broadcast to mesh, then residual pointwise MLP"></svg>
+  </details>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('lt-architectures');
+  const svgNS = 'http://www.w3.org/2000/svg';
+  let step = 1;
+  let width = 736;
+  const color = name => `var(--${name})`;
+  const series = id => color(`viz-series-${({ A: 1, B: 2, C: 3, D: 4 })[id] || 1}`);
+  function element(tag, attributes = {}, parent) {
+    const node = document.createElementNS(svgNS, tag);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, String(value)));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+  function text(svg, value, x, y, extra = {}) {
+    const node = element('text', { x, y, 'text-anchor': 'middle', ...extra }, svg);
+    node.textContent = value;
+    return node;
+  }
+  function clear(svg, height) {
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    svg.setAttribute('height', height);
+  }
+  function arrow(svg, points, selected = false) {
+    const stroke = selected ? color('foreground') : color('muted-foreground');
+    element('polyline', { points: points.map(p => p.join(',')).join(' '), fill: 'none', stroke, 'stroke-width': 1.2 }, svg);
+    const [before, end] = points.slice(-2);
+    const angle = Math.atan2(end[1] - before[1], end[0] - before[0]);
+    const size = 5;
+    const arms = [-.6, .6].map(a => [end[0] - Math.cos(angle + a) * size, end[1] - Math.sin(angle + a) * size]);
+    element('polyline', { points: `${arms[0].join(',')} ${end.join(',')} ${arms[1].join(',')}`, fill: 'none', stroke, 'stroke-width': 1.2 }, svg);
+  }
+  function block(svg, identity, x, y, boxWidth, active = false) {
+    const isWeight = /^[A-D]$/.test(identity);
+    const fill = isWeight ? `color-mix(in srgb, ${series(identity)} ${active ? 28 : 10}%, var(--background))` : color('background');
+    element('rect', { x, y, width: boxWidth, height: 38, rx: 2, fill,
+      stroke: active ? color('foreground') : color('border'), 'stroke-width': active ? 1.5 : 1 }, svg);
+    if (isWeight) {
+      const cell = Math.min(6, (boxWidth - 16) / 3);
+      const left = x + (boxWidth - cell * 3) / 2;
+      for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+        element('rect', { x: left + col * cell, y: y + 9 + row * cell,
+          width: cell - 1.5, height: cell - 1.5, fill: series(identity), opacity: (row + col) % 2 ? .35 : .75 }, svg);
+      }
+      text(svg, identity, x + boxWidth / 2, y + 58);
+    } else {
+      text(svg, identity, x + boxWidth / 2, y + 24);
+    }
+  }
+  function drawArm(svg) {
+    clear(svg, 82);
+    const arm = svg.dataset.arm;
+    const gap = width < 460 ? 14 : 26;
+    const boxWidth = Math.min(64, (width - 26 - 5 * gap) / 6);
+    const total = boxWidth * 6 + gap * 5;
+    const start = Math.max(0, (width - total) / 2);
+    const ids = arm === 'U4' ? ['E', 'A', 'B', 'C', 'D', 'H'] : arm === 'S1x4' ? ['E', 'A', 'A', 'A', 'A', 'H'] : ['E', 'A', 'H'];
+    const y = 9;
+    ids.forEach((id, i) => {
+      const x = start + i * (boxWidth + gap);
+      if (i) arrow(svg, [[x - gap + 5, y + 19], [x - 5, y + 19]], i === step && /^[A-D]$/.test(id));
+      block(svg, id, x, y, boxWidth, i === step && /^[A-D]$/.test(id));
+    });
+    text(svg, 'Embed', start + boxWidth / 2, 67, { class: 'lt-secondary' });
+    text(svg, 'Head', start + (ids.length - 1) * (boxWidth + gap) + boxWidth / 2, 67, { class: 'lt-secondary' });
+  }
+  function drawLoop() {
+    const svg = root.querySelector('#lt-loop');
+    clear(svg, 117);
+    const boxWidth = Math.min(64, width / 6);
+    const middle = width / 2 - boxWidth / 2;
+    const left = Math.max(10, middle - Math.min(170, width / 3));
+    const right = Math.min(width - boxWidth - 10, middle + Math.min(170, width / 3));
+    block(svg, 'E', left, 51, boxWidth);
+    block(svg, 'A', middle, 51, boxWidth, true);
+    block(svg, 'H', right, 51, boxWidth);
+    arrow(svg, [[left + boxWidth + 6, 70], [middle - 7, 70]]);
+    arrow(svg, [[middle + boxWidth + 6, 70], [right - 7, 70]]);
+    const lane = Math.min(25, (right - middle - boxWidth) / 2);
+    arrow(svg, [[middle + boxWidth + 3, 59], [middle + boxWidth + lane, 59], [middle + boxWidth + lane, 21], [middle - lane, 21], [middle - lane, 59], [middle - 3, 59]], true);
+    text(svg, '4 applications · same weights', width / 2, 12, { class: 'text-small' });
+    text(svg, 'Embed', left + boxWidth / 2, 109, { class: 'lt-secondary' });
+    text(svg, 'Head', right + boxWidth / 2, 109, { class: 'lt-secondary' });
+  }
+  function mesh(svg, x, y, size) {
+    const d = size / 3;
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      if (c < 3) element('line', { x1: x + c*d, y1: y + r*d, x2: x + (c+1)*d, y2: y + r*d, stroke: color('border') }, svg);
+      if (r < 3) element('line', { x1: x + c*d, y1: y + r*d, x2: x + c*d, y2: y + (r+1)*d, stroke: color('border') }, svg);
+      element('circle', { cx: x + c*d, cy: y + r*d, r: 2, fill: color('viz-series-1') }, svg);
+    }
+  }
+  function drawInside() {
+    const svg = root.querySelector('#lt-inside');
+    const narrow = width < 540;
+    const cols = narrow ? 3 : 5;
+    const height = narrow ? 232 : 128;
+    clear(svg, height);
+    const positions = Array.from({length: 5}, (_, i) => {
+      const row = narrow && i >= 3 ? 1 : 0;
+      const col = row ? 5 - i : i;
+      return { x: (col + .5) * width / cols, y: row ? 142 : 38 };
+    });
+    const names = [['Mesh', 'normalize'], ['Slices', 'recompute'], ['Attention', 'slice tokens'], ['Mesh', 'broadcast'], ['MLP', 'pointwise']];
+    positions.forEach((p, i) => {
+      if (i === 0 || i === 3) mesh(svg, p.x - 18, p.y - 18, 36);
+      else if (i === 1 || i === 2) {
+        const dots = [[-17, -10], [0, 10], [17, -10]];
+        if (i === 2) [[0,1],[1,2],[0,2]].forEach(([a,b]) => element('line', { x1:p.x+dots[a][0], y1:p.y+dots[a][1], x2:p.x+dots[b][0], y2:p.y+dots[b][1], stroke:color('muted-foreground') }, svg));
+        dots.forEach(([x,y]) => element('rect', { x:p.x+x-4, y:p.y+y-4, width:8, height:8, fill:color('viz-series-1') }, svg));
+      } else {
+        [[-16, -10],[-16,0],[-16,10],[16,-15],[16,-5],[16,5],[16,15]].forEach(([x,y]) => element('circle', {cx:p.x+x,cy:p.y+y,r:2.5,fill:color('viz-series-1')},svg));
+        [-10,0,10].forEach(a => [-15,-5,5,15].forEach(b => element('line',{x1:p.x-13,y1:p.y+a,x2:p.x+13,y2:p.y+b,stroke:color('border')},svg)));
+      }
+      text(svg, names[i][0], p.x, p.y + 39);
+      text(svg, names[i][1], p.x, p.y + 57, {class:'lt-secondary text-small'});
+      if (i > 0) {
+        const previous = positions[i-1];
+        if (previous.y !== p.y) arrow(svg, [[previous.x+27,previous.y],[previous.x+width/cols/2-9,previous.y],[previous.x+width/cols/2-9,p.y],[p.x+28,p.y]]);
+        else if (p.x > previous.x) arrow(svg, [[previous.x+27,p.y],[p.x-28,p.y]]);
+        else arrow(svg, [[previous.x-27,p.y],[p.x+28,p.y]]);
+      }
+    });
+    text(svg, 'Residuals around attention + MLP', width/2, height-7, {class:'lt-secondary text-small'});
+  }
+  function draw() {
+    root.querySelectorAll('[data-arm]').forEach(drawArm);
+    drawLoop();
+    drawInside();
+    root.querySelectorAll('[data-step]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.step) === step)));
+    root.querySelector('#lt-selected').textContent = `Call ${step}: U4 uses ${'ABCD'[step-1]} · S1×4 reuses A · U1 ${step === 1 ? 'uses A' : 'has finished'}`;
+  }
+  function restore(saved) {
+    const proposed = saved?.modelContent?.application;
+    step = Number.isInteger(proposed) && proposed >= 1 && proposed <= 4 ? proposed : 1;
+    draw();
+  }
+  root.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+    step = Number(button.dataset.step);
+    draw();
+    if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{application:step},privateContent:null}).catch(() => {});
+  }));
+  new ResizeObserver(entries => {
+    const next = Math.floor(entries[0].contentRect.width);
+    if (next > 0 && next !== width) { width = next; draw(); }
+  }).observe(root);
+  window.addEventListener('openai:set_globals', event => {
+    if (event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>

@@ -1,0 +1,30 @@
+{
+  "status": "post hoc diagnostic; not used for checkpoint selection",
+  "training_mean_validation_relative_l2": 0.23224632441997528,
+  "per_case": [
+    0.22315159440040588,
+    0.2079515904188156,
+    0.18735644221305847,
+    0.2074238657951355,
+    0.2289554923772812,
+    0.20299077033996582,
+    0.2053779661655426,
+    0.23419655859470367,
+    0.22844259440898895,
+    0.32278361916542053,
+    0.2617606818675995,
+    0.24229629337787628,
+    0.24663272500038147,
+    0.20708481967449188,
+    0.2225167602300644,
+    0.28701967000961304
+  ],
+  "infrastructure_exclusions": 0,
+  "completed_trials": 9,
+  "optimizer_updates_per_trial": 240,
+  "all_arms_improved_on_initial_validation": true,
+  "total_training_seconds": 53.364230620500166,
+  "total_timed_trial_wall_seconds": 71.10952816781355,
+  "protocol_sha256": "ccad69f75c0592fe81bfa025fd470a42a7f015bdaa02a84db88bf0e2fc721cf4",
+  "config_sha256": "0ec8aace6a4c736bfd545e66297dc4dd67336e82cd9fae6d9c5f0551a3e98864"
+}

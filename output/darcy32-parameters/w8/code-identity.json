@@ -1,0 +1,16 @@
+{
+  "git_revision": "38b983e9e7c5369675b156a023fce1c27cda53b8",
+  "dirty": true,
+  "upstream_revision": "d5a23bc734a0ebac56384cf72049a26af9673452",
+  "source_sha256": {
+    "looped_transolver/__init__.py": "aec5b3b5eff43ea49cfc68f4fa8f6427aeada66f5c3cd69cc846343351993056",
+    "looped_transolver/__main__.py": "f91c4ca53a88e177f0e28034eb6c73d1dfb73729b3605f9883b193e223e3732d",
+    "looped_transolver/data.py": "7f03ce778dec4bcd5ed6e90bc26e708dddf9b6d95beff7121d09437a9529a312",
+    "looped_transolver/experiment.py": "9367b5528155b2e0ef43307f9b5ff8e20f7916d2b0ab292887b09c7301a74af2",
+    "looped_transolver/heldout.py": "5da0a20d7c3b3be00c3a6e8124bea7b6b2bb2cf1dfbec4869c839a19eeb9b644",
+    "looped_transolver/model.py": "8817b65349d908ef914f963c8897b70a2323426d12614842231b88fd4e997b99",
+    "looped_transolver/width_study.py": "491f7271ad6758f855ed23e85c1def8fcd3dfc0bc47aea5f00b3d190af6b0216",
+    "pyproject.toml": "a480a8a1b17a19fba04661d3ff9aa42d8c9e2e418b363d2464889286852a0c20",
+    "uv.lock": "4bd30e7ab2063ec20657084a23035267da4976902dd1ddd9370bbe537681713b"
+  }
+}

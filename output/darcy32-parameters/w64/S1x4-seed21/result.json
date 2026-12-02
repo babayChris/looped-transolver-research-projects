@@ -1,0 +1,30 @@
+{
+  "arm": "S1x4",
+  "seed": 21,
+  "best_epoch": 5,
+  "validation_relative_l2": 0.3409561712667346,
+  "initial_validation_relative_l2": 0.4755371363461018,
+  "unique_parameters": 36326,
+  "checkpoint_bytes": 155083,
+  "optimizer_tensor_bytes": 288684,
+  "training_seconds": 63.02574096400349,
+  "wall_seconds": 66.5007949589999,
+  "optimizer_updates": 1920,
+  "median_update_ms": 31.574249998811865,
+  "latency": {
+    "batch_size": 1,
+    "points": 1024,
+    "repeats": 15,
+    "warmup": 3,
+    "median_ms": 2.2379580041160807,
+    "p10_ms": 2.19544959400082,
+    "p90_ms": 2.333433597232215,
+    "scope": "one stochastic forward; excludes host-to-device transfer"
+  },
+  "memory": {
+    "peak_allocated_bytes": null,
+    "peak_reserved_bytes": null,
+    "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+    "current_allocated_bytes": 828416
+  }
+}

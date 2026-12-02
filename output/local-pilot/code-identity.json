@@ -1,0 +1,14 @@
+{
+  "git_revision": "38b983e9e7c5369675b156a023fce1c27cda53b8",
+  "dirty": true,
+  "upstream_revision": "d5a23bc734a0ebac56384cf72049a26af9673452",
+  "source_sha256": {
+    "looped_transolver/__init__.py": "aec5b3b5eff43ea49cfc68f4fa8f6427aeada66f5c3cd69cc846343351993056",
+    "looped_transolver/__main__.py": "f91c4ca53a88e177f0e28034eb6c73d1dfb73729b3605f9883b193e223e3732d",
+    "looped_transolver/data.py": "93cc4ecebf605472dae44691ed274b16942c18d1d86c80b00924ebf58e39b1f6",
+    "looped_transolver/experiment.py": "4b6fd0ec46a0bc8f14abd311d602cd7516b8c206c6c72617a7121e208f00f444",
+    "looped_transolver/model.py": "6ea7cfe4f2d00f1851a48f993c4e7de1eee92804323a1bfe3af44845e20c153e",
+    "pyproject.toml": "a480a8a1b17a19fba04661d3ff9aa42d8c9e2e418b363d2464889286852a0c20",
+    "uv.lock": "4bd30e7ab2063ec20657084a23035267da4976902dd1ddd9370bbe537681713b"
+  }
+}

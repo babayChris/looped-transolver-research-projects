@@ -2,6 +2,11 @@
 
 **Date:** 2026-11-28. **Status:** Planned. **Audience:** researchers building compact neural PDE surrogates, particularly for CFD. **Hardware:** owner's existing GPUs; inventory pending.
 
+**Implementation update (2026-11-30):** a single-device model, Darcy adapter,
+training/evaluation CLI, and correctness checks are implemented. The separate
+[local feasibility pilot](local-pilot-protocol.md) uses generated 17×17 data on
+the owner's Mac. All benchmark stages in this document remain Planned.
+
 Cost-saving entry point: the [compact pilot](compact-pilot.md) is now the recommended first experiment. It retains matched compact controls and separately budgets a three-seed exploratory follow-up. The larger protocol below remains available for stronger confirmation and cross-task validation.
 
 ## Question and hypothesis
@@ -50,7 +55,7 @@ The upstream final block also contains the output projection. Factor that projec
 
 ## Baselines and experiment sequence
 
-Every row below is **Planned**. Pin the implementation revision, dependencies, dataset checksums, split, and exact configuration before training. The source code is pinned to `thuml/Transolver_plus@d5a23bc734a0ebac56384cf72049a26af9673452`; the modified implementation does not exist yet.
+Every row below is **Planned**. Pin the implementation revision, dependencies, dataset checksums, split, and exact configuration before training. The source code is pinned to `thuml/Transolver_plus@d5a23bc734a0ebac56384cf72049a26af9673452`; the single-device implementation now lives in `looped_transolver/`, with source hashes and snapshots saved by each run.
 
 | Stage | Control and intervention | Runs and budget | Decision |
 |---|---|---|---|
@@ -99,4 +104,4 @@ P0–P2 test one steady-state operator-learning task. P3 adds a CFD task; it doe
 
 Before P0: implement the model refactor and shared cycles, a Darcy data adapter, source-faithful training and evaluation, a reliable CLI, and logging. Audit the released evaluation default, scheduler step accounting, single-case split example, and batch-one custom loader. Rough staffing allowance: 2–4 focused engineering days for a first working small-benchmark prototype, subject to environment and data access; this is a planning judgment and is excluded from GPU-hours.
 
-The current deliverable is the plan and calculator. There are no measured learning curves, accuracy results, GPU benchmarks, or completed experiment records. AI-assisted source inspection and drafting were used; claims remain bounded by the linked source sections.
+The original deliverable was the plan and calculator. The 2026-11-30 implementation adds a separately tracked local feasibility pilot; it does not complete any benchmark stage in this table. AI-assisted source inspection, drafting, implementation, and checks were used; claims remain bounded by their evidence.

@@ -1,0 +1,197 @@
+[
+  {
+    "data": "data/neuraloperator/darcy_train_32.pt",
+    "output": "runs/darcy32-parameters/w64",
+    "arms": [
+      "U1",
+      "S1x4",
+      "U4"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 0.001,
+    "device": "mps",
+    "threads": 4,
+    "eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "stride": 1,
+    "validation_cases": 100,
+    "split_seed": 42,
+    "width": 64,
+    "heads": 4,
+    "slices": 32,
+    "mlp_ratio": 2,
+    "checkpointing": true,
+    "train_cases": 384,
+    "eval_every": 5,
+    "checkpoint_every": 10,
+    "protocol": "docs/parameter-reduction-protocol.md",
+    "test_start": 200,
+    "test_cases": 200
+  },
+  {
+    "data": "data/neuraloperator/darcy_train_32.pt",
+    "output": "runs/darcy32-parameters/w32",
+    "arms": [
+      "U1",
+      "S1x4",
+      "U4"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 0.001,
+    "device": "mps",
+    "threads": 4,
+    "eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "stride": 1,
+    "validation_cases": 100,
+    "split_seed": 42,
+    "width": 32,
+    "heads": 4,
+    "slices": 32,
+    "mlp_ratio": 2,
+    "checkpointing": true,
+    "train_cases": 384,
+    "eval_every": 5,
+    "checkpoint_every": 10,
+    "protocol": "docs/parameter-reduction-protocol.md",
+    "test_start": 200,
+    "test_cases": 200
+  },
+  {
+    "data": "data/neuraloperator/darcy_train_32.pt",
+    "output": "runs/darcy32-parameters/w16",
+    "arms": [
+      "U1",
+      "S1x4",
+      "U4"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 0.001,
+    "device": "mps",
+    "threads": 4,
+    "eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "stride": 1,
+    "validation_cases": 100,
+    "split_seed": 42,
+    "width": 16,
+    "heads": 4,
+    "slices": 32,
+    "mlp_ratio": 2,
+    "checkpointing": true,
+    "train_cases": 384,
+    "eval_every": 5,
+    "checkpoint_every": 10,
+    "protocol": "docs/parameter-reduction-protocol.md",
+    "test_start": 200,
+    "test_cases": 200
+  },
+  {
+    "data": "data/neuraloperator/darcy_train_32.pt",
+    "output": "runs/darcy32-parameters/w8",
+    "arms": [
+      "U1",
+      "S1x4",
+      "U4"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 0.001,
+    "device": "mps",
+    "threads": 4,
+    "eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "stride": 1,
+    "validation_cases": 100,
+    "split_seed": 42,
+    "width": 8,
+    "heads": 4,
+    "slices": 32,
+    "mlp_ratio": 2,
+    "checkpointing": true,
+    "train_cases": 384,
+    "eval_every": 5,
+    "checkpoint_every": 10,
+    "protocol": "docs/parameter-reduction-protocol.md",
+    "test_start": 200,
+    "test_cases": 200
+  },
+  {
+    "data": "data/neuraloperator/darcy_train_32.pt",
+    "output": "runs/darcy32-parameters/w4",
+    "arms": [
+      "U1",
+      "S1x4",
+      "U4"
+    ],
+    "seeds": [
+      20,
+      21,
+      22
+    ],
+    "epochs": 40,
+    "batch_size": 8,
+    "lr": 0.001,
+    "device": "mps",
+    "threads": 4,
+    "eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "stride": 1,
+    "validation_cases": 100,
+    "split_seed": 42,
+    "width": 4,
+    "heads": 4,
+    "slices": 32,
+    "mlp_ratio": 2,
+    "checkpointing": true,
+    "train_cases": 384,
+    "eval_every": 5,
+    "checkpoint_every": 10,
+    "protocol": "docs/parameter-reduction-protocol.md",
+    "test_start": 200,
+    "test_cases": 200
+  }
+]

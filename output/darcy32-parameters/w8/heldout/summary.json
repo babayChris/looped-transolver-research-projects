@@ -1,0 +1,70 @@
+{
+  "scope": "Held-out archive-unit relative L2; three training seeds; intervals exploratory",
+  "seeds": [
+    20,
+    21,
+    22
+  ],
+  "cases": 200,
+  "arms": {
+    "U1": {
+      "mean_test_relative_l2": 0.3600100431467096,
+      "per_seed": [
+        0.3630424293503165,
+        0.35861714810132983,
+        0.3583705519884825
+      ]
+    },
+    "S1x4": {
+      "mean_test_relative_l2": 0.3525921763541798,
+      "per_seed": [
+        0.3535571529529989,
+        0.3514600026421249,
+        0.3527593734674156
+      ]
+    },
+    "U4": {
+      "mean_test_relative_l2": 0.3523239457048476,
+      "per_seed": [
+        0.354039666634053,
+        0.35136748358607295,
+        0.35156468689441683
+      ]
+    }
+  },
+  "comparisons": {
+    "S1x4_vs_U1": {
+      "relative_improvement": 0.02060461071500419,
+      "exploratory_95_interval": [
+        0.007409462191628319,
+        0.032669841169202046
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    },
+    "U4_vs_U1": {
+      "relative_improvement": 0.021349675066508644,
+      "exploratory_95_interval": [
+        0.009149577889448368,
+        0.033094748941411484
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    },
+    "S1x4_vs_U4": {
+      "relative_improvement": -0.0007613182487371528,
+      "exploratory_95_interval": [
+        -0.0037955669243777412,
+        0.002638164464411895
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    }
+  },
+  "primary": null,
+  "infrastructure_exclusions": 0,
+  "training_mean_baseline_relative_l2": 0.4809305667877197
+}

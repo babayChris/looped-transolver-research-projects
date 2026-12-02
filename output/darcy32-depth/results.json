@@ -1,0 +1,542 @@
+[
+  {
+    "arm": "U1",
+    "seed": 10,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34201343603432177,
+    "initial_validation_relative_l2": 0.47864682354032995,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 19.395302205113694,
+    "wall_seconds": 20.697301250009332,
+    "optimizer_updates": 1920,
+    "median_update_ms": 9.429563011508435,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 0.9448329801671207,
+      "p10_ms": 0.9097420028410852,
+      "p90_ms": 1.6125248046591878,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x2",
+    "seed": 10,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34251440439373254,
+    "initial_validation_relative_l2": 0.49527324460446837,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 34.28000370989321,
+    "wall_seconds": 36.12555275001796,
+    "optimizer_updates": 1920,
+    "median_update_ms": 16.73495801514946,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 1.2130420072935522,
+      "p10_ms": 1.177392015233636,
+      "p90_ms": 1.3118498027324677,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x4",
+    "seed": 10,
+    "best_epoch": 20,
+    "validation_relative_l2": 0.3426765698567033,
+    "initial_validation_relative_l2": 0.4954637385904789,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 61.04997416527476,
+    "wall_seconds": 64.22731758299051,
+    "optimizer_updates": 1920,
+    "median_update_ms": 29.89983349107206,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.133791975211352,
+      "p10_ms": 2.0918578025884926,
+      "p90_ms": 2.472241607028991,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x8",
+    "seed": 10,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34344342645257714,
+    "initial_validation_relative_l2": 0.49190195366740225,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 119.00451162597165,
+    "wall_seconds": 125.64501437498257,
+    "optimizer_updates": 1920,
+    "median_update_ms": 57.02687450684607,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.122833022847772,
+      "p10_ms": 4.09520004177466,
+      "p90_ms": 4.205241403542459,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "U4",
+    "seed": 10,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.3433261638507247,
+    "initial_validation_relative_l2": 0.5128298454359174,
+    "unique_parameters": 117461,
+    "checkpoint_bytes": 498495,
+    "optimizer_tensor_bytes": 938028,
+    "training_seconds": 62.605527498584706,
+    "wall_seconds": 66.12954262498533,
+    "optimizer_updates": 1920,
+    "median_update_ms": 31.355374987469986,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.1376669756136835,
+      "p10_ms": 2.040458586998284,
+      "p90_ms": 2.2839996381662786,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 2137088
+    }
+  },
+  {
+    "arm": "U8",
+    "seed": 10,
+    "best_epoch": 40,
+    "validation_relative_l2": 0.33897563107311723,
+    "initial_validation_relative_l2": 0.5171897791326046,
+    "unique_parameters": 225641,
+    "checkpoint_bytes": 956486,
+    "optimizer_tensor_bytes": 1803820,
+    "training_seconds": 119.77467183105182,
+    "wall_seconds": 126.14529458299512,
+    "optimizer_updates": 1920,
+    "median_update_ms": 60.337437520502135,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.199334012810141,
+      "p10_ms": 4.147241800092161,
+      "p90_ms": 4.356683394871652,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 3881984
+    }
+  },
+  {
+    "arm": "S1x2",
+    "seed": 11,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34429823338985444,
+    "initial_validation_relative_l2": 0.4944585533440113,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 36.18396470695734,
+    "wall_seconds": 38.31042920803884,
+    "optimizer_updates": 1920,
+    "median_update_ms": 17.24245847435668,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 1.1884159757755697,
+      "p10_ms": 1.175199809949845,
+      "p90_ms": 1.250367017928511,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x4",
+    "seed": 11,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34459253527224065,
+    "initial_validation_relative_l2": 0.49916933447122575,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 62.37941046204651,
+    "wall_seconds": 65.71906570799183,
+    "optimizer_updates": 1920,
+    "median_update_ms": 30.405853991396725,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.1423749858513474,
+      "p10_ms": 2.108324959408492,
+      "p90_ms": 3.4145087818615134,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x8",
+    "seed": 11,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34457590978592634,
+    "initial_validation_relative_l2": 0.5042733986675739,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 111.26563595794141,
+    "wall_seconds": 117.2417042919551,
+    "optimizer_updates": 1920,
+    "median_update_ms": 56.022437493084,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.244375042617321,
+      "p10_ms": 3.9131918223574753,
+      "p90_ms": 4.310224985238165,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "U4",
+    "seed": 11,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.3439757787808776,
+    "initial_validation_relative_l2": 0.5027203484624624,
+    "unique_parameters": 117461,
+    "checkpoint_bytes": 498495,
+    "optimizer_tensor_bytes": 938028,
+    "training_seconds": 63.72852958005387,
+    "wall_seconds": 67.10261562501546,
+    "optimizer_updates": 1920,
+    "median_update_ms": 31.160458020167425,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.1018750267103314,
+      "p10_ms": 2.07277542212978,
+      "p90_ms": 2.1909584058448672,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 2137088
+    }
+  },
+  {
+    "arm": "U8",
+    "seed": 11,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34369260501116516,
+    "initial_validation_relative_l2": 0.5044532865285873,
+    "unique_parameters": 225641,
+    "checkpoint_bytes": 956486,
+    "optimizer_tensor_bytes": 1803820,
+    "training_seconds": 114.77162024803692,
+    "wall_seconds": 121.06898766703671,
+    "optimizer_updates": 1920,
+    "median_update_ms": 59.12341648945585,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.144333011936396,
+      "p10_ms": 4.059899982530624,
+      "p90_ms": 4.222274583298713,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 3881984
+    }
+  },
+  {
+    "arm": "U1",
+    "seed": 11,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34451100837439297,
+    "initial_validation_relative_l2": 0.5022623405605554,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 18.352586413093377,
+    "wall_seconds": 19.542414333031047,
+    "optimizer_updates": 1920,
+    "median_update_ms": 9.293833514675498,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 0.7193749770522118,
+      "p10_ms": 0.7114502019248903,
+      "p90_ms": 0.7338001974858344,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x4",
+    "seed": 12,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34429573323577645,
+    "initial_validation_relative_l2": 0.5178411871194839,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 56.26374670799123,
+    "wall_seconds": 59.3702521250234,
+    "optimizer_updates": 1920,
+    "median_update_ms": 29.01929197832942,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.098084019962698,
+      "p10_ms": 2.071541384793818,
+      "p90_ms": 2.160458010621369,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x8",
+    "seed": 12,
+    "best_epoch": 10,
+    "validation_relative_l2": 0.3434753467515111,
+    "initial_validation_relative_l2": 0.5221726420521736,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 106.59739533410175,
+    "wall_seconds": 112.4250141249504,
+    "optimizer_updates": 1920,
+    "median_update_ms": 55.14629147364758,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.180708026979119,
+      "p10_ms": 4.060033778659999,
+      "p90_ms": 4.3082915944978595,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "U4",
+    "seed": 12,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.3439240083470941,
+    "initial_validation_relative_l2": 0.4689064621180296,
+    "unique_parameters": 117461,
+    "checkpoint_bytes": 498495,
+    "optimizer_tensor_bytes": 938028,
+    "training_seconds": 59.40907225100091,
+    "wall_seconds": 62.729324249958154,
+    "optimizer_updates": 1920,
+    "median_update_ms": 30.60774999903515,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.083708008285612,
+      "p10_ms": 2.0373582025058568,
+      "p90_ms": 2.1343999658711255,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 2137088
+    }
+  },
+  {
+    "arm": "U8",
+    "seed": 12,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34431023195385935,
+    "initial_validation_relative_l2": 0.4844956222176552,
+    "unique_parameters": 225641,
+    "checkpoint_bytes": 956486,
+    "optimizer_tensor_bytes": 1803820,
+    "training_seconds": 113.85571257921401,
+    "wall_seconds": 120.1804674580344,
+    "optimizer_updates": 1920,
+    "median_update_ms": 58.966041513485834,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.168667015619576,
+      "p10_ms": 4.129041393753141,
+      "p90_ms": 4.232716211117804,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 3881984
+    }
+  },
+  {
+    "arm": "U1",
+    "seed": 12,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34312516026198864,
+    "initial_validation_relative_l2": 0.4938897093757987,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 18.350346454011742,
+    "wall_seconds": 19.551432667009067,
+    "optimizer_updates": 1920,
+    "median_update_ms": 9.288229019148275,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 0.7141249952837825,
+      "p10_ms": 0.7106504286639392,
+      "p90_ms": 0.730633398052305,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  },
+  {
+    "arm": "S1x2",
+    "seed": 12,
+    "best_epoch": 15,
+    "validation_relative_l2": 0.34338780272752045,
+    "initial_validation_relative_l2": 0.5163594165816903,
+    "unique_parameters": 36326,
+    "checkpoint_bytes": 155083,
+    "optimizer_tensor_bytes": 288684,
+    "training_seconds": 31.71348420920549,
+    "wall_seconds": 33.53462545800721,
+    "optimizer_updates": 1920,
+    "median_update_ms": 16.287937498418614,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 1.1696250294335186,
+      "p10_ms": 1.1549997958354652,
+      "p90_ms": 1.2549918494187295,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 828416
+    }
+  }
+]

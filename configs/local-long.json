@@ -1,0 +1,23 @@
+{
+  "data": "data/local-darcy.npz",
+  "output": "runs/local-long",
+  "arms": ["U4", "S1x4", "U1"],
+  "seeds": [10, 11, 12],
+  "epochs": 300,
+  "batch_size": 8,
+  "lr": 0.001,
+  "device": "mps",
+  "threads": 4,
+  "eval_seeds": [1001, 1002, 1003, 1004],
+  "stride": 1,
+  "validation_cases": 100,
+  "split_seed": 42,
+  "width": 64,
+  "heads": 4,
+  "slices": 32,
+  "mlp_ratio": 2,
+  "checkpointing": true,
+  "eval_every": 10,
+  "checkpoint_every": 25,
+  "protocol": "docs/scaled-experiment-protocol.md"
+}

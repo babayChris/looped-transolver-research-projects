@@ -1,0 +1,157 @@
+{
+  "rule": "Smallest width with validation upper 95% relative degradation <=2%, by architecture",
+  "tolerance": 0.02,
+  "chosen_widths": {
+    "U1": 32,
+    "S1x4": 32,
+    "U4": 64
+  },
+  "validation": {
+    "U1": {
+      "32": {
+        "relative_degradation": -0.0016785359965549862,
+        "exploratory_95_interval": [
+          -0.005242859736191903,
+          0.002091132357176084
+        ],
+        "decision": "holds",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "16": {
+        "relative_degradation": 0.012944055736279658,
+        "exploratory_95_interval": [
+          -0.0003544095411962926,
+          0.03392883366373322
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "4": {
+        "relative_degradation": 0.03485866101301993,
+        "exploratory_95_interval": [
+          0.01928990766826791,
+          0.050498241051176264
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      }
+    },
+    "S1x4": {
+      "32": {
+        "relative_degradation": 0.0064379965206253775,
+        "exploratory_95_interval": [
+          -0.0013940682295181567,
+          0.019659325883724342
+        ],
+        "decision": "holds",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "16": {
+        "relative_degradation": 0.009399385899647505,
+        "exploratory_95_interval": [
+          -0.00018322602672303376,
+          0.022941233428549434
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "4": {
+        "relative_degradation": 0.027861196757757556,
+        "exploratory_95_interval": [
+          0.015651694001217704,
+          0.0420837263766836
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      }
+    },
+    "U4": {
+      "32": {
+        "relative_degradation": 0.022957567675784496,
+        "exploratory_95_interval": [
+          -0.0013458324735431927,
+          0.05561206860832478
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "16": {
+        "relative_degradation": 0.037389450120880685,
+        "exploratory_95_interval": [
+          0.00763656312656641,
+          0.06711355317607204
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "4": {
+        "relative_degradation": 0.051607289862032335,
+        "exploratory_95_interval": [
+          0.0346104748217797,
+          0.07163694256853763
+        ],
+        "decision": "degrades",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      }
+    }
+  },
+  "primary_arm": "S1x4",
+  "checkpoint_sha256": {
+    "w64/U1-seed20": "b166d7502bf0c3895de5859db0ed47d3b70ce80bcf687581da16131506c39daa",
+    "w64/U1-seed21": "39010bdc7d10173d8d1e70ac0b41e0925ce7bf069017beaf0bd088a647a716bf",
+    "w64/U1-seed22": "1b0d0c3af6a02a7f00d540a9f9566cef75e8068f9fec9acad52df345ed650c4b",
+    "w64/S1x4-seed20": "2b1b76e6a2544bffb976433f88a816d43e20c69b812f4c1bdbc7a164b8779817",
+    "w64/S1x4-seed21": "b017fee805f49655ca4839369d994ccec43a77835d0949848636ec9b0a9f456c",
+    "w64/S1x4-seed22": "59c96db9ab5c3b766af15932a57f2ffa56a89e3b35a17da2ef64c52038a248b7",
+    "w64/U4-seed20": "1edbc713b7b1898faa4e8cdb57d5ea0e171544da3fcb6e6c9557591b3e636878",
+    "w64/U4-seed21": "264e0348e3cd4af68080f634481eac7ed104ca22a94f6e5024f9dec458a27ddc",
+    "w64/U4-seed22": "98d130d24f67091d7f1f06bb68bd62b5ea0ce86f84eb52b25ded27d2718c9b62",
+    "w32/U1-seed20": "0eb2c2f306f6d417a1fd7ffe469272d876c8059bdea69816c0148bd3b035c7b8",
+    "w32/U1-seed21": "4a345b4183fa18e9063d0cf8d69cceb378bd423e6322e8783e4b17be50ce595f",
+    "w32/U1-seed22": "ef207f253f2085d97027cef3225e6ab88523b39b0e839581319b29ca762dbb53",
+    "w32/S1x4-seed20": "4c40f839300457f6ffbdc0a06a191487995de471900677823cb25c640adcc8eb",
+    "w32/S1x4-seed21": "453290e94ac886a298f316f8c9364a6dd04849230862d67d9b353a9baa358614",
+    "w32/S1x4-seed22": "deebcdb6b5ddd408269afcb5275e4b4bb7a867da2190349a7c4b4740a4a1d257",
+    "w32/U4-seed20": "72165f1e7ebdd28aae51efe5feaf79b7f790ef1526182e6d915032368470c9fd",
+    "w32/U4-seed21": "c83f174887d7b6111893e52f2ae0493552538ad853f3f7e2c1e3cc110ac64847",
+    "w32/U4-seed22": "dd8dec5b1eee77ede127f8985ff95bb75b2962b3714ffb6f8ccafde3d2623861",
+    "w16/U1-seed20": "ef18de7a66794d70fea09be40ad0f17d78d8bf7dbc8c13de9d29e2cedb2ec748",
+    "w16/U1-seed21": "203b4119607f851d2a41b48322c827ca0bcd691bf01fadae8c2526844600ae7e",
+    "w16/U1-seed22": "2df03098d3adb50eb9f476e527191c04c5908e4f01ebec215ea314f0cfb6aca6",
+    "w16/S1x4-seed20": "2606c9ff33c53470884c97ecfa054538e706dc9e3096dcf98469dd2bc3924f15",
+    "w16/S1x4-seed21": "7efe90fe4ce6dda3e19d1eec146fef2bfdb90c95b8d76cdb7ba4cc5a51bcbe48",
+    "w16/S1x4-seed22": "1981c5d7431fe78e811a7d3711aab502f33c4da0217d3fa1b6c3ec3608a797b3",
+    "w16/U4-seed20": "8409af4247d0e7c00966d2c499adc7d98d311ac0104594f437b8a20e61e6e1ad",
+    "w16/U4-seed21": "4bb54ae5b7db6b93050e1968f3bb3f2667bcfada0915c1e0bf908f4a20450f33",
+    "w16/U4-seed22": "7dc2a92a590af40dd129fa9060fb651acf2f4015aa5c2fcc428b99e4d7a95741",
+    "w4/U1-seed20": "8a417fe2140636e48c2384deb5e85fa471e47249fad92f3a96896053b6b00d05",
+    "w4/U1-seed21": "be7a531ec4b3b5a4c8977733eee2c6c4d8e8f4da96c22715c61f7075debf732a",
+    "w4/U1-seed22": "d84421046a2f590962996809c774820aee0e44b2a33f0e3293f61ba744d69fb6",
+    "w4/S1x4-seed20": "5c57e70987afcfbc594d658e4be82dd90808be792039a5e18adbfa266d5a1cde",
+    "w4/S1x4-seed21": "8b5fb4a7f84e239714381e711b543d9e7204afe30d86e455d14b7d02debc3b06",
+    "w4/S1x4-seed22": "8010561e71de45dfd99c5f0292797a82c9adaac296832eed6cdb7d99455095ce",
+    "w4/U4-seed20": "6752e802b3a4cc6a77b1bd5f00f5ab318682c5a881ec8bce62ecc9372e797c44",
+    "w4/U4-seed21": "c7fcf80b3246e6b22b19c64e89883cc6288ef578bf348f885247b369c4b4e326",
+    "w4/U4-seed22": "846bb4a9385a07aa3dca1e06a63774f7b313e7b3acc815b712ae7c6c455bcb54"
+  },
+  "test_start": 200,
+  "test_cases": 200
+}

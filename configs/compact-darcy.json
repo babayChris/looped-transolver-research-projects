@@ -1,0 +1,20 @@
+{
+  "data": "data/darcy",
+  "output": "runs/compact-darcy-screen",
+  "arms": ["U4", "S1x4", "U1"],
+  "seeds": [0],
+  "epochs": 100,
+  "batch_size": 4,
+  "lr": 0.001,
+  "device": "auto",
+  "threads": 4,
+  "eval_seeds": [1001, 1002, 1003, 1004],
+  "stride": 5,
+  "validation_cases": 100,
+  "split_seed": 42,
+  "width": 64,
+  "heads": 4,
+  "slices": 32,
+  "mlp_ratio": 2,
+  "checkpointing": true
+}

@@ -1,0 +1,329 @@
+{
+  "scope": "Five-width descriptive comparison on the same test cases 200\u2013399; original validation selection retained",
+  "seeds": [
+    20,
+    21,
+    22
+  ],
+  "test_cases": 200,
+  "tolerance": 0.02,
+  "selected_widths": {
+    "U1": 32,
+    "S1x4": 32,
+    "U4": 64
+  },
+  "widths": {
+    "64": {
+      "U1": {
+        "parameters": 36326,
+        "mean_error": 0.351474897818019,
+        "per_seed": [
+          0.3532039919868112,
+          0.3494944469816983,
+          0.35172625448554756
+        ],
+        "vs_w64": {
+          "relative_degradation": -0.0,
+          "exploratory_95_interval": [
+            -0.0,
+            -0.0
+          ],
+          "decision": "holds",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "S1x4": {
+        "parameters": 36326,
+        "mean_error": 0.34837997128566106,
+        "per_seed": [
+          0.34595332756638525,
+          0.3484867855720222,
+          0.3506998007185757
+        ],
+        "vs_w64": {
+          "relative_degradation": -0.0,
+          "exploratory_95_interval": [
+            -0.0,
+            -0.0
+          ],
+          "decision": "holds",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "U4": {
+        "parameters": 117461,
+        "mean_error": 0.340019572271655,
+        "per_seed": [
+          0.3378061531484127,
+          0.3347750374302268,
+          0.3474775262363255
+        ],
+        "vs_w64": {
+          "relative_degradation": -0.0,
+          "exploratory_95_interval": [
+            -0.0,
+            -0.0
+          ],
+          "decision": "holds",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      }
+    },
+    "32": {
+      "U1": {
+        "parameters": 9830,
+        "mean_error": 0.35078222390885155,
+        "per_seed": [
+          0.3520868171937764,
+          0.34910801334306596,
+          0.35115184118971227
+        ],
+        "vs_w64": {
+          "relative_degradation": -0.0019707635266916768,
+          "exploratory_95_interval": [
+            -0.005538675209330637,
+            0.0008517992321495138
+          ],
+          "decision": "holds",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "S1x4": {
+        "parameters": 9830,
+        "mean_error": 0.35082100944593547,
+        "per_seed": [
+          0.35250170446932316,
+          0.34859261713922024,
+          0.35136870672926307
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.007006826917362652,
+          "exploratory_95_interval": [
+            -4.1546737471908714e-05,
+            0.01780762752430723
+          ],
+          "decision": "holds",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "U4": {
+        "parameters": 31541,
+        "mean_error": 0.34664440270513297,
+        "per_seed": [
+          0.33953205971047284,
+          0.34902487296611073,
+          0.35137627543881533
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.019483673805062995,
+          "exploratory_95_interval": [
+            -7.96061398335127e-05,
+            0.0426602470683663
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      }
+    },
+    "16": {
+      "U1": {
+        "parameters": 2870,
+        "mean_error": 0.35519617235908907,
+        "per_seed": [
+          0.353841607645154,
+          0.3508625014871359,
+          0.3608844079449773
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.010587596907124741,
+          "exploratory_95_interval": [
+            0.0005053801394704481,
+            0.02683980643090724
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "S1x4": {
+        "parameters": 2870,
+        "mean_error": 0.3520033227962752,
+        "per_seed": [
+          0.35374464133754374,
+          0.35040750017389655,
+          0.35185782687738537
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.010400573538262181,
+          "exploratory_95_interval": [
+            0.0015338770878668543,
+            0.021715340915811444
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "U4": {
+        "parameters": 9125,
+        "mean_error": 0.3516978264724215,
+        "per_seed": [
+          0.3543025750294328,
+          0.34892487129196526,
+          0.35186603309586645
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.0343458293378367,
+          "exploratory_95_interval": [
+            0.01331343457089931,
+            0.05461722492355261
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      }
+    },
+    "8": {
+      "U1": {
+        "parameters": 962,
+        "mean_error": 0.3600100431467096,
+        "per_seed": [
+          0.3630424293503165,
+          0.35861714810132983,
+          0.3583705519884825
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.02428379773826639,
+          "exploratory_95_interval": [
+            0.011405654998963219,
+            0.03631279741086853
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "S1x4": {
+        "parameters": 962,
+        "mean_error": 0.3525921763541798,
+        "per_seed": [
+          0.3535571529529989,
+          0.3514600026421249,
+          0.3527593734674156
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.012090835913942,
+          "exploratory_95_interval": [
+            0.003829907628756925,
+            0.02186933920811911
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "U4": {
+        "parameters": 3053,
+        "mean_error": 0.3523239457048476,
+        "per_seed": [
+          0.354039666634053,
+          0.35136748358607295,
+          0.35156468689441683
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.036187250489692735,
+          "exploratory_95_interval": [
+            0.012850112581442296,
+            0.05761371843591257
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      }
+    },
+    "4": {
+      "U1": {
+        "parameters": 401,
+        "mean_error": 0.36139019249007104,
+        "per_seed": [
+          0.363213601578027,
+          0.3615595001354814,
+          0.35939747575670483
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.028210534332912207,
+          "exploratory_95_interval": [
+            0.01521493877880769,
+            0.04061506444744277
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "S1x4": {
+        "parameters": 401,
+        "mean_error": 0.35697408033534883,
+        "per_seed": [
+          0.353552089612931,
+          0.3549170966073871,
+          0.3624530547857285
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.02466878052137167,
+          "exploratory_95_interval": [
+            0.015230072279090831,
+            0.035707833879188085
+          ],
+          "decision": "inconclusive",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      },
+      "U4": {
+        "parameters": 1301,
+        "mean_error": 0.35569531525795656,
+        "per_seed": [
+          0.3536380965448916,
+          0.3510794687271118,
+          0.3623683805018663
+        ],
+        "vs_w64": {
+          "relative_degradation": 0.04610247251819244,
+          "exploratory_95_interval": [
+            0.034586455548315624,
+            0.05815236417289548
+          ],
+          "decision": "degrades",
+          "tolerance": 0.02,
+          "bootstrap_replicates": 5000,
+          "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+        }
+      }
+    }
+  },
+  "training_trials": 45,
+  "timed_trial_wall_seconds": 2228.33684924899
+}

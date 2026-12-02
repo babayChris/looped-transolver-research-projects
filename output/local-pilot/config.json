@@ -1,0 +1,33 @@
+{
+  "data": "data/local-darcy.npz",
+  "output": "runs/local-pilot",
+  "arms": [
+    "U4",
+    "S1x4",
+    "U1"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "epochs": 30,
+  "batch_size": 8,
+  "lr": 0.001,
+  "device": "cpu",
+  "threads": 4,
+  "eval_seeds": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "stride": 1,
+  "validation_cases": 100,
+  "split_seed": 42,
+  "width": 64,
+  "heads": 4,
+  "slices": 32,
+  "mlp_ratio": 2,
+  "checkpointing": true
+}

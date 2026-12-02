@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-01T21:12:10.819939+00:00",
+  "excluded_widths": [
+    8
+  ],
+  "original_planned_trials": 45,
+  "revised_planned_trials": 36,
+  "status_of_excluded_width": "Planned; deferred",
+  "reason": "Measured fixed GPU overhead projected 35\u201340 minutes. Honor the user's earlier 'About 15\u201330 minutes on this Mac' preference by retaining widths 64/32/16/4 and deferring width 8 before test access.",
+  "selection_rule_changed": false,
+  "test_window_changed": false,
+  "original_runner_pid": 94601
+}

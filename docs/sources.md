@@ -12,7 +12,7 @@ Checked 2026-11-28. This was a targeted primary-source feasibility and compute-s
 
 ## Pinned upstream code
 
-Official repository: [thuml/Transolver_plus](https://github.com/thuml/Transolver_plus). Inspected commit: [`d5a23bc734a0ebac56384cf72049a26af9673452`](https://github.com/thuml/Transolver_plus/commit/d5a23bc734a0ebac56384cf72049a26af9673452). The repository was identified through the original authors' Transolver README. No upstream source is vendored in this planning repository.
+Official repository: [thuml/Transolver_plus](https://github.com/thuml/Transolver_plus). Inspected commit: [`d5a23bc734a0ebac56384cf72049a26af9673452`](https://github.com/thuml/Transolver_plus/commit/d5a23bc734a0ebac56384cf72049a26af9673452). The repository was identified through the original authors' Transolver README. On 2026-11-30 the unmodified model and its MIT license were vendored in `third_party/Transolver_plus/` for numerical-equivalence tests. The single-device adaptation uses the same transformations with the head extracted and block reuse added; distributed point sharding and the 3D reference grid are outside this pilot.
 
 | Source | Finding relevant to scope |
 |---|---|

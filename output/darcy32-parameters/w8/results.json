@@ -1,0 +1,272 @@
+[
+  {
+    "arm": "U1",
+    "seed": 20,
+    "best_epoch": 35,
+    "validation_relative_l2": 0.3571080443635583,
+    "initial_validation_relative_l2": 0.47753814585506915,
+    "unique_parameters": 962,
+    "checkpoint_bytes": 14219,
+    "optimizer_tensor_bytes": 7564,
+    "training_seconds": 25.288779498012445,
+    "wall_seconds": 26.86146133299917,
+    "optimizer_updates": 1920,
+    "median_update_ms": 11.948145998758264,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.0630419967346825,
+      "p10_ms": 1.7910081980517134,
+      "p90_ms": 2.5026004019309767,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 281088
+    }
+  },
+  {
+    "arm": "S1x4",
+    "seed": 20,
+    "best_epoch": 30,
+    "validation_relative_l2": 0.34658932376652957,
+    "initial_validation_relative_l2": 0.47717348650097846,
+    "unique_parameters": 962,
+    "checkpoint_bytes": 14219,
+    "optimizer_tensor_bytes": 7564,
+    "training_seconds": 52.4385327909913,
+    "wall_seconds": 55.94261849999748,
+    "optimizer_updates": 1920,
+    "median_update_ms": 24.79454200147302,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.0648339996114373,
+      "p10_ms": 1.9329335962538607,
+      "p90_ms": 2.547816201695241,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 281088
+    }
+  },
+  {
+    "arm": "U4",
+    "seed": 20,
+    "best_epoch": 35,
+    "validation_relative_l2": 0.34670341927558185,
+    "initial_validation_relative_l2": 0.4779466976225376,
+    "unique_parameters": 3053,
+    "checkpoint_bytes": 42495,
+    "optimizer_tensor_bytes": 24556,
+    "training_seconds": 54.552384581991646,
+    "wall_seconds": 58.03761633300019,
+    "optimizer_updates": 1920,
+    "median_update_ms": 27.43310449659475,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.2477079983218573,
+      "p10_ms": 2.113541998551227,
+      "p90_ms": 2.767491401755251,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 354816
+    }
+  },
+  {
+    "arm": "S1x4",
+    "seed": 21,
+    "best_epoch": 20,
+    "validation_relative_l2": 0.3433423857018352,
+    "initial_validation_relative_l2": 0.4750387327373028,
+    "unique_parameters": 962,
+    "checkpoint_bytes": 14219,
+    "optimizer_tensor_bytes": 7564,
+    "training_seconds": 50.68406449699978,
+    "wall_seconds": 53.54480937500193,
+    "optimizer_updates": 1920,
+    "median_update_ms": 24.626082999020582,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.1427920000860468,
+      "p10_ms": 2.113616798305884,
+      "p90_ms": 2.2269500012043864,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 281088
+    }
+  },
+  {
+    "arm": "U4",
+    "seed": 21,
+    "best_epoch": 20,
+    "validation_relative_l2": 0.34269405763596295,
+    "initial_validation_relative_l2": 0.47497017331421376,
+    "unique_parameters": 3053,
+    "checkpoint_bytes": 42495,
+    "optimizer_tensor_bytes": 24556,
+    "training_seconds": 52.89429558200209,
+    "wall_seconds": 56.08194558299874,
+    "optimizer_updates": 1920,
+    "median_update_ms": 25.57983349834103,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.0907919970341027,
+      "p10_ms": 2.043533796677366,
+      "p90_ms": 2.2191747979377396,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 354816
+    }
+  },
+  {
+    "arm": "U1",
+    "seed": 21,
+    "best_epoch": 5,
+    "validation_relative_l2": 0.3518400564417243,
+    "initial_validation_relative_l2": 0.47535239413380626,
+    "unique_parameters": 962,
+    "checkpoint_bytes": 14219,
+    "optimizer_tensor_bytes": 7564,
+    "training_seconds": 21.18052058198373,
+    "wall_seconds": 22.550726166002278,
+    "optimizer_updates": 1920,
+    "median_update_ms": 10.396999998192769,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 1.0226660015177913,
+      "p10_ms": 1.004574800026603,
+      "p90_ms": 1.229108200641349,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 281088
+    }
+  },
+  {
+    "arm": "U4",
+    "seed": 22,
+    "best_epoch": 30,
+    "validation_relative_l2": 0.34384529903531075,
+    "initial_validation_relative_l2": 0.4798404148221016,
+    "unique_parameters": 3053,
+    "checkpoint_bytes": 42495,
+    "optimizer_tensor_bytes": 24556,
+    "training_seconds": 49.50034224898263,
+    "wall_seconds": 52.51474587499979,
+    "optimizer_updates": 1920,
+    "median_update_ms": 24.67108350174385,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 4.695374998846091,
+      "p10_ms": 3.944917202170472,
+      "p90_ms": 5.319132999284193,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 354816
+    }
+  },
+  {
+    "arm": "U1",
+    "seed": 22,
+    "best_epoch": 5,
+    "validation_relative_l2": 0.3516270564869046,
+    "initial_validation_relative_l2": 0.47914440400898456,
+    "unique_parameters": 962,
+    "checkpoint_bytes": 14219,
+    "optimizer_tensor_bytes": 7564,
+    "training_seconds": 21.857616086039343,
+    "wall_seconds": 23.12181375000364,
+    "optimizer_updates": 1920,
+    "median_update_ms": 10.103749500558479,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 0.6671660012216307,
+      "p10_ms": 0.6579918015631847,
+      "p90_ms": 0.692316802451387,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 281088
+    }
+  },
+  {
+    "arm": "S1x4",
+    "seed": 22,
+    "best_epoch": 30,
+    "validation_relative_l2": 0.3447549223899841,
+    "initial_validation_relative_l2": 0.47861793778836725,
+    "unique_parameters": 962,
+    "checkpoint_bytes": 14219,
+    "optimizer_tensor_bytes": 7564,
+    "training_seconds": 46.64036737200513,
+    "wall_seconds": 49.556473958000424,
+    "optimizer_updates": 1920,
+    "median_update_ms": 23.235832999489503,
+    "latency": {
+      "batch_size": 1,
+      "points": 1024,
+      "repeats": 15,
+      "warmup": 3,
+      "median_ms": 2.0219590005581267,
+      "p10_ms": 1.9690000000991856,
+      "p90_ms": 2.2496834018966183,
+      "scope": "one stochastic forward; excludes host-to-device transfer"
+    },
+    "memory": {
+      "peak_allocated_bytes": null,
+      "peak_reserved_bytes": null,
+      "note": "CPU/MPS peak allocator memory unavailable; no memory-saving claim",
+      "current_allocated_bytes": 281088
+    }
+  }
+]

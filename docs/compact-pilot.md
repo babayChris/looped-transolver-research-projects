@@ -2,6 +2,12 @@
 
 **Status:** Planned, 2026-11-28. This is the recommended first experiment when minimizing cost. The original larger study remains separately budgeted. No model, Baseten resource, or paid job has been launched.
 
+**Implementation update (2026-11-30):** model and training code now exist, and
+the parameter counts below have been verified by instantiating the models.
+The [local feasibility protocol](local-pilot-protocol.md) runs a separate,
+generated-data 17×17 test on the owner's Mac. The 85×85 benchmark stages and
+Baseten budget in this document remain Planned; no paid resource was launched.
+
 ## Proposed starting model
 
 Use Darcy at the same 85×85 resolution and the same fixed train/validation/test protocol in the [research plan](research-plan.md). Keep the full available training pool in the budget, reserving validation cases as specified there.
@@ -13,11 +19,11 @@ Use Darcy at the same 85×85 resolution and the same fixed train/validation/test
 | Heads | 8 | 4 |
 | Slices | 64 | 32 |
 
-Set MLP expansion to two for all compact arms. Four heads keep a head dimension of 16. These are proposed choices; the compact model has not been trained and its accuracy is unknown.
+Set MLP expansion to two for all compact arms. Four heads keep a head dimension of 16. These are proposed benchmark choices; published-benchmark accuracy is unknown.
 
 Compare three models, all with identical width, heads, slices, MLP expansion, embedding, and output head:
 
-| Arm | Unique blocks | Evaluations | Analytic total parameters | Purpose |
+| Arm | Unique blocks | Evaluations | Verified total parameters | Purpose |
 |---|---:|---:|---:|---|
 | U4 | 4 | 4 | 117,461 | Compact untied baseline |
 | S1×4 | 1 | 4 | 36,326 | Test sharing at the same four-call depth |
@@ -25,7 +31,7 @@ Compare three models, all with identical width, heads, slices, MLP expansion, em
 
 The 36K shared model is about **69% smaller** than the 117K compact untied baseline. This tests sharing within the compact regime. Comparing the compact design against a wider, deeper model changes several ingredients simultaneously; any cost or accuracy difference there belongs to the combined design.
 
-These counts are derived from layer shapes in the [pinned upstream model](https://github.com/thuml/Transolver_plus/blob/d5a23bc734a0ebac56384cf72049a26af9673452/models/Transolver_plus.py), with three scalar input channels (coordinates and coefficient), one output channel, the final head extracted, and no additional trainable modules. They include the upstream three-condition embedding even though it is unused for this proposed Darcy adapter. They are not counts from a built or trained model. Recompute them with unique PyTorch parameter objects after implementation; removing unused modules changes the totals.
+These counts were derived from layer shapes in the [pinned upstream model](https://github.com/thuml/Transolver_plus/blob/d5a23bc734a0ebac56384cf72049a26af9673452/models/Transolver_plus.py) and verified on 2026-11-30 with `python -m looped_transolver count`. They use three scalar input channels (coordinates and coefficient), one output channel, the final head extracted, and no additional trainable modules. They include the upstream three-condition embedding even though it is unused for Darcy; removing it would change the totals.
 
 For width `C`, heads `H`, slices `M`, head width `D=C/H`, and expansion `r`, the source-shaped block count used here is:
 

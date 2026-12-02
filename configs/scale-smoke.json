@@ -1,0 +1,23 @@
+{
+  "data": "data/local-darcy.npz",
+  "output": "runs/scale-smoke",
+  "arms": ["U8", "S1x8"],
+  "seeds": [99],
+  "epochs": 2,
+  "batch_size": 8,
+  "lr": 0.001,
+  "device": "mps",
+  "threads": 4,
+  "eval_seeds": [1001, 1002, 1003, 1004],
+  "stride": 1,
+  "validation_cases": 100,
+  "split_seed": 42,
+  "width": 64,
+  "heads": 4,
+  "slices": 32,
+  "mlp_ratio": 2,
+  "checkpointing": true,
+  "eval_every": 2,
+  "checkpoint_every": 2,
+  "protocol": "docs/scaled-experiment-protocol.md"
+}

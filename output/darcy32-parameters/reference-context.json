@@ -1,0 +1,97 @@
+{
+  "scope": "Supplemental comparisons; primary candidate and accuracy rule unchanged",
+  "fixed_normalization_values": 4096,
+  "fixed_normalization_bytes": 16384,
+  "selected_vs_full_w64_U4": {
+    "U1": {
+      "width": 32,
+      "unique_parameters": 9830,
+      "comparison": {
+        "relative_degradation": 0.03165303563348365,
+        "exploratory_95_interval": [
+          0.011068380898344271,
+          0.05168681200294868
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "raw_float32_weights_plus_normalization_bytes": 55704
+    },
+    "S1x4": {
+      "width": 32,
+      "unique_parameters": 9830,
+      "comparison": {
+        "relative_degradation": 0.031767104176140704,
+        "exploratory_95_interval": [
+          0.011736686133753654,
+          0.0513890137891395
+        ],
+        "decision": "inconclusive",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "raw_float32_weights_plus_normalization_bytes": 55704
+    },
+    "U4": {
+      "width": 64,
+      "unique_parameters": 117461,
+      "comparison": {
+        "relative_degradation": -0.0,
+        "exploratory_95_interval": [
+          -0.0,
+          -0.0
+        ],
+        "decision": "holds",
+        "tolerance": 0.02,
+        "bootstrap_replicates": 5000,
+        "note": "Conservative upper bound from a two-sided 95% paired hierarchical bootstrap; three training seeds"
+      },
+      "raw_float32_weights_plus_normalization_bytes": 486228
+    }
+  },
+  "looping_vs_shallow_by_width": {
+    "64": {
+      "relative_improvement": 0.008805540741519402,
+      "exploratory_95_interval": [
+        0.00033745992709911246,
+        0.01948580637997362
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    },
+    "32": {
+      "relative_improvement": -0.00011056870742121028,
+      "exploratory_95_interval": [
+        -0.0018949328163862023,
+        0.0023587888281108105
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    },
+    "16": {
+      "relative_improvement": 0.008988975139028299,
+      "exploratory_95_interval": [
+        -0.0003616527216540377,
+        0.025363812560179534
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    },
+    "4": {
+      "relative_improvement": 0.012219789707889062,
+      "exploratory_95_interval": [
+        -0.0080399035457749,
+        0.029200483703511013
+      ],
+      "replicates": 5000,
+      "independent_training_seeds": 3,
+      "note": "Held-out cases; paired training seeds; three-seed interval remains exploratory"
+    }
+  }
+}

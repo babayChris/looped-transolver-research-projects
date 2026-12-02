@@ -1,0 +1,11 @@
+{
+  "study_sha256": "b14be43626d76c80bcf4746686331445d2859a8f665b83cbff2edb08ba072131",
+  "protocol_sha256": "f661a0ca872ddb4187918ed467f8e5758fb412e5d6305194924e7bd2acab1d07",
+  "configuration_sha256": {
+    "configs/parameters-w64.json": "6d7dbb1507a1348fdadcd78cd8343a0b913ab71d5c7249851055e8d448ce88d1",
+    "configs/parameters-w32.json": "a22032856cdfa422293f0171d80f2b7a6e640e5bd7d60988075ad5d185343677",
+    "configs/parameters-w16.json": "cf10f11ca65fc3bdcf0605badc3db2ab3fdef399527a0d1b996c63437bd242b7",
+    "configs/parameters-w8.json": "dbc5aed135b76f5d2d3b4d68d95fdd69d27072fc9b3f675263fb2294257391de",
+    "configs/parameters-w4.json": "c8197152c439a2e37d1a83882ab6c90bd39d5421ac278a3c138df62b8196e233"
+  }
+}
