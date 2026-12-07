@@ -1,0 +1,30 @@
+{
+ "about": "Plasticity (plas_N987_T20.mat). Rows 888-986 are exact copies of rows 0-98 (audit 2026-12-07), so only rows 0-887 are distinct. 'clean' drops the copies and keeps a test set of the paper's size; 'legacy' is the Transolver split (train[:900], test[-80:]), where every test case is a copy of a train case. Ranges are half-open row ranges.",
+ "n_rows": 987,
+ "n_unique": 888,
+ "duplicate_of": {
+  "888-986": "0-98"
+ },
+ "splits": {
+  "clean": {
+   "train": [
+    0,
+    808
+   ],
+   "test": [
+    808,
+    888
+   ]
+  },
+  "legacy": {
+   "train": [
+    0,
+    900
+   ],
+   "test": [
+    907,
+    987
+   ]
+  }
+ }
+}

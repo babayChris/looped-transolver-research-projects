@@ -1,0 +1,6 @@
+[project]
+name = "stage-benchmarks"
+version = "0.1.0"
+description = "Stage and load the Transolver++ benchmark datasets on cluster storage"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "h5py>=3.10", "requests>=2.31", "huggingface_hub>=0.34", "hf_transfer>=0.1.8"]
