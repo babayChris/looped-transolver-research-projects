@@ -19,11 +19,12 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def solve_darcy(coefficient):
-    """-div(a grad u)=1 on unit square, u=0 on boundary, harmonic face a.
+def darcy_system(coefficient):
+    """Sparse system of -div(a grad u)=1 on the unit square with u=0 on the boundary.
 
-    Symmetric conservative five-point finite differences; returns solution and
-    relative linear-system residual. Only interior nodes are unknowns.
+    Symmetric conservative five-point finite differences with harmonic face
+    permeability. Only interior nodes are unknowns. Returns (matrix, rhs, n), where n
+    is the interior size per side.
     """
     a = np.asarray(coefficient, dtype=np.float64)
     if a.ndim != 2 or a.shape[0] != a.shape[1] or a.shape[0] < 5:
@@ -43,10 +44,15 @@ def solve_darcy(coefficient):
         [vertical, horizontal, (left + right + down + up).ravel(), horizontal, vertical],
         [-n, -1, 0, 1, n], format="csr",
     ) * (a.shape[0] - 1) ** 2
-    rhs = np.ones(n * n)
+    return matrix, np.ones(n * n), n
+
+
+def solve_darcy(coefficient):
+    """Direct solve of darcy_system; returns solution and relative linear-system residual."""
+    matrix, rhs, n = darcy_system(coefficient)
     interior = spsolve(matrix, rhs)
     residual = np.linalg.norm(matrix @ interior - rhs) / np.linalg.norm(rhs)
-    solution = np.zeros_like(a)
+    solution = np.zeros(np.shape(coefficient), dtype=np.float64)
     solution[1:-1, 1:-1] = interior.reshape(n, n)
     return solution, float(residual)
 

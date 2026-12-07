@@ -1,0 +1,10 @@
+[project]
+name = "test-time-looping-workload"
+version = "0.1.0"
+description = "Cluster workload for the test-time looping study (LT0 first)"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "torch>=2.6,<3",
+    "numpy>=2,<3",
+    "scipy>=1.14,<2",
+]

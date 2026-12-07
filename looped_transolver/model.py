@@ -66,6 +66,9 @@ class PhysicsAttention(nn.Module):
         self.to_k = nn.Linear(d, d, bias=False)
         self.to_v = nn.Linear(d, d, bias=False)
         self.to_out = nn.Sequential(nn.Linear(c, c), nn.Dropout(config.dropout))
+        # Upstream behaviour: Gumbel noise on slice logits in training AND evaluation.
+        # Not a parameter or config field, so checkpoints and configs are unchanged.
+        self.stochastic = True
 
     def forward(self, x):
         b, n, c = x.shape
@@ -75,9 +78,11 @@ class PhysicsAttention(nn.Module):
         logits = self.in_project_slice(mid)
         # Preserve upstream stochastic slicing in BOTH train and eval. Never
         # reseed inside this call: separate iterations require independent draws.
-        uniform = torch.rand_like(logits)
-        noise = -torch.log(-torch.log(uniform + 1e-8) + 1e-8)
-        weights = ((logits + noise) / temperature).softmax(dim=-1)
+        if self.stochastic:
+            uniform = torch.rand_like(logits)
+            noise = -torch.log(-torch.log(uniform + 1e-8) + 1e-8)
+            logits = logits + noise
+        weights = (logits / temperature).softmax(dim=-1)
         norm = weights.sum(2)
         tokens = torch.einsum("bhnc,bhng->bhgc", mid, weights).contiguous()
         # Single device: upstream point-shard all-reduces are identity operations.
@@ -142,6 +147,14 @@ class Transolver(nn.Module):
 
     def unique_parameters(self):
         return sum(p.numel() for p in self.parameters() if p.requires_grad)
+
+
+def set_slice_noise(model, enabled):
+    """Turn the upstream Gumbel slice noise on (default) or off, e.g. for a noise-off evaluation."""
+    for module in model.modules():
+        if isinstance(module, PhysicsAttention):
+            module.stochastic = bool(enabled)
+    return model
 
 
 def arm_shape(arm):

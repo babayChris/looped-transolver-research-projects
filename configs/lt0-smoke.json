@@ -1,0 +1,49 @@
+{
+  "protocol": "smoke test only",
+  "data_seed": 20261207,
+  "base_grid": 17,
+  "train_grid": 9,
+  "train_contrast": [
+    2,
+    8
+  ],
+  "n_train": 32,
+  "n_val": 8,
+  "n_test": 8,
+  "test_contrasts": [
+    4,
+    16
+  ],
+  "test_grids": [
+    9,
+    17
+  ],
+  "arms": [
+    "U4",
+    "U8"
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "reference_depth": 8,
+  "width": 16,
+  "heads": 2,
+  "slices": 4,
+  "mlp_ratio": 2,
+  "epochs": 2,
+  "batch_size": 8,
+  "lr": 0.001,
+  "eval_every": 1,
+  "eval_seeds": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "eval_batch": 16,
+  "gate_arm": "U8",
+  "gate_pass": 0.02,
+  "gate_fail": 0.05,
+  "contradiction_contrast": 16
+}
