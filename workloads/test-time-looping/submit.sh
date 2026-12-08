@@ -3,6 +3,9 @@
 # checksums and the git state, then submit the given job config with cluster.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../.." && pwd)"
+if [ -e "$here/.venv" ]; then  # a local test environment would be uploaded with the snapshot
+  echo "remove $here/.venv before submitting (it is a local uv cache)" >&2; exit 1
+fi
 rm -rf "$here/looped_transolver" "$here/configs" "$here/protocol"
 mkdir -p "$here/configs" "$here/protocol"
 rsync -a --exclude __pycache__ "$root/looped_transolver/" "$here/looped_transolver/"

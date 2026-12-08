@@ -1,6 +1,11 @@
 # Test-time looping study: experiment protocol (DRAFT for review)
 
-**Status:** Revision 2 draft, 2026-12-07. Not approved, registered or run. Once you approve it, this file is committed as the pre-launch registration, and every result cites its git commit.
+**Status:** Revision 3, 2026-12-07. LT0 was approved, run and passed all three checks (GPU job; results in the LT0 section's timeline and the summary table). LT1 to LT4 are approved in design and implemented, not yet run. Every result cites its git commit.
+
+**Revision 3 changes**, made after LT0 and before any LT1 to LT4 data existed:
+- LT2's headline level moved from contrast 64 to 32, and test contrasts 8, 12, 24 and 32 were added. LT0's untied model had 57% error at contrast 64 against 12.8% at 16, so 64 left little room to see a gain.
+- A parameter-matched looped arm, LT-LRI-W (one shared block of width 320), was added to LT1 and LT2. The main looped arm has about one-sixth of the untied model's parameters.
+- Checkpoints are chosen by validation error at each arm's training maximum loop count.
 
 **Revision 2 changes**, following the literature survey in `literature-survey.md`:
 - LT2 (easy-to-hard on contrast) and LT4 (convergence tracks difficulty) are the headline claims. LT1 is a prerequisite replication of the known in-distribution test-time gain.
@@ -24,8 +29,8 @@
 
 - Code: `looped_transolver/` (single-device Transolver++ adaptation, pinned upstream `thuml/Transolver_plus@d5a23bc`), extended as listed under Implementation in the review document. Each run records the git commit, source hashes and data checksums.
 - Darcy data (experiments 0 to 4): a new generated set. Fields are thresholded Gaussian random fields with a fixed physical correlation length (smoothing width = grid/8 cells). Each field has two phases with permeability 6/√c and 6·√c, where c is the contrast; c = 4 reproduces the FNO benchmark's values of 3 and 12. The source term is 1 with u = 0 on the boundary. Solutions come from the existing five-point finite-difference solver with residual at most 1e-10. The model input is the coordinates plus log permeability. Training uses 2,000 cases with contrast drawn log-uniformly from 2 to 8 on a 33×33 grid. In-distribution validation has 200 cases and each test level has 200, each split from its own generator seed.
-- Model: width 128, 8 heads, 64 slices, MLP ratio 2 (the paper's standard-benchmark setting), stochastic slicing kept in training and evaluation as upstream does.
-- Training: Adam with a one-cycle schedule at maximum learning rate 1e-3, batch 16, 300 epochs, gradient clipping at norm 1, MSE on train-normalised targets. Checkpoints are selected by in-distribution validation error only. Three training seeds per arm, with paired data order and initialisation across arms.
+- Model: width 128, 8 heads, 64 slices, MLP ratio 2 (the paper's standard-benchmark setting), stochastic slicing kept in training and evaluation as upstream does. The parameter-matched looped arm LT-LRI-W uses width 320, giving 838,000 parameters against the untied 8-block model's 855,000.
+- Training: Adam with a one-cycle schedule at maximum learning rate 1e-3, batch 16, 300 epochs, gradient clipping at norm 1, MSE on train-normalised targets. Checkpoints are selected by in-distribution validation error only, measured at the arm's training maximum loop count (8 for the random-count arms, 4 for the fixed-count arms). Test data never selects a checkpoint or a loop count. Three training seeds per arm, with paired data order and initialisation across arms.
 - Primary metric: mean per-case relative L2 error of the solution, after undoing normalisation. Each case is averaged over four fixed evaluation draws of the slicing noise. A noise-off evaluation is reported as a secondary metric, because every extra loop adds a noise draw. Forward FLOPs are measured with PyTorch's FLOP counter for every arm and loop count, and comparisons between architectures are made at matched FLOPs, not matched loop counts.
 - Uncertainty: paired hierarchical bootstrap over training seeds and whole test cases (5,000 replicates, two-sided 95% intervals). Correlated mesh points are never resampled. Comparisons that are not primary are labelled exploratory.
 - Compute and hygiene: GPU jobs on the cluster (cluster), one job per experiment where possible. The GPU type, update time and peak memory are recorded per trial, and budgets are set after the first experiment's profiling. A run that ends with nonfinite loss or a crash is an infrastructure error; it is rerun once with the same seed and reported.
@@ -34,9 +39,9 @@
 
 | ID | Control | Intervention | Hypothesis | Metrics and decision | Status and result |
 |---|---|---|---|---|---|
-| LT0 | Classical solver; untied 4- and 8-block models trained on easy Darcy | Raise contrast and grid size | Each level raises classical iterations by at least 1.3× and untied error; untied models reach at most 2% error on easy cases | Iterations, in-distribution error and error per level; gates everything else | Active |
+| LT0 | Classical solver; untied 4- and 8-block models trained on easy Darcy | Raise contrast and grid size | Each level raises classical iterations by at least 1.3× and untied error; untied models reach at most 2% error on easy cases | Iterations, in-distribution error and error per level; gates everything else | Concluded: all three checks passed (U8 in-distribution error 1.54%) |
 | LT1 | Untied 8 blocks; FNO-DEQ; IRNO-style model | Shared block with re-injection and a random loop count, run for more loops | 16 loops beat 4 by at least 2%; 64 loops do not degrade (replication on a new backbone) | Error against loops and FLOPs | Planned |
-| LT2 (headline) | Untied 8 blocks; FNO-DEQ; IRNO-style model, on harder test levels | Same shared model, 32 loops | At contrast 64: at least 10% better than untied (H2a) and at least 5% better than the best published baseline at matched FLOPs (H2b) | Error by difficulty level | Planned |
+| LT2 (headline) | Untied 8 blocks; FNO-DEQ; IRNO-style model, on harder test levels | Same shared model, 32 loops | At contrast 32: at least 10% better than untied (H2a) and at least 5% better than the best published baseline at matched FLOPs (H2b) | Error by difficulty level | Planned |
 | LT3 | Fixed loops, no re-injection | 2×2 of re-injection and a random loop count | Only the combination makes extra loops help | Gain from 4 to 32 loops per arm | Planned |
 | LT4 (headline) | FNO-DEQ solver iterations as a comparison | Per-case convergence of the hidden state | Loops to converge correlate with classical iterations (Spearman at least 0.5) | Rank correlation; early-exit savings | Planned |
 | LT5 (appendix) | Untied 8 blocks on five standard benchmarks | The LT1 recipe | Within 2% of untied, and more loops help, on at least 3 of 5 | Error per benchmark | Planned, if LT2 is supported |
@@ -46,7 +51,7 @@
 **paper coverage:** The paper being scoped plays the role of the paper. Its contributions map to levers and experiments as follows.
 
 - C1, test-time looping: lever `EVAL_LOOPS` (1, 2, 4, 8, 16, 32, 64), tested alone in LT1 and with difficulty in LT2. Published comparison methods: FNO-DEQ and an IRNO-style model, run in LT1, LT2 and LT4.
-- C2, easy-to-hard generalisation (headline): lever `CONTRAST` (0..3 = 4, 16, 64, 256) is primary. Lever `GRID` (0..2 = 33, 65, 129) is secondary and not claimed. Each is swept alone in LT2, and they are combined at (0,0), (3,0), (0,2) and (3,2).
+- C2, easy-to-hard generalisation (headline): lever `CONTRAST` (0..7 = 4, 8, 12, 16, 24, 32, 64, 256; headline level 32) is primary. Lever `GRID` (0..2 = 33, 65, 129) is secondary and not claimed. Each is swept alone in LT2, and they are combined at (0,0), (7,0), (0,2) and (7,2).
 - C3, training recipe: levers `INJECT` (off, on) and `LOOP_SAMPLING` (fixed 4, uniform 1 to 8), crossed in LT3.
 - C4, adaptive compute (headline): a convergence threshold chosen on validation; analysis in LT4.
 - C5, generality: the lever `BENCHMARK` (named categories) in LT5 (an appendix result) and LT6.
@@ -65,7 +70,7 @@
 **Sequence:**
 
 1. LT0 validates the difficulty lever and that the baseline can learn the easy task. Nothing else runs if it fails.
-2. One training job covers LT1 to LT4: 8 arms × 3 seeds = 24 runs. The arms are untied 4, untied 8, four shared-block variants, FNO-DEQ and an IRNO-style model. LT2 to LT4 reuse its checkpoints with new test sets and analyses. LT7 runs alongside, since it doesn't depend on any looping result.
+2. One training job covers LT1 to LT4: 9 arms × 3 seeds = 27 runs. The arms are untied 4, untied 8, five shared-block variants (one of them parameter-matched), FNO-DEQ and an IRNO-style model. LT2 to LT4 reuse its checkpoints with new test sets and analyses. LT7 runs alongside, since it doesn't depend on any looping result.
 3. If LT2 is supported, LT5 runs as an appendix and LT6 after re-profiling on 332,000-point meshes.
 
 ## LT0: Neural PDE surrogate measurement: does raising permeability contrast make Darcy problems measurably harder, and can an untied Transolver learn the easy setting well?
@@ -110,7 +115,7 @@ Secondary: the per-case rank correlation between U8 error and CG iterations, upd
 
 **Registration:** Predictions are committed in `docs/test-time-looping/` before launch.
 
-**Timeline:** Approved and launched on 2026-12-07 as one cluster job on cluster (one GPU). Code: `looped_transolver/contrast.py` and `looped_transolver/lt0.py`, config `configs/lt0.json`, workload `workloads/test-time-looping/`. Checkpoints are trained with gradient checkpointing off, a memory setting that does not change the arithmetic.
+**Timeline:** Approved and launched on 2026-12-07 as one cluster job on cluster (one GPU). Code: `looped_transolver/contrast.py` and `looped_transolver/lt0.py`, config `configs/lt0.json`, workload `workloads/test-time-looping/`. Checkpoints are trained with gradient checkpointing off, a memory setting that does not change the arithmetic. Ran on 2026-12-07 from 20:35 to 23:21 UTC on one NVIDIA B200 (GPU job, code as in commit 8cd6783) and passed all three checks. Median CG iterations rose 1.6 to 1.7 times per contrast step (170, 292, 498, 786) and about 2 times per grid step. U8 reached 1.54% in-distribution error (95% interval 1.43 to 1.64%; U4 1.96%). U8's mean error rose at every contrast step (1.5%, 12.8%, 57%, 82%), and its per-case error had a Spearman correlation of 0.79 with CG iterations. U8 takes 17 ms per update and 2.0 GB at peak. Outputs: `runs/lt0-cluster/` (not committed).
 
 ## LT1: Neural PDE surrogate model failures: does running a shared-weight Transolver block for more loops at test time lower its error?
 
@@ -130,14 +135,19 @@ Novelty is scored 2–3 in `literature-survey.md`.
 
 **Baseline task:** Darcy as in the plan record's shared methods, with the in-distribution test set (contrast 4, 33×33 grid). Control: untied 8-block model (configuration LT-U8), which matches the shared model's compute at 8 loops.
 
-**Intervention and values:** Implements paper contribution C1. Lever `EVAL_LOOPS`, the number of shared-block applications at test time, with values 1, 2, 4, 8, 16, 32 and 64. It changes only inference. The shared model trains as configuration LT-LRI: one shared block, a loop count drawn uniformly from 1 to 8 for each batch, and the input embedding added to the hidden state before every loop. Relative to the earlier fixed-loop model this is a combined design (re-injection and random loop count together); LT3 separates the two. Untied models cannot vary their depth, so they are evaluated once. Two published baselines are trained as well, three seeds each:
+**Intervention and values:** Implements paper contribution C1. Lever `EVAL_LOOPS`, the number of shared-block applications at test time, with values 1, 2, 4, 8, 16, 32 and 64. It changes only inference. The shared model trains as configuration LT-LRI: one shared block, a loop count drawn uniformly from 1 to 8 for each batch, and the input embedding added to the block's input before every loop. It is not added to the residual stream, so the update can shrink to zero at a fixed point. Relative to the earlier fixed-loop model this is a combined design (re-injection and random loop count together); LT3 separates the two. LT-LRI matches LT-U8's compute at 8 loops but has about one-sixth of its parameters (137,000 against 855,000). A second shared model, LT-LRI-W, is identical except for width 320, which matches LT-U8's parameter count (838,000). It separates the effect of looping from the effect of size, at about 5.3 times LT-LRI's compute per loop. Untied models cannot vary their depth, so they are evaluated once. Two published baselines are trained as well, three seeds each:
 
 - LT-DEQ: FNO-DEQ, a weight-tied FNO solved to a fixed point.
 - LT-IRNO: an IRNO-style shared refinement operator.
 
-Each uses its authors' released code where available, pinned to a commit, or else a reimplementation from the paper. Both are evaluated across their own iteration counts. Every comparison between architectures is made at matched forward FLOPs, measured with PyTorch's FLOP counter, not at matched loop counts.
+Each uses its authors' released code where available, pinned to a commit, or else a reimplementation from the paper. Both follow released code: FNO-DEQ from risteskilab/deq-neural-operators at commit 8bf24bd (Anderson solver, phantom gradient), and IRNO from xiaotianliu-dartmouth/Iterative_Refinement_Neural_Operator at commit d5522dd (a shared U-Net refiner). Departures, fixed before any run:
 
-**Hypothesis:** Stated before the run. LT-LRI's error at 16 loops is at least 2% lower than at 4. Error at 64 loops is no more than 2% above error at 16.
+- Both train with the shared recipe's loss (MSE), not their papers' losses (relative L2 for FNO-DEQ; a multi-step spectral loss for IRNO).
+- FNO-DEQ uses 8 Fourier modes instead of 12 (1.07M parameters), and returns the latest solver iterate rather than the lowest-residual one.
+- IRNO has no pretrained base operator for this data. Its FNO base trains for the first half of training, then freezes while the refiner trains, and the U-Net has depth 3 instead of 4 (1.13M parameters). Its 3×3 convolutions are not resolution-independent, so its grid-65 and grid-129 results are confounded.
+- FLOPs for the FNO models add the FFTs and complex products that PyTorch's counter misses. At LT-LRI's cost for 32 loops (9.3 GFLOPs per case on the 33 grid), the matched budgets are 256 FNO-DEQ iterations and about 60 IRNO steps, and both are evaluated up to those counts. Both are evaluated across their own iteration counts. Every comparison between architectures is made at matched forward FLOPs, measured with PyTorch's FLOP counter, not at matched loop counts.
+
+**Hypothesis:** Stated before the run. LT-LRI's error at 16 loops is at least 2% lower than at 4. Error at 64 loops is no more than 2% above error at 16. The same rule is applied to LT-LRI-W as a secondary result.
 
 **Decision rule:**
 
@@ -147,14 +157,15 @@ Each uses its authors' released code where available, pinned to a commit, or els
 
 **Metrics:** Primary: relative L2 against the number of test-time loops, with the 4-to-16 improvement and its interval. Secondary, all exploratory:
 
-- error against measured forward FLOPs for LT-LRI, LT-U8, LT-DEQ and LT-IRNO;
+- error against measured forward FLOPs for LT-LRI, LT-LRI-W, LT-U8, LT-DEQ and LT-IRNO;
+- in-distribution error of LT-LRI and LT-LRI-W at 8 loops against LT-U8, as a capacity check;
 - noise-off error;
 - inference time per loop count;
 - the training-compute ratio.
 
 **Registration:** Predictions are committed in `docs/test-time-looping/` before launch.
 
-**Timeline:** Planned. Trains in the same job as LT2 to LT4.
+**Timeline:** Planned. Trains in the same job as LT2 to LT4: one cluster job on one GPU, training 9 arm-seed tasks at a time in separate processes (`workloads/test-time-looping/lt1.yaml`). Running tasks side by side changes scheduling only, not any task's arithmetic: a local check gave results identical to running them one at a time.
 
 ## LT2: Neural PDE surrogate model failures: can extra test-time loops let a shared-weight Transolver solve harder Darcy problems than it was trained on?
 
@@ -171,19 +182,19 @@ Each uses its authors' released code where available, pinned to a commit, or els
 - Self-composing neural operators (He, Liu and Xu, 2025) list high-contrast tests as future work, so they are the main risk of being scooped.
 - The finer-grid axis overlaps known work on aliasing at untrained resolutions, scored 3, so it is secondary here.
 
-**Baseline task:** The models trained for LT1, with no retraining: LT-LRI, LT-U8, LT-DEQ and LT-IRNO, three seeds each. The test sets come from the same generator at the difficulty levels validated in LT0.
+**Baseline task:** The models trained for LT1, with no retraining: LT-LRI, LT-U8, LT-DEQ and LT-IRNO, three seeds each, with LT-LRI-W as a secondary arm. The test sets come from the same generator at the difficulty levels validated in LT0.
 
-**Intervention and values:** Implements paper contribution C2. Lever `CONTRAST`, 0..3 = 4, 16, 64, 256, and lever `GRID`, 0..2 = 33, 65, 129. Each changes only the test cases. Each lever is swept alone, and the two are combined at (0,0), (3,0), (0,2) and (3,2), 200 cases per cell. `EVAL_LOOPS` runs from 1 to 64 at every level. The primary loop count is fixed in advance at 32, four times the largest training count, so no hard data is used to choose it.
+**Intervention and values:** Implements paper contribution C2. Lever `CONTRAST`, 0..7 = 4, 8, 12, 16, 24, 32, 64, 256, and lever `GRID`, 0..2 = 33, 65, 129. Contrast 8 is the edge of the training range. Each changes only the test cases. Each lever is swept alone, and the two are combined at (0,0), (7,0), (0,2) and (7,2), 200 cases per cell. `EVAL_LOOPS` runs from 1 to 64 at every level. The primary loop count is fixed in advance at 32, four times the largest training count, so no hard data is used to choose it.
 
 **Hypothesis:** Stated before the run.
 
-- H2a: at contrast 64 on the training grid, LT-LRI at 32 loops has at least 10% lower error than LT-U8.
-- H2b: at matched forward FLOPs, LT-LRI is at least 5% better than the better of LT-DEQ and LT-IRNO at contrast 64.
+- H2a: at contrast 32 on the training grid, LT-LRI at 32 loops has at least 10% lower error than LT-U8.
+- H2b: at matched forward FLOPs, LT-LRI is at least 5% better than the better of LT-DEQ and LT-IRNO at contrast 32.
 - The loop count with the lowest error rises with contrast.
 
 **Decision rule:** H2a and H2b are judged separately.
 
-- Supports H2a: the improvement over LT-U8 at contrast 64 is at least 10%, with the lower end of its paired 95% interval above zero.
+- Supports H2a: the improvement over LT-U8 at contrast 32 is at least 10%, with the lower end of its paired 95% interval above zero.
 - Contradicts H2a: the upper end of that interval is below 5%, or LT-U8 is better.
 - Supports H2b: the improvement over the better published baseline is at least 5%, with the interval above zero. The claim is then new beyond prior weight-tied operators.
 - Contradicts H2b: the published baseline is as good or better. The result is then reported as the known fixed-point behaviour reproduced on a Transolver backbone.
@@ -191,7 +202,9 @@ Each uses its authors' released code where available, pinned to a commit, or els
 
 Grid extrapolation is secondary and exploratory. It is reported at grid 129 and the training contrast, but not claimed, because there is no control trained on several resolutions.
 
-**Metrics:** Primary: relative L2 for each difficulty level, arm and loop count, and error against measured FLOPs at contrast 64. Secondary: the loop count with the lowest error at each level (exploratory), noise-off error, the grid axis and the combined cell (3,2).
+**Metrics:** Primary: relative L2 for each difficulty level, arm and loop count, and error against measured FLOPs at contrast 32. Secondary: the same comparisons at contrasts 16 and 64, the loop count with the lowest error at each level (exploratory), noise-off error, the grid axis and the combined cell (7,2).
+
+**Status note:** Changed on 2026-12-07 after LT0 and before any LT2 data existed. The headline level moved from contrast 64 to 32, and contrasts 8, 12, 24 and 32 were added. LT0's untied model already had 57% error at contrast 64, where the input values are twice as far out as anything in training, against 12.8% at contrast 16. Contrast 32, four times beyond the training range, leaves room for extra loops to show a gain. Contrasts 16 and 64 are reported as secondary.
 
 **Registration:** Predictions are committed in `docs/test-time-looping/` before launch.
 
@@ -211,7 +224,7 @@ Grid extrapolation is secondary and exploratory. It is reported at grid 129 and 
 
 **Intervention and values:** Implements paper contribution C3. A 2×2 factorial of lever `INJECT` (off, on: the input embedding is added before every loop) and lever `LOOP_SAMPLING` (fixed 4 loops, or a count drawn uniformly from 1 to 8 per batch). Configurations: LT-LF4 (off, fixed), LT-LF4I (on, fixed), LT-LR (off, random) and LT-LRI (on, random, shared with LT1). Three seeds each. Random sampling averages 4.5 loops per update against 4 for fixed, about 12% more training compute; this is declared and measured.
 
-**Hypothesis:** Stated before the run. Only LT-LRI improves from 4 to 32 loops, on both the in-distribution and the contrast-64 test sets. LT-LF4's error rises beyond 4 loops.
+**Hypothesis:** Stated before the run. Only LT-LRI improves from 4 to 32 loops, on both the in-distribution and the contrast-32 test sets. LT-LF4's error rises beyond 4 loops.
 
 **Decision rule:**
 
@@ -350,19 +363,14 @@ This isolates the leak with no change to training. A separate reference run, con
 
 **Timeline:** Planned. Can run alongside LT1 to LT4.
 
-## Implementation needed before any run
+## Implementation
 
-1. **Generator** (`looped_transolver/data.py`): contrast and grid parameters, two-phase permeability with geometric mean 6, a log-permeability input, contrast sampled log-uniformly for training, and a per-case conjugate-gradient iteration count.
-2. **Model** (`looped_transolver/model.py`):
-   - an `inject` option that adds the input embedding before every loop;
-   - a loop count settable per forward call;
-   - a hidden-state trace;
-   - a switch that turns the slicing noise off.
-   Defaults must reproduce the current model exactly; a unit test checks the outputs and gradients.
-3. **Baselines:** FNO-DEQ and an IRNO-style refinement operator, from the authors' code pinned to a commit where it is released, otherwise reimplemented from the papers. Both must reproduce their published Darcy behaviour in direction before use.
-4. **Training** (`looped_transolver/experiment.py`): per-batch loop-count sampling from a seeded stream shared across arms; the arms LT-U4, LT-U8, LT-LF4, LT-LF4I, LT-LR, LT-LRI, LT-DEQ and LT-IRNO; and FLOP counting.
-5. **Evaluation harness:** every arm × loop count × difficulty cell, with per-case errors saved, plus the existing paired bootstrap.
-6. **Cluster workloads:** an LT0 job, one training job for LT1–LT4 (24 runs), the LT7 job, and an analysis job.
+1. **Generator** (`looped_transolver/contrast.py`): done for LT0. `contrast.ensure` adds missing test levels to an existing dataset from the same seed, so new levels share the test geometries and existing files are never rewritten.
+2. **Looped arms** (`looped_transolver/looping.py`): one shared block with optional re-injection, a fixed or uniform random training loop count, predictions at several loop counts from one pass, a per-case hidden-state trace, and FLOP counting. The width-128 looped arms start from the untied model's first block, embedding and head for the same seed.
+3. **Baselines** (`looped_transolver/baselines.py`): FNO-DEQ and an IRNO-style refinement operator, from the authors' code pinned to a commit where it is released, otherwise reimplemented from the papers.
+4. **Runner** (`looped_transolver/lt1.py`, config `configs/lt1.json`): trains every arm with the shared recipe, draws loop counts from a seeded stream shared across arms, chooses checkpoints on validation, and saves per-case errors for every arm, level and loop count. Each run is saved separately, so a preempted job resumes and arms can be split across jobs.
+5. **Analysis** (`looped_transolver/lt_analysis.py`): the LT1 to LT4 decision rules as written above, with the paired hierarchical bootstrap; runnable on merged outputs.
+6. **Cluster workloads** (`workloads/test-time-looping/`): LT0 done; LT1 to LT4 as one job, or split by arm across GPUs; LT7 later.
 7. **Later, only if gated in:** benchmark adapters for LT5 (from `workloads/stage-benchmarks/load.py`) and the AirCraft pipeline for LT6.
 
 ## Open questions for the reviewer
@@ -370,11 +378,11 @@ This isolates the leak with no change to training. A separate reference run, con
 
 ## Decisions already set (change any before approval)
 
-- **Model size:** width 128, 8 heads, 64 slices.
+- **Model size:** width 128, 8 heads, 64 slices; the parameter-matched looped arm uses width 320.
 - **Thresholds:**
   - LT0: at most 2% in-distribution error.
   - LT1: at least 2% gain from 4 to 16 loops.
-  - LT2: at least 10% better than untied (H2a), and at least 5% better than the best published baseline (H2b).
+  - LT2: at contrast 32, at least 10% better than untied (H2a), and at least 5% better than the best published baseline (H2b).
   - LT4: Spearman correlation of at least 0.5.
   - LT5: at least 3 of 5 benchmarks.
   - LT7: at least 1.5×.

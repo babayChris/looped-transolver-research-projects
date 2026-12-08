@@ -1,0 +1,180 @@
+{
+  "protocol": "smoke test only",
+  "data_seed": 20261207,
+  "base_grid": 33,
+  "train_grid": 17,
+  "train_contrast": [
+    2,
+    8
+  ],
+  "n_train": 64,
+  "n_val": 16,
+  "n_test": 16,
+  "test_contrasts": [
+    4,
+    32,
+    64
+  ],
+  "test_grids": [
+    17,
+    33
+  ],
+  "arms": {
+    "U4": {
+      "kind": "untied",
+      "blocks": 4
+    },
+    "U8": {
+      "kind": "untied",
+      "blocks": 8
+    },
+    "LRI": {
+      "kind": "looped",
+      "inject": true,
+      "sampling": "uniform",
+      "loops": [
+        1,
+        8
+      ]
+    },
+    "LRI-W": {
+      "kind": "looped",
+      "width": 64,
+      "inject": true,
+      "sampling": "uniform",
+      "loops": [
+        1,
+        8
+      ]
+    },
+    "LF4": {
+      "kind": "looped",
+      "inject": false,
+      "sampling": "fixed",
+      "loops": 4
+    },
+    "LF4I": {
+      "kind": "looped",
+      "inject": true,
+      "sampling": "fixed",
+      "loops": 4
+    },
+    "LR": {
+      "kind": "looped",
+      "inject": false,
+      "sampling": "uniform",
+      "loops": [
+        1,
+        8
+      ]
+    },
+    "DEQ": {
+      "kind": "baseline",
+      "name": "DEQ",
+      "kwargs": {
+        "width": 8,
+        "modes": 4,
+        "solver_steps": 8
+      },
+      "eval_loops": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ]
+    },
+    "IRNO": {
+      "kind": "baseline",
+      "name": "IRNO",
+      "kwargs": {
+        "base_steps": 8,
+        "base_width": 8,
+        "base_channels": 8
+      },
+      "eval_loops": [
+        1,
+        2,
+        4,
+        6,
+        8,
+        16,
+        32,
+        64
+      ]
+    }
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "reference_depth": 8,
+  "width": 32,
+  "heads": 4,
+  "slices": 8,
+  "mlp_ratio": 2,
+  "epochs": 4,
+  "batch_size": 8,
+  "lr": 0.001,
+  "eval_every": 2,
+  "eval_seeds": [
+    1001,
+    1002
+  ],
+  "eval_batch": 8,
+  "eval_loops": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "trace_loops": 64,
+  "headline_contrast": 32,
+  "headline_loops": 32,
+  "lt1_arms": [
+    "LRI",
+    "LRI-W"
+  ],
+  "lt1_gain": 0.02,
+  "lt1_drift_ok": 0.02,
+  "lt1_drift_bad": 0.1,
+  "lt2_arm": "LRI",
+  "lt2_secondary_arms": [
+    "LRI-W"
+  ],
+  "h2a_support": 0.1,
+  "h2a_contradict": 0.05,
+  "h2b_support": 0.05,
+  "lt3_arms": {
+    "control": "LF4",
+    "inject_only": "LF4I",
+    "random_only": "LR",
+    "both": "LRI"
+  },
+  "lt3_margin": 0.02,
+  "lt4_arms": [
+    "LRI",
+    "LR",
+    "DEQ"
+  ],
+  "early_exit_tolerance": 0.01,
+  "lt4_support": 0.5,
+  "lt4_support_low": 0.3,
+  "lt4_contradict": 0.2,
+  "launch_order": [
+    "DEQ",
+    "LRI-W",
+    "IRNO",
+    "U8",
+    "LRI",
+    "LR",
+    "LF4I",
+    "LF4",
+    "U4"
+  ]
+}

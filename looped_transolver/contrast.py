@@ -111,20 +111,63 @@ def generate(out_dir, config, workers=1):
         np.savez_compressed(out_dir / f"{name}.npz", coeff=coeff, sol=sol, contrast=contrast.astype(np.float32),
                             residuals=residual)
 
-    test_phases = phase_fields(np.random.default_rng(seeds[2]), config["n_test"], base)
-    for name, contrast, g in levels(config):
-        coeff = np.stack([permeability(p, contrast) for p in subsample(test_phases, g)]).astype(np.float32)
-        sol, residual, iterations = _solve_all(coeff, True, workers)
-        np.savez_compressed(out_dir / f"test_{name}.npz", coeff=coeff, sol=sol,
-                            contrast=np.full(len(coeff), contrast, np.float32), residuals=residual,
-                            cg_iterations=iterations)
-        manifest["levels"][name] = {"contrast": contrast, "grid": g}
-        print(f"generated {name}: median CG iterations {int(np.median(iterations))}", flush=True)
-
-    for path in sorted(out_dir.glob("*.npz")):
-        manifest["files"][path.name] = sha256(path)
+    for name in ("train.npz", "val.npz"):
+        manifest["files"][name] = sha256(out_dir / name)
+    _write_levels(out_dir, config, levels(config), workers, manifest)
     manifest["seconds"] = round(time.time() - started, 1)
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
+    return manifest
+
+
+# Settings that determine the training, validation and test shapes. A dataset can only be
+# extended with new test levels if these match the config it was generated from.
+SHAPE_KEYS = ("data_seed", "base_grid", "train_grid", "train_contrast", "n_train", "n_val", "n_test")
+
+
+def _write_levels(out_dir, config, wanted, workers, manifest):
+    """Solve and write test_<level>.npz for each (name, contrast, grid). The test shapes are
+    regenerated from the same seed, so new levels share geometries with existing ones."""
+    seeds = np.random.SeedSequence(config["data_seed"]).spawn(3)
+    test_phases = phase_fields(np.random.default_rng(seeds[2]), config["n_test"], config["base_grid"])
+    for name, contrast, g in wanted:
+        coeff = np.stack([permeability(p, contrast) for p in subsample(test_phases, g)]).astype(np.float32)
+        sol, residual, iterations = _solve_all(coeff, True, workers)
+        path = out_dir / f"test_{name}.npz"
+        np.savez_compressed(path, coeff=coeff, sol=sol, contrast=np.full(len(coeff), contrast, np.float32),
+                            residuals=residual, cg_iterations=iterations)
+        manifest["levels"][name] = {"contrast": contrast, "grid": g}
+        manifest["files"][path.name] = sha256(path)
+        print(f"generated {name}: median CG iterations {int(np.median(iterations))}", flush=True)
+
+
+def ensure(out_dir, config, workers=1):
+    """Generate the dataset if absent; otherwise add any test levels the config asks for that
+    are missing. Existing files are never rewritten."""
+    import fcntl
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / ".lock", "w") as lock:  # jobs sharing a dataset extend it one at a time
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _ensure_locked(out_dir, config, workers)
+
+
+def _ensure_locked(out_dir, config, workers):
+    if not (out_dir / "manifest.json").exists():
+        return generate(out_dir, config, workers)
+    manifest = json.loads((out_dir / "manifest.json").read_text())
+    mismatched = [k for k in SHAPE_KEYS if manifest["config"].get(k) != config.get(k)]
+    if mismatched:
+        raise ValueError(f"dataset {out_dir} was generated with different {mismatched}")
+    missing = [lv for lv in levels(config) if lv[0] not in manifest["levels"]]
+    if missing:
+        started = time.time()
+        _write_levels(out_dir, config, missing, workers, manifest)
+        manifest.setdefault("extensions", []).append(
+            {"levels": [lv[0] for lv in missing], "seconds": round(time.time() - started, 1)})
+        tmp = out_dir / "manifest.json.tmp"
+        tmp.write_text(json.dumps(manifest, indent=2))
+        tmp.replace(out_dir / "manifest.json")
     return manifest
 
 
