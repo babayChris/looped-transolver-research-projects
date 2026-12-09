@@ -121,8 +121,12 @@ def bootstrap(stat, errors, reps=5000, seed=0):
 
 
 def spearman(a, b):
-    ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
-    return float(np.corrcoef(ra, rb)[0, 1])
+    """Spearman correlation with tied values given their average rank. Loop counts and solver
+    iterations are integers with many ties; ranking them by argsort broke ties in an arbitrary,
+    platform-dependent order (LT4's DEQ correlation came out 0.507 on the cluster, 0.452 on a Mac)."""
+    from scipy.stats import rankdata
+
+    return float(np.corrcoef(rankdata(a), rankdata(b))[0, 1])
 
 
 def analyze(cfg, level_info, cg, errors):
