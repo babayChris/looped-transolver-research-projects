@@ -1,0 +1,77 @@
+{
+  "protocol": "smoke test only",
+  "seeds": [
+    0,
+    1
+  ],
+  "reference_depth": 8,
+  "width": 32,
+  "heads": 4,
+  "slices": 8,
+  "mlp_ratio": 2,
+  "lr": 0.001,
+  "eval_every": 1,
+  "eval_seeds": [
+    1001,
+    1002
+  ],
+  "eval_batch": 4,
+  "eval_loops": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "trace_loops": 16,
+  "val_fraction": 0.34,
+  "arms": {
+    "U8": {
+      "kind": "untied",
+      "blocks": 8
+    },
+    "LRI": {
+      "kind": "looped",
+      "inject": true,
+      "sampling": "uniform",
+      "loops": [
+        1,
+        8
+      ]
+    }
+  },
+  "launch_order": [
+    "U8",
+    "LRI"
+  ],
+  "benchmarks": {
+    "pipe": {
+      "batch_size": 1,
+      "epochs": 2
+    },
+    "airfoil": {
+      "batch_size": 1,
+      "epochs": 2
+    },
+    "darcy85": {
+      "batch_size": 1,
+      "epochs": 2
+    },
+    "elasticity": {
+      "batch_size": 1,
+      "epochs": 2
+    },
+    "plasticity-clean": {
+      "batch_size": 1,
+      "epochs": 2
+    }
+  },
+  "decision": {
+    "control": "U8",
+    "looped": "LRI",
+    "loops": 16,
+    "baseline_loops": 4,
+    "parity_margin": 0.02,
+    "support_count": 3,
+    "contradict_count": 1
+  }
+}

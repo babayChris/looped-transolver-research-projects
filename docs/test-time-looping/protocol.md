@@ -371,7 +371,15 @@ This isolates the leak with no change to training. A separate reference run, con
 4. **Runner** (`looped_transolver/lt1.py`, config `configs/lt1.json`): trains every arm with the shared recipe, draws loop counts from a seeded stream shared across arms, chooses checkpoints on validation, and saves per-case errors for every arm, level and loop count. Each run is saved separately, so a preempted job resumes and arms can be split across jobs.
 5. **Analysis** (`looped_transolver/lt_analysis.py`): the LT1 to LT4 decision rules as written above, with the paired hierarchical bootstrap; runnable on merged outputs.
 6. **Cluster workloads** (`workloads/test-time-looping/`): LT0 done; LT1 to LT4 as one job, or split by arm across GPUs; LT7 later.
-7. **Later, only if gated in:** benchmark adapters for LT5 (from `workloads/stage-benchmarks/load.py`) and the AirCraft pipeline for LT6.
+7. **LT5, implemented 2026-12-09; it runs only if LT2 is supported:** `looped_transolver/benchmarks.py` (adapters following `workloads/stage-benchmarks/load.py`), `looped_transolver/lt5.py` (runner and decision rule, through LT1's `train_and_save`), config `configs/lt5.json`, workload `workloads/test-time-looping/lt5.yaml` (one GPU per benchmark). Settings and departures from the published scripts (thuml/Transolver `PDE-Solving-StandardBenchmark`):
+   - Taken from those scripts: width 128, 8 heads, 64 slices, 500 epochs, and batch sizes pipe 8, airfoil 4, Darcy 4, elasticity 1, plasticity 8.
+   - Kept from the shared methods: MLP ratio 2 (the scripts use 1 except for pipe), Adam with clipping at 1 (the scripts use AdamW with weight decay 1e-5 and clipping at 0.1), and MSE on targets standardised per channel (the scripts use relative L2 loss).
+   - Validation: the last 10% of each training split selects the checkpoint, so models train on 900 cases (plasticity 727, not 808). The published scripts select on test.
+   - Plasticity predicts all 4 channels × 20 time steps at once as 80 outputs; upstream conditions on time. The metric is unchanged: relative L2 over each case's whole trajectory.
+   - Darcy uses raw coordinates, not upstream's unified position encoding.
+   - Published untied numbers (contextual only) are not in the config yet. They will be copied from the Transolver paper's table before analysis.
+   - The parity claim counts a benchmark when the 95% interval of mean(LRI at 16 loops) / mean(U8) − 1 lies below +0.02. The loops claim counts one when the interval of 1 − mean(16 loops) / mean(4 loops) lies above 0.
+8. **Later, only if gated in:** the AirCraft pipeline for LT6.
 
 ## Open questions for the reviewer
 

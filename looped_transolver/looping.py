@@ -120,6 +120,8 @@ def build(spec, seed, base):
     untied model's first block, with the same embedding and head."""
     kind = spec["kind"]
     shape = {k: spec.get(k, base[k]) for k in ("width", "heads", "slices", "mlp_ratio")}
+    # LT5's benchmarks set their own channel counts; the Darcy configs leave the defaults.
+    shape.update({k: base[k] for k in ("input_channels", "output_channels") if k in base})
     if kind == "untied":
         return Untied(make_arm(f"U{spec['blocks']}", seed, reference_depth=base["reference_depth"],
                                checkpointing=False, **shape))

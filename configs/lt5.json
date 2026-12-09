@@ -1,0 +1,83 @@
+{
+  "protocol": "docs/test-time-looping/protocol.md#lt5",
+  "note": "Per-benchmark batch size and epochs from thuml/Transolver PDE-Solving-StandardBenchmark scripts/*.sh and exp_*.py (epochs default 500). Width, heads, slices match those scripts; MLP ratio, optimiser, loss and clipping stay at the study's shared methods.",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "reference_depth": 8,
+  "width": 128,
+  "heads": 8,
+  "slices": 64,
+  "mlp_ratio": 2,
+  "lr": 0.001,
+  "eval_every": 10,
+  "eval_seeds": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "eval_batch": 4,
+  "eval_loops": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "trace_loops": 32,
+  "val_fraction": 0.1,
+  "arms": {
+    "U8": {
+      "kind": "untied",
+      "blocks": 8
+    },
+    "LRI": {
+      "kind": "looped",
+      "inject": true,
+      "sampling": "uniform",
+      "loops": [
+        1,
+        8
+      ]
+    }
+  },
+  "launch_order": [
+    "U8",
+    "LRI"
+  ],
+  "benchmarks": {
+    "pipe": {
+      "batch_size": 8,
+      "epochs": 500
+    },
+    "airfoil": {
+      "batch_size": 4,
+      "epochs": 500
+    },
+    "darcy85": {
+      "batch_size": 4,
+      "epochs": 500
+    },
+    "elasticity": {
+      "batch_size": 1,
+      "epochs": 500
+    },
+    "plasticity-clean": {
+      "batch_size": 8,
+      "epochs": 500
+    }
+  },
+  "decision": {
+    "control": "U8",
+    "looped": "LRI",
+    "loops": 16,
+    "baseline_loops": 4,
+    "parity_margin": 0.02,
+    "support_count": 3,
+    "contradict_count": 1
+  }
+}

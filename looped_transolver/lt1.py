@@ -62,13 +62,15 @@ def loop_errors(model, x, u, stats, device, counts, seed, batch, trace=False):
     else:
         torch.manual_seed(seed)
     errors, deltas = {k: [] for k in counts}, []
+    # Scalars for Darcy; per-channel tensors for LT5's multi-channel benchmarks.
+    u_mean, u_std = (torch.as_tensor(stats[k], device=device) for k in ("u_mean", "u_std"))
     try:
         for i in range(0, len(x), batch):
             preds, change = model.loop_outputs(x[i:i + batch].to(device), counts, trace)
             target = u[i:i + batch].to(device)
             norm = torch.linalg.vector_norm(target, dim=(1, 2))
             for k, p in preds.items():
-                pred = p * stats["u_std"] + stats["u_mean"]
+                pred = p * u_std + u_mean
                 errors[k].append((torch.linalg.vector_norm(pred - target, dim=(1, 2)) / norm).cpu())
             if trace and change is not None:
                 deltas.append(change.cpu())
@@ -183,6 +185,14 @@ def run_task(arm, seed, cfg, data_dir, out, threads):
     torch.set_num_threads(threads)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     data, sets = load_sets(data_dir, cfg)
+    record, arrays = train_and_save(arm, seed, cfg, data, sets, out, device)
+    in_dist = f"on/c{cfg['test_contrasts'][0]:g}_g{cfg['test_grids'][0]}/{record['select_loops']}"
+    return f"done {arm} seed={seed}: val {record['best_val_relative_l2']:.4f} in-distribution {arrays[in_dist].mean():.4f}"
+
+
+def train_and_save(arm, seed, cfg, data, sets, out, device):
+    """Train one arm and seed, evaluate it on every set, and write its files under `out`.
+    Shared by LT1 (Darcy contrast levels) and LT5 (standard benchmarks)."""
     spec = cfg["arms"][arm]
     for attempt in (1, 2):  # protocol: a nonfinite loss is rerun once with the same seed
         try:
@@ -206,8 +216,7 @@ def run_task(arm, seed, cfg, data_dir, out, threads):
             np.savez_compressed(handle, **arrays)
 
     write_atomic(out / "evals" / f"{arm}_seed{seed}.npz", save)
-    in_dist = f"on/c{cfg['test_contrasts'][0]:g}_g{cfg['test_grids'][0]}/{model.select_loops}"
-    return f"done {arm} seed={seed}: val {record['best_val_relative_l2']:.4f} in-distribution {arrays[in_dist].mean():.4f}"
+    return record, arrays
 
 
 def collect(out):
