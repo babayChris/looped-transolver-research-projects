@@ -171,7 +171,8 @@ def load_sets(data_dir, cfg):
 
 
 def write_atomic(path, write):
-    tmp = path.with_name(path.name + ".tmp")
+    # Per-process temp name: seeds of one arm can race to write the shared flops/<arm>.json.
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
     write(tmp)
     tmp.replace(path)
 
