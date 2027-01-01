@@ -72,7 +72,7 @@ For accuracy, we average per-case relative L2 in physical units over four slicin
 
 The [configuration](../../configs/recipe_scaling.json) inherits [LT1](../../configs/lt1.json). The three parallel B200 jobs used the same evaluation code for all arms, including the original Darcy checkpoints. The collection step checks source, input and result hashes, training lengths, validation minima and trace identities. A separate [device comparison](../../output/test-time-looping/recipe-scaling/darcy-device-check.json) of the 12 earlier Darcy checkpoints found a maximum absolute difference below 0.0000015 in relative updates and 0.000057 in relative errors between deterministic CUDA and MPS traces over all 256 steps.
 
-| Job | Manifest and checkpoint references |
+| Data | Manifest and checkpoint references |
 |---|---|
 | Darcy | [Manifest](../../output/test-time-looping/recipe-scaling/darcy8/manifest.json) |
 | Elasticity | [Manifest](../../output/test-time-looping/recipe-scaling/elasticity/manifest.json) |

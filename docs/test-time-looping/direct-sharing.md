@@ -71,9 +71,9 @@ The [earlier project protocol](../parameter-reduction-protocol.md) defines the r
 
 A [two-epoch Mac validation](../../output/test-time-looping/sharing/validation/design.json) exercised the four arms on 64 training, 16 validation and 32 scoring meshes. The local scoring rows 1100–1131 are disjoint from the full test set. MPS uses an identity for the sum over a single point shard. A separate four-process CPU check exercised the packaged code with the original one-rank Gloo collectives. Only the full CUDA runs enter the comparison.
 
-The three cluster jobs completed in parallel in about 58 minutes from first submission to final output. Each used one B200 on `cluster`, partition `gpu`, with a four-hour limit. The four training processes within a seed share its GPU. The three jobs use the same [source manifest](../../output/test-time-looping/sharing/elasticity500/source_manifest.json). cluster IDs in seed order are (job), (job) and (job). The cluster GPU profiles span about 56 minutes apiece, or approximately 2.8 B200-hours total. Individual fit times overlap. The [merged design](../../output/test-time-looping/sharing/elasticity500/design.json) records the source and data hashes, plan, devices and worker checksums.
+The three jobs completed in parallel in about 58 minutes from first submission to final output. Each used one NVIDIA B200 with a four-hour limit. The four training processes within a seed share its GPU. The three jobs use the same [source manifest](../../output/test-time-looping/sharing/elasticity500/source_manifest.json). The GPU profiles span about 56 minutes apiece, or approximately 2.8 B200-hours total. Individual fit times overlap. The [merged design](../../output/test-time-looping/sharing/elasticity500/design.json) records the source and data hashes, plan, devices and worker checksums.
 
-The untouched embedding weights were bitwise identical within each RunPod seed across all four arms. Reinitializing the same seed on the Mac CPU gave different full-model hashes from the Linux workers. Differences in the untouched embedding were at most 1.5 × 10⁻⁸ per scalar across machines. The comparison pairs models within the RunPod jobs. It does not assume bitwise reproducibility across hardware.
+The untouched embedding weights were bitwise identical within each cluster seed across all four arms. Reinitializing the same seed on the Mac CPU gave different full-model hashes from the Linux workers. Differences in the untouched embedding were at most 1.5 × 10⁻⁸ per scalar across machines. The comparison pairs models within the cluster jobs. It does not assume bitwise reproducibility across hardware.
 
 From the project root, put the two original files `Random_UnitCell_XY_10.npy` and `Random_UnitCell_sigma_10.npy` under `data/allocation/elasticity/Meshes/`. For a clean local run use
 
@@ -85,10 +85,9 @@ uv pip install --python "$py" -r workloads/test-time-looping/sharing-requirement
 "$py" scripts/train_direct_sharing.py --device mps --config configs/direct_sharing_validation.json
 ```
 
-To retrieve the original completed jobs with cluster and rebuild the analysis in a new output directory, run
+With the three completed job outputs in `runs/sharing/remote/seed{0,1,2}`, rebuild the analysis in a new output directory with
 
 ```sh
-"$py" workloads/direct-sharing/fetch.py (job) (job) (job)
 "$py" scripts/merge_sharing.py --inputs runs/sharing/remote/seed{0,1,2} \
   --output runs/sharing/reanalysis
 "$py" scripts/sharing_curves.py --inputs runs/sharing/remote/seed{0,1,2} \
@@ -111,15 +110,16 @@ print(limits(paired[:, 2] / paired[:, 1] - 1))
 PYTHON
 ```
 
-The [collector](../../scripts/merge_sharing.py) refuses to overwrite prior results. Downloaded weights, archived logs and cluster profiles remain under `runs/sharing/remote/seed{0,1,2}/`. To load a compact checkpoint, recreate the sharing pattern and copy the named tensors as in `score()` in the driver. The [packager](../../workloads/direct-sharing/pack.py) includes only the source, environment lock and plan. The [job script](../../workloads/direct-sharing/run.sh) expects the raw files already staged on the cluster. It reuses completed fits under a directory keyed by the source manifest.
+The [collector](../../scripts/merge_sharing.py) refuses to overwrite prior results. Downloaded weights, archived logs and GPU profiles remain under `runs/sharing/remote/seed{0,1,2}/`. To load a compact checkpoint, recreate the sharing pattern and copy the named tensors as in `score()` in the driver. The [packager](../../workloads/direct-sharing/pack.py) includes only the source, environment lock and plan. The [job script](../../workloads/direct-sharing/run.sh) expects the raw files under `$WORK_ROOT/datasets`, and copies results to `$OUTPUT_DIR`. It reuses completed fits under a directory keyed by the source manifest.
 
-For a new cluster deployment with that data path, use a fresh bundle directory and run
+To run on another GPU machine, build a fresh bundle and run one job per seed with
 
 ```sh
 "$py" workloads/direct-sharing/pack.py --output runs/sharing/new-bundle
 (
   cd runs/sharing/new-bundle
   for seed in 0 1 2; do
+    OUTPUT_DIR="$PWD/outputs/seed$seed" bash run.sh "$seed"
   done
 )
 ```

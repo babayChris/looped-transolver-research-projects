@@ -68,9 +68,8 @@ def collect(name):
                  batch_size=manifest["batch"], steps=manifest["steps"], fields=manifest["fields"],
                  dimensions=["seed", "case", "step", "field"], noise=key=="traces_noise",
                  draw=cfg["eval_seeds"][0] if key=="traces_noise" else None, device=manifest["device"]))
-    job = (RAW / f"{name}-submit.txt").read_text().split()[0]
-    save(dest / "manifest.json", dict(**manifest, job=job, records=records, sha256=digests))
-    print(name, job, len(records), 'verified trials')
+    save(dest / "manifest.json", dict(**manifest, records=records, sha256=digests))
+    print(name, len(records), 'verified trials')
 
 
 def compare_darcy():

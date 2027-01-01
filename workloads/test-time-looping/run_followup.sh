@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Jobs use separate persistent folders, including partial outputs.
 set -euo pipefail
-user=${WORK_ROOT}
+user=${WORK_ROOT:?set WORK_ROOT to the folder with datasets/ and runs/}
 out="$user/runs/followups-20261225/$1"
 mkdir -p "$out" "${OUTPUT_DIR:?}"
 trap 'cp -r "$out"/. "$OUTPUT_DIR"/' EXIT

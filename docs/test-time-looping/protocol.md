@@ -1,6 +1,6 @@
 # Test-time looping study: experiment protocol (DRAFT for review)
 
-**Status:** Revision 3, 2026-12-07. LT0 was approved, run and passed all three checks (GPU job; results in the LT0 section's timeline and the summary table). LT1 to LT4 are approved in design and implemented, not yet run. Every result cites its git commit.
+**Status:** Revision 3, 2026-12-07. LT0 was approved, run and passed all three checks (results in the LT0 section's timeline and the summary table). LT1 to LT4 are approved in design and implemented, not yet run. Every result cites its git commit.
 
 **Revision 3 changes**, made after LT0 and before any LT1 to LT4 data existed:
 - LT2's headline level moved from contrast 64 to 32, and test contrasts 8, 12, 24 and 32 were added. LT0's untied model had 57% error at contrast 64 against 12.8% at 16, so 64 left little room to see a gain.
@@ -33,7 +33,7 @@
 - Training: Adam with a one-cycle schedule at maximum learning rate 1e-3, batch 16, 300 epochs, gradient clipping at norm 1, MSE on train-normalised targets. Checkpoints are selected by in-distribution validation error only, measured at the arm's training maximum loop count (8 for the random-count arms, 4 for the fixed-count arms). Test data never selects a checkpoint or a loop count. Three training seeds per arm, with paired data order and initialisation across arms.
 - Primary metric: mean per-case relative L2 error of the solution, after undoing normalisation. Each case is averaged over four fixed evaluation draws of the slicing noise. A noise-off evaluation is reported as a secondary metric, because every extra loop adds a noise draw. Forward FLOPs are measured with PyTorch's FLOP counter for every arm and loop count, and comparisons between architectures are made at matched FLOPs, not matched loop counts.
 - Uncertainty: paired hierarchical bootstrap over training seeds and whole test cases (5,000 replicates, two-sided 95% intervals). Correlated mesh points are never resampled. Comparisons that are not primary are labelled exploratory.
-- Compute and hygiene: GPU jobs on the cluster (cluster), one job per experiment where possible. The GPU type, update time and peak memory are recorded per trial, and budgets are set after the first experiment's profiling. A run that ends with nonfinite loss or a crash is an infrastructure error; it is rerun once with the same seed and reported.
+- Compute and hygiene: GPU jobs on a cluster, one job per experiment where possible. The GPU type, update time and peak memory are recorded per trial, and budgets are set after the first experiment's profiling. A run that ends with nonfinite loss or a crash is an infrastructure error; it is rerun once with the same seed and reported.
 
 **Summary table:**
 
@@ -48,7 +48,7 @@
 | LT6 | Untied 4 blocks (industrial setting) on AirCraft | The LT1 recipe | Matches on unseen shapes; at least 10% better on the unseen Mach number | Surface error per channel | Planned, if LT2 is supported |
 | LT7 | Distinct Plasticity test cases | Test cases copied from training | Copied cases show at least 1.5× lower error | Error ratio | Planned |
 
-**paper coverage:** The paper being scoped plays the role of the paper. Its contributions map to levers and experiments as follows.
+**Paper coverage:** The contributions of the paper being scoped map to levers and experiments as follows.
 
 - C1, test-time looping: lever `EVAL_LOOPS` (1, 2, 4, 8, 16, 32, 64), tested alone in LT1 and with difficulty in LT2. Published comparison methods: FNO-DEQ and an IRNO-style model, run in LT1, LT2 and LT4.
 - C2, easy-to-hard generalisation (headline): lever `CONTRAST` (0..7 = 4, 8, 12, 16, 24, 32, 64, 256; headline level 32) is primary. Lever `GRID` (0..2 = 33, 65, 129) is secondary and not claimed. Each is swept alone in LT2, and they are combined at (0,0), (7,0), (0,2) and (7,2).
@@ -115,7 +115,7 @@ Secondary: the per-case rank correlation between U8 error and CG iterations, upd
 
 **Registration:** Predictions are committed in `docs/test-time-looping/` before launch.
 
-**Timeline:** Approved and launched on 2026-12-07 as one cluster job on cluster (one GPU). Code: `looped_transolver/contrast.py` and `looped_transolver/lt0.py`, config `configs/lt0.json`, workload `workloads/test-time-looping/`. Checkpoints are trained with gradient checkpointing off, a memory setting that does not change the arithmetic. Ran on 2026-12-07 from 20:35 to 23:21 UTC on one NVIDIA B200 (GPU job, code as in commit 8cd6783) and passed all three checks. Median CG iterations rose 1.6 to 1.7 times per contrast step (170, 292, 498, 786) and about 2 times per grid step. U8 reached 1.54% in-distribution error (95% interval 1.43 to 1.64%; U4 1.96%). U8's mean error rose at every contrast step (1.5%, 12.8%, 57%, 82%), and its per-case error had a Spearman correlation of 0.79 with CG iterations. U8 takes 17 ms per update and 2.0 GB at peak. Outputs: `runs/lt0-cluster/` (not committed).
+**Timeline:** Approved and launched on 2026-12-07 as one GPU job. Code: `looped_transolver/contrast.py` and `looped_transolver/lt0.py`, config `configs/lt0.json`, workload `workloads/test-time-looping/`. Checkpoints are trained with gradient checkpointing off, a memory setting that does not change the arithmetic. Ran on 2026-12-07 from 20:35 to 23:21 UTC on one NVIDIA B200 (code as in commit 8cd6783) and passed all three checks. Median CG iterations rose 1.6 to 1.7 times per contrast step (170, 292, 498, 786) and about 2 times per grid step. U8 reached 1.54% in-distribution error (95% interval 1.43 to 1.64%; U4 1.96%). U8's mean error rose at every contrast step (1.5%, 12.8%, 57%, 82%), and its per-case error had a Spearman correlation of 0.79 with CG iterations. U8 takes 17 ms per update and 2.0 GB at peak. Outputs: `runs/lt0-cluster/` (not committed).
 
 ## LT1: Neural PDE surrogate model failures: does running a shared-weight Transolver block for more loops at test time lower its error?
 
@@ -165,7 +165,7 @@ Each uses its authors' released code where available, pinned to a commit, or els
 
 **Registration:** Predictions are committed in `docs/test-time-looping/` before launch.
 
-**Timeline:** Planned. Trains in the same job as LT2 to LT4: one cluster job on one GPU, training 9 arm-seed tasks at a time in separate processes (`workloads/test-time-looping/lt1.yaml`). Running tasks side by side changes scheduling only, not any task's arithmetic: a local check gave results identical to running them one at a time.
+**Timeline:** Planned. Trains in the same job as LT2 to LT4: one job on one GPU, training 9 arm-seed tasks at a time in separate processes. Running tasks side by side changes scheduling only, not any task's arithmetic: a local check gave results identical to running them one at a time.
 
 ## LT2: Neural PDE surrogate model failures: can extra test-time loops let a shared-weight Transolver solve harder Darcy problems than it was trained on?
 
@@ -371,7 +371,7 @@ This isolates the leak with no change to training. A separate reference run, con
 4. **Runner** (`looped_transolver/lt1.py`, config `configs/lt1.json`): trains every arm with the shared recipe, draws loop counts from a seeded stream shared across arms, chooses checkpoints on validation, and saves per-case errors for every arm, level and loop count. Each run is saved separately, so a preempted job resumes and arms can be split across jobs.
 5. **Analysis** (`looped_transolver/lt_analysis.py`): the LT1 to LT4 decision rules as written above, with the paired hierarchical bootstrap; runnable on merged outputs.
 6. **Cluster workloads** (`workloads/test-time-looping/`): LT0 done; LT1 to LT4 as one job, or split by arm across GPUs; LT7 later.
-7. **LT5, implemented 2026-12-09; it runs only if LT2 is supported:** `looped_transolver/benchmarks.py` (adapters following `workloads/stage-benchmarks/load.py`), `looped_transolver/lt5.py` (runner and decision rule, through LT1's `train_and_save`), config `configs/lt5.json`, workload `workloads/test-time-looping/lt5.yaml` (one GPU per benchmark). Settings and departures from the published scripts (thuml/Transolver `PDE-Solving-StandardBenchmark`):
+7. **LT5, implemented 2026-12-09; it runs only if LT2 is supported:** `looped_transolver/benchmarks.py` (adapters following `workloads/stage-benchmarks/load.py`), `looped_transolver/lt5.py` (runner and decision rule, through LT1's `train_and_save`), config `configs/lt5.json` (one GPU per benchmark). Settings and departures from the published scripts (thuml/Transolver `PDE-Solving-StandardBenchmark`):
    - Taken from those scripts: width 128, 8 heads, 64 slices, 500 epochs, and batch sizes pipe 8, airfoil 4, Darcy 4, elasticity 1, plasticity 8.
    - Kept from the shared methods: MLP ratio 2 (the scripts use 1 except for pipe), Adam with clipping at 1 (the scripts use AdamW with weight decay 1e-5 and clipping at 0.1), and MSE on targets standardised per channel (the scripts use relative L2 loss).
    - Validation: the last 10% of each training split selects the checkpoint, so models train on 900 cases (plasticity 727, not 808). The published scripts select on test.
@@ -380,9 +380,6 @@ This isolates the leak with no change to training. A separate reference run, con
    - Published untied numbers (contextual only) are not in the config yet. They will be copied from the Transolver paper's table before analysis.
    - The parity claim counts a benchmark when the 95% interval of mean(LRI at 16 loops) / mean(U8) − 1 lies below +0.02. The loops claim counts one when the interval of 1 − mean(16 loops) / mean(4 loops) lies above 0.
 8. **Later, only if gated in:** the AirCraft pipeline for LT6.
-
-## Open questions for the reviewer
-
 
 ## Decisions already set (change any before approval)
 

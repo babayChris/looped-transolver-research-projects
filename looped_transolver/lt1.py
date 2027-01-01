@@ -249,7 +249,7 @@ def main():
     commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() or None
     env = {"device": device_name(device), "torch": torch.__version__, "python": platform.python_version(),
            "host": platform.node(), "commit": commit, "arms": arms, "parallel": args.parallel, "config": cfg}
-    if Path("source_manifest.json").exists():  # written by workloads/test-time-looping/submit.sh
+    if Path("source_manifest.json").exists():  # written by workloads/test-time-looping/snapshot.sh
         env["source_manifest"] = json.loads(Path("source_manifest.json").read_text())
     (args.output / "environment.json").write_text(json.dumps(env, indent=2))
     print(json.dumps({k: v for k, v in env.items() if k != "config"}), flush=True)

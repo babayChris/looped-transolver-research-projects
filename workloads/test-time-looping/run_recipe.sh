@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-user=${WORK_ROOT}
+user=${WORK_ROOT:?set WORK_ROOT to the folder with datasets/ and runs/}
 case "$1" in
   elasticity|pipe33) workers=5 ;;
   darcy8) workers=3 ;;

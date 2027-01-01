@@ -1,7 +1,7 @@
 [project]
 name = "direct-sharing-workload"
 version = "0.1.0"
-description = "cluster GPU workload for the direct weight-sharing comparison"
+description = "GPU workload for the direct weight-sharing comparison"
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "torch==2.15.0",

@@ -13,4 +13,4 @@ Run everything from the repository root. Saved results record the SHA-256 of the
 | Compute allocation | `fetch_allocation_models.py`, `trace_allocation.py`, `dense_allocation.py`, `time_allocation.py` | `compare_allocation_models.py`, `darcy_allocation_baselines.py`, `elasticity_allocation_baseline.py`, `pipe_allocation_baseline.py`, `pod_allocation.py` | `plot_allocation.py` |
 | Budget | | `estimate_compute.py` | |
 
-The LT0 to LT7 runners are modules in `looped_transolver/` (`lt0`, `lt1`, `lt5`, `lt7`, `conditioning`, `deq_efficiency`, `recipe_scaling`). The cluster job files that launched them are in `workloads/`.
+The LT0 to LT7 runners are modules in `looped_transolver/` (`lt0`, `lt1`, `lt5`, `lt7`, `conditioning`, `deq_efficiency`, `recipe_scaling`). The job scripts for GPU runs are in `workloads/`.

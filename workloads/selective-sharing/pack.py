@@ -1,4 +1,4 @@
-"""Assemble three selective-sharing cluster jobs without datasets, weights or credentials."""
+"""Assemble the selective-sharing snapshot without datasets, weights or credentials."""
 import argparse
 import hashlib
 import json
@@ -30,18 +30,6 @@ def pack(dest):
     for name, source in sources.items():
         (dest / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, dest / name)
-    for seed in range(3):
-        (dest / f"seed{seed}.yaml").write_text(f"""name: transolver-selective-elas-s{seed}
-command: bash run.sh {seed}
-backend: slurm
-tags: [test-time-looping, selective-sharing, elasticity]
-resources:
-  nodes: 1
-  gpus_per_node: 1
-  time_limit_minutes: 240
-environment:
-  project: "."
-""")
     files = {str(p.relative_to(dest)): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted(dest.rglob("*")) if p.is_file()}
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()

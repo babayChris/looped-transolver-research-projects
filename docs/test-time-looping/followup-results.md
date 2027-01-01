@@ -56,7 +56,7 @@ The original model (LRI) adds the input embedding before the whole shared block.
 
 At eight loops the redesigned model reduced contrast-32 error from 34.79% to 32.18%, a relative gain of 7.51% (95% interval +2.83% to +12.52%). This comparison was exploratory. The result suggests a benefit from conditioning at a fixed depth in this setting. It provides no evidence for adding computation beyond the trained depth.
 
-GPU job ran all three 300-epoch training trials on an NVIDIA B200. The models matched on 137,418 parameters and the per-seed training loop schedules. Each original checkpoint reproduced its earlier eight-loop validation errors exactly. Recomputing the [summary](../../output/test-time-looping/followups/conditioning/summary.json) from [the six evaluation files](../../output/test-time-looping/followups/conditioning/evals/) reproduced every summary value. See [conditioning code](../../looped_transolver/conditioning.py) and [training records](../../output/test-time-looping/followups/conditioning/runs.json).
+One GPU job ran all three 300-epoch training trials on an NVIDIA B200. The models matched on 137,418 parameters and the per-seed training loop schedules. Each original checkpoint reproduced its earlier eight-loop validation errors exactly. Recomputing the [summary](../../output/test-time-looping/followups/conditioning/summary.json) from [the six evaluation files](../../output/test-time-looping/followups/conditioning/evals/) reproduced every summary value. See [conditioning code](../../looped_transolver/conditioning.py) and [training records](../../output/test-time-looping/followups/conditioning/runs.json).
 
 ## LT7 Plasticity and duplicated cases
 
@@ -72,7 +72,7 @@ The primary ratio uses the first two rows. Each seed uses the identical final ch
 
 The third row is a separate legacy-split reference. This implementation predicts all 80 outputs at once and uses a fixed final checkpoint. The score is specific to this training setup and cannot quantify how much leakage affected a published model. The [LT7 protocol](protocol.md#lt7-neural-pde-surrogate-measurement-how-much-does-testing-on-copies-of-training-cases-flatter-a-surrogates-reported-error) credits the earlier public duplication reports.
 
-GPU job completed all six 500-epoch trials on an NVIDIA B200. The [training records](../../output/test-time-looping/followups/lt7/records/), [per-case errors](../../output/test-time-looping/followups/lt7/evals/) and [ratio with bootstrap interval](../../output/test-time-looping/followups/lt7/summary.json) accompany the [runner](../../looped_transolver/lt7.py).
+One GPU job completed all six 500-epoch trials on an NVIDIA B200. The [training records](../../output/test-time-looping/followups/lt7/records/), [per-case errors](../../output/test-time-looping/followups/lt7/evals/) and [ratio with bootstrap interval](../../output/test-time-looping/followups/lt7/summary.json) accompany the [runner](../../looped_transolver/lt7.py).
 
 ## Verification
 
@@ -80,9 +80,9 @@ All nine new checkpoints loaded successfully with finite weights, and the three 
 
 ## Execution and replay
 
-The original three LRI and three DEQ checkpoints come from GPU job. LT7 job (job) and conditioning job (job) were submitted independently to the project's cluster queue on 25 December. Each requests one GPU. Each bundle includes a snapshot of its source hashes. The run manifests record the input hashes. The conditioning bundle includes only the two required fresh test levels and the LRI weights. The staged cluster files supply training and validation. No prior jobs need to be repeated.
+The original three LRI and three DEQ checkpoints come from the LT1–LT4 job. The LT7 and conditioning jobs ran separately on 25 December. Each used one GPU. Each bundle includes a snapshot of its source hashes. The run manifests record the input hashes. The conditioning bundle includes only the two required fresh test levels and the LRI weights. The staged cluster files supply training and validation. No prior jobs need to be repeated.
 
-GPU job checked the original Darcy hashes and retrieved those two splits for comparison. Local and cluster coefficient arrays, targets, contrasts and normalization statistics are identical. The unconsumed solver residuals differ by at most 1.2 × 10⁻¹⁴. See the [comparison](../../output/test-time-looping/followups/training-check.json) and [new test manifest](../../output/test-time-looping/followups/fresh-darcy.json).
+A separate CPU job checked the original Darcy hashes and retrieved those two splits for comparison. Local and cluster coefficient arrays, targets, contrasts and normalization statistics are identical. The unconsumed solver residuals differ by at most 1.2 × 10⁻¹⁴. See the [comparison](../../output/test-time-looping/followups/training-check.json) and [new test manifest](../../output/test-time-looping/followups/fresh-darcy.json).
 
 Run from the repository root with the locked dependencies. The commands below generate the fresh data, reconstruct the original normalization inputs and measure the frozen DEQ models. Use fresh destinations when replaying. The actual accuracy runs used one process per seed, followed by one timing process to avoid timing under concurrent model load. The combined command uses the same evaluation and timing configuration.
 

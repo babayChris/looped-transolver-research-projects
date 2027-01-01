@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Snapshot the looped_transolver package, configs and protocol into this folder, record
-# checksums and the git state, then submit the given job config with cluster.
+# checksums and the git state, ready to copy to a GPU machine.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../.." && pwd)"
 if [ -e "$here/.venv" ]; then  # a local test environment would be uploaded with the snapshot
-  echo "remove $here/.venv before submitting (it is a local uv cache)" >&2; exit 1
+  echo "remove $here/.venv first (it is a local uv cache)" >&2; exit 1
 fi
 rm -rf "$here/looped_transolver" "$here/configs" "$here/protocol"
 mkdir -p "$here/configs" "$here/protocol"

@@ -51,7 +51,7 @@ Darcy fields have two phases, and the ratio of their permeabilities (the contras
 
 ### 2.3 Evaluation
 
-Error is the relative L2 norm $\lVert \hat{u} - u \rVert_2 / \lVert u \rVert_2$ per case in physical units, averaged over four slicing draws, all test cases and three training seeds. Brackets give 95% intervals from a paired bootstrap that resamples training seeds and whole test cases. Validation data chose every checkpoint in the looping studies. The sharing and plasticity studies use the final epoch. The thresholds for the first looping study were [written down before its data existed](docs/test-time-looping/protocol.md). The recipe and layer studies are exploratory, and their intervals are not adjusted for multiple comparisons.
+Error is the relative L2 norm $\lVert \hat{u} - u \rVert_2 / \lVert u \rVert_2$ per case in physical units, averaged over four slicing draws, all test cases and three training seeds. Brackets give 95% intervals from a paired bootstrap that resamples training seeds and whole test cases. Validation data chose every checkpoint in the looping studies. The sharing and plasticity studies use the final epoch. The generated-Darcy, elasticity, pipe and plasticity models were trained on NVIDIA B200 GPUs in a cluster. The early Darcy archive studies and the layer analysis ran on an Apple M5 Mac. The thresholds for the first looping study were [written down before its data existed](docs/test-time-looping/protocol.md). The recipe and layer studies are exploratory, and their intervals are not adjusted for multiple comparisons.
 
 ## 3. Results
 
@@ -177,7 +177,7 @@ scripts/             measurement, analysis and plotting, listed by study in scri
 tests/               unit tests
 docs/                protocols and full write-ups, indexed in docs/README.md
 output/              saved measurements and figures, described in output/README.md
-workloads/           cluster job definitions and dataset staging
+workloads/           GPU job scripts and dataset staging
 budgets/             compute estimates from the original plan
 third_party/         pinned Transolver and Transolver++ model code, MIT licensed
 ```

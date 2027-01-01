@@ -16,7 +16,7 @@ def pack(name, path):
         target = path / (dest or src.name)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, target)
-    for f in ("pyproject.toml", "uv.lock", "run_followup.sh", f"{name}.yaml"):
+    for f in ("pyproject.toml", "uv.lock", "run_followup.sh"):
         add(HERE / f)
     for f in ("protocol.md", "followups.md"):
         add(ROOT / "docs/test-time-looping" / f, "protocol/" + f)

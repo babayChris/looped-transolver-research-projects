@@ -1,4 +1,4 @@
-"""Build reproducible, separate cluster snapshots without touching earlier runs."""
+"""Build reproducible, separate snapshots without touching earlier runs."""
 import hashlib
 import json
 from pathlib import Path
@@ -38,17 +38,6 @@ def pack(name, dest):
                     add(old / folder / file, "baseline/" + file)
         for file in ("manifest.json", "test_c4_g33.npz", "test_c32_g33.npz"):
             add(ROOT / "data/darcy-fresh-20261225" / file, "fresh/" + file)
-    (dest / "recipe.yaml").write_text(f"""name: recipe-scaling-{name}
-command: bash run_recipe.sh {name}
-backend: slurm
-tags: [test-time-looping, recipe-scaling, {name}]
-resources:
-  nodes: 1
-  gpus_per_node: 1
-  time_limit_minutes: 180
-environment:
-  project: "."
-""")
     manifest = {"git_base": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                 "sha256": {str(p.relative_to(dest)): hashlib.sha256(p.read_bytes()).hexdigest()
                            for p in sorted(dest.rglob("*")) if p.is_file()}}

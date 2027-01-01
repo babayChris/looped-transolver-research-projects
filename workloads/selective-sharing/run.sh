@@ -3,7 +3,7 @@ set -euo pipefail
 case "${1:-}" in 0|1|2) seed=$1 ;; *) echo 'Expected one seed (0,1,2)' >&2; exit 2 ;; esac
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONUNBUFFERED=1
 export HF_HUB_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1
-user=${WORK_ROOT}
+user=${WORK_ROOT:?set WORK_ROOT to the folder with datasets/ and runs/}
 data="$user/datasets/transolver/elasticity/Meshes"
 signature=$(python manifest.py verify)
 run="$user/runs/transolver-selective/$signature/seed$seed"

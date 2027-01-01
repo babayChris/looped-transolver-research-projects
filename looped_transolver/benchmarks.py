@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-# Raw-file layout under the staged root (${WORK_ROOT}/datasets/transolver).
+# Raw-file layout under the staged root (see workloads/stage-benchmarks).
 PLASTICITY_CLEAN = {"train": (0, 808), "test": (808, 888)}
 
 
