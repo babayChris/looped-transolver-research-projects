@@ -165,7 +165,7 @@ Some tests skip unless optional packages are installed. These commands rebuild t
 ```bash
 uv run --locked python scripts/recipe_accuracy.py          # error at every depth
 uv run --locked python scripts/analyze_recipe_scaling.py   # hidden-state updates
-uv run --locked python scripts/analyze_layers.py           # interventions, probes, patching
+uv run --locked --with timm --with torchvision==0.29.2 python scripts/analyze_layers.py   # interventions, probes, patching
 ```
 
 Each linked write-up gives the commands for training and for its other analyses. Checkpoints, training data and raw run folders are about 33 GB and are not in the repository.
