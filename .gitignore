@@ -6,3 +6,5 @@ __pycache__/
 data/
 checkpoints/
 runs/
+.pytest_cache/
+.ruff_cache/
