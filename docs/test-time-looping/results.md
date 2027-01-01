@@ -44,9 +44,9 @@ LT0–LT4 are complete. The [December 7 protocol](protocol.md) predates the Dece
 
 ## Evidence and reproducibility
 
-This AI-assisted summary uses project files and saved job outputs. No new training ran. The LT0 code is recorded in `8cd6783`. The first LT1–LT4 job (`39f6108`) completed 26 tasks before a file-write race left DEQ seed 2 unfinished. A second job (`9d6e3b1`) finished that seed and collected all 27. The recovered archive, checkpoints and original `summary.as-run.json` are under `runs/lt1-cluster-14f85589ea/` locally.
+This AI-assisted summary uses project files and saved job outputs. No new training ran. The LT0 code is recorded in `bf445ba`. The first LT1–LT4 job (`8807e28`) completed 26 tasks before a file-write race left DEQ seed 2 unfinished. A second job (`59467fc`) finished that seed and collected all 27. The recovered archive, checkpoints and original `summary.as-run.json` are under `runs/lt1-cluster-14f85589ea/` locally.
 
-The [analysis](../../looped_transolver/lt_analysis.py) at `7c87d21` corrects tied ranks. Only the three LT4 correlations and their intervals changed. All decisions were unchanged. Error comparisons resample paired seeds and cases 5,000 times. LT4 resamples geometries 2,000 times with seeds averaged. Three seeds limit precision. The diagnostic CSV uses fractional errors and changes. Its five-step change is mean error at five divided by mean error at 32 minus one, with the same paired bootstrap.
+The [analysis](../../looped_transolver/lt_analysis.py) at `cc85af0` corrects tied ranks. Only the three LT4 correlations and their intervals changed. All decisions were unchanged. Error comparisons resample paired seeds and cases 5,000 times. LT4 resamples geometries 2,000 times with seeds averaged. Three seeds limit precision. The diagnostic CSV uses fractional errors and changes. Its five-step change is mean error at five divided by mean error at 32 minus one, with the same paired bootstrap.
 
 To recompute the registered summary from the local evaluations without changing either saved summary, run from the repository root.
 

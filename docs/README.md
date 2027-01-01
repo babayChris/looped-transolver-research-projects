@@ -2,7 +2,7 @@
 
 Start with the [paper-style summary](../README.md). The write-ups below hold the full methods, tables and replay commands for each study. Dates are the dates on which a study finished or a document was fixed.
 
-Protocols were written before their data existed. Their designs, thresholds and decision rules are kept as they were. On 1 January 2027, references to internal tooling were removed from them, so the SHA-256 digests recorded at registration match the earlier versions. Their "planned" labels describe the day they were written. Current status is in this table.
+Protocols were written before their data existed. Their designs, thresholds and decision rules are kept as they were. On 1 January 2027, references to internal tooling were removed from them, so the SHA-256 digests recorded at registration match the earlier versions. The commit history was rewritten for the same reason. Saved manifests from December keep the original commit ID, `7c87d21`, which is `cc85af0` here. Their "planned" labels describe the day they were written. Current status is in this table.
 
 ## Studies
 
