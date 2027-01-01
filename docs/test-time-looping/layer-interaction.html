@@ -1,0 +1,45 @@
+<style>
+#calls{border:1px solid #c6d7de;border-radius:12px;padding:22px;margin:28px 0;font-variant-numeric:tabular-nums;}
+#calls .choose{display:flex;flex-wrap:wrap;gap:14px;}
+#calls label{display:grid;gap:5px;flex:1 1 200px;font-size:14px;font-weight:600;color:#395773}
+#calls select{font:inherit;color:#10364e;background:white;padding:7px 8px;border-radius:5px;border:1px solid #9eb4c7;min-width:0}
+#calls table{background:white;margin:8px 0 14px;font-size:.9em;}
+#calls td,#calls th{text-align:right;padding:8px 10px;white-space:nowrap}
+#calls td:first-child,#calls th:first-child{text-align:left}
+#calls .bar{height:10px;background:#dce7ed;border-radius:5px;display:block;width:100%}
+#calls .bar span{display:block;background:#137c74;height:100%;border-radius:5px}
+#calls .graph{width:31%}
+#calls .note{font-size:14px;color:#466176;margin-bottom:0}
+#calls .summary{font-weight:600;color:#16384e;line-height:1.45}
+@media (max-width:770px) {#calls{padding:12px}#calls .graph{display:none}#calls table{font-size:14px}}
+</style>
+<section id="calls" aria-label="Interactive intervention results">
+<div class="choose">
+<label>Weight sharing<select id="model"><option value="8">8 independent · ABCDEFGH</option><option value="4">4 repeated · ABCDABCD</option><option value="2">2 alternating · ABABABAB</option><option value="1">1 repeated · AAAAAAAA</option></select></label>
+<label>Change one call<select id="action"><option value="weaken">Weaken by 5%</option><option value="skip">Skip completely</option></select></label>
+<label>Evaluate<select id="metric"><option value="relative_l2">Full field</option><option value="highest_decile_l2">Top 10% by stress</option><option value="remaining_l2">Remaining sites</option><option value="relative_peak_error">Peak stress magnitude</option></select></label>
+</div>
+<p class="summary" id="compare" aria-live="polite"></p>
+<table><thead><tr><th>Call · weights</th><th class="graph">Change in error</th><th>Error</th><th>Change (pp)</th><th>95% interval (pp)</th></tr></thead>
+<tbody id="body-rows"></tbody></table>
+<p class="note">Repeated letters use the same weights. Each row changes one position. Bars use the largest absolute change in the current view. Intervals cover paired changes in percentage points. For the peak, the error is the absolute difference in maximum stress divided by the true maximum. Other views show relative L₂.</p>
+</section>
+<script>
+(() => {
+ const data=__ABLATION_JSON__;
+ const el=id=>document.getElementById(id);
+ const signed=x=>(x<0?"−":"+")+Math.abs(x).toFixed(3);
+ function render(){
+   const k=+el("model").value, a=el("action").value, m=el("metric").value;
+   const v=data[k][m], dif=v[a+"_increase"], err=v[a+"_error"];
+   const maximum=Math.max(...dif.map(r=>Math.abs(r[0])));
+   const worst=1+dif.findIndex(r=>r[0]===Math.max(...dif.map(x=>x[0])));
+   const best=1+dif.findIndex(r=>r[0]===Math.min(...dif.map(x=>x[0])));
+   const note=(k===1 && a==="skip")?"All eight skips leave seven applications of the same block. Small differences reflect routing noise.":"Call "+worst+" causes the largest mean error increase. Call "+best+" gives the lowest mean error after the change.";
+   el("compare").textContent="Intact error "+v.intact[0][0].toFixed(3)+"%. "+note;
+   el("body-rows").innerHTML=dif.map(([d,l,h],j)=>'<tr><td>'+(j+1)+' · '+('ABCDEFGH'[j%k])+'</td><td class="graph"><span class="bar"><span style="width:'+100*Math.abs(d)/maximum+'%;background:'+(d<0?'#a04820':'#137c74')+'"></span></span></td><td>'+err[j][0].toFixed(3)+'%</td><td>'+signed(d)+'</td><td>'+signed(l)+' to '+signed(h)+'</td></tr>').join("");
+ }
+ ["model","action","metric"].forEach(id=>el(id).addEventListener("change",render));
+ render();
+})();
+</script>

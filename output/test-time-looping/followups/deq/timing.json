@@ -1,0 +1,50 @@
+{
+  "phase": "timing",
+  "policy_order": [
+    "fixed5",
+    "adaptive",
+    "fixed32"
+  ],
+  "tau": 0.012589254117941675,
+  "cap": 64,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "torch": "2.15.0",
+  "python": "3.12.13",
+  "device": "cpu",
+  "threads": 2,
+  "train_sha256": "fb5ab824b96958bc70ee1c86f7216f960c86e5c9dc881fbfaefb709333e44713",
+  "normalization": {
+    "log_a_mean": 1.7920681238174438,
+    "log_a_std": 0.7263681888580322,
+    "u_mean": 0.005323030054569244,
+    "u_std": 0.00392880430445075
+  },
+  "config_sha256": "ee354b0247fa1be5867d21ab81d46851fc09616626c54700d5924d13bee92326",
+  "fresh_sha256": {
+    "c4_g33": "85d0f59f6d07fb45155d139b67a3f556437e4bbab5371b30b260fb364f59b785",
+    "c32_g33": "972603bd055d5b62239425281f364e610ee691e92631c8211b9ee0781476dd0f"
+  },
+  "checkpoint_sha256": {
+    "0": "fef4ae1bbce79868d009f68e68165e6e32d09d2e11170b35f6e48d8940751f27",
+    "1": "88f8e3cf49197f127fd28574de8159f738d56fa04463674ddac2ff0f7563443f",
+    "2": "59e61b034eb5b14f63fd93a76ce979196de7977bbcbd4c9af34a5ed6794a57db"
+  },
+  "batches": {
+    "c4_g33": [
+      1,
+      16
+    ],
+    "c32_g33": [
+      1,
+      16
+    ]
+  },
+  "warmup": 3,
+  "repeats": 30,
+  "unit": "ms per whole batch",
+  "scope": "resident input through readout, including stopping and synchronization"
+}

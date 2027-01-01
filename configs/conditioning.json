@@ -1,0 +1,15 @@
+{
+  "recipe": "lt1.json",
+  "baseline_job": "14f85589ea",
+  "test_contrasts": [4, 32],
+  "test_grids": [33],
+  "gain_pairs": [[4, 16], [4, 32], [8, 16], [8, 32], [16, 64]],
+  "bootstrap_reps": 5000,
+  "expected_sha256": {
+    "train.npz": "64e047affffff1902e92504854f887bf4acd9ca52a766d03c5ce4a17536931f8",
+    "val.npz": "2c9bc1b3fd4992bec4af9ca54b90cef3e11ae021a56d425f9698c3b0709be39c",
+    "LRI_seed0.pt": "33729e3c68959a61d1dbd778dba309fe4f42c04e826a2aca4e6a8d687db22a52",
+    "LRI_seed1.pt": "77530f9ac62008af1712547c5f22c7c6683af8ae26f9cc6b5704e96ee9336349",
+    "LRI_seed2.pt": "55b970f71f46f865ca8ad0962b8ed89cf7f161d0518d957ef0f71913bcc9ce7e"
+  }
+}

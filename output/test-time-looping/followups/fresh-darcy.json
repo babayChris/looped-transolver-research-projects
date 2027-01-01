@@ -1,0 +1,78 @@
+{
+  "seed": 20261225,
+  "n_test": 200,
+  "source_seed": 20261207,
+  "overlap_at_training_grid": {
+    "train": 0,
+    "val": 0,
+    "test": 0
+  },
+  "levels": {
+    "c4_g33": {
+      "contrast": 4,
+      "grid": 33,
+      "sha256": "85d0f59f6d07fb45155d139b67a3f556437e4bbab5371b30b260fb364f59b785",
+      "max_residual": 4.6902252052380206e-14
+    },
+    "c8_g33": {
+      "contrast": 8,
+      "grid": 33,
+      "sha256": "7af123ef65ce28c489c91ba4d38ac2248a8e5c37a2639a2b7986c68611b4da61",
+      "max_residual": 7.034267022568686e-14
+    },
+    "c12_g33": {
+      "contrast": 12,
+      "grid": 33,
+      "sha256": "c6f10a3131c38bbead2c82dae32c5ee898072dff50be50d9d4ac35aaa64476bd",
+      "max_residual": 8.201242114144023e-14
+    },
+    "c16_g33": {
+      "contrast": 16,
+      "grid": 33,
+      "sha256": "a76d24d05df3f5efe1f0cd14f9054a10dcd8e0df8b090332287b77615cc40183",
+      "max_residual": 9.349722904243571e-14
+    },
+    "c24_g33": {
+      "contrast": 24,
+      "grid": 33,
+      "sha256": "39adf83a64144e9c13242c95ef034ac4d371ac559e2bc163a00586e4064d7141",
+      "max_residual": 1.0014811269288778e-13
+    },
+    "c32_g33": {
+      "contrast": 32,
+      "grid": 33,
+      "sha256": "972603bd055d5b62239425281f364e610ee691e92631c8211b9ee0781476dd0f",
+      "max_residual": 1.454627786556412e-13
+    },
+    "c64_g33": {
+      "contrast": 64,
+      "grid": 33,
+      "sha256": "d168ed755e03cbc0b98cfa47304428a4003f1247d08934bd2636465751923f29",
+      "max_residual": 2.916018361228384e-13
+    },
+    "c256_g33": {
+      "contrast": 256,
+      "grid": 33,
+      "sha256": "163c2e0e772ddedd9e4e29f6ae05eb2aaa51db46b6c2b71cfeb65cd909a87ff1",
+      "max_residual": 9.082347047249672e-13
+    },
+    "c4_g65": {
+      "contrast": 4,
+      "grid": 65,
+      "sha256": "bb25d06118c1ad9f897790c36eb5c18c622e1fd1fe4193678ff5dad4e776c39f",
+      "max_residual": 2.0594212401296175e-13
+    },
+    "c4_g129": {
+      "contrast": 4,
+      "grid": 129,
+      "sha256": "20a9b6dbbab631d2da8b85f581c58678700e21906f98a504e2500411b96641eb",
+      "max_residual": 7.918803501022003e-13
+    },
+    "c256_g129": {
+      "contrast": 256,
+      "grid": 129,
+      "sha256": "df3aeced852e8dba148e862c7162ee8317a0b40f5d827e6e50063d9ae5f7f157",
+      "max_residual": 1.9998595587946146e-11
+    }
+  }
+}

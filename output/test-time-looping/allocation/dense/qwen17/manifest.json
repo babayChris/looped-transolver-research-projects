@@ -1,0 +1,296 @@
+{
+  "model": [
+    "Qwen/Qwen3-1.7B-Base",
+    "ea980cb0a6c2ae4b936e82123acc929f1cec04c1"
+  ],
+  "source": {
+    "repo": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
+    "sha256": {
+      "config.json": "1bb33a92c3548fbc68b889b490e810440435253598835bd71dff0396060c12db",
+      "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+      "model.safetensors": "6df85b39330e5a425ee36253d0f894e4387e4f0a15b9c53cb467d668e6b3a841"
+    },
+    "safetensors": {
+      "parameters": {
+        "BF16": 1720574976
+      },
+      "total": 1720574976,
+      "totalFileSize": 3441185608
+    }
+  },
+  "frozen": {
+    "prompts.json": "7734b6677cd668b7a8c337534daea29ee3c6b137576f3407aebd8c2ac6402b46",
+    "pilot.json": "8b7ab7d4a3b3d238c429bf066e1c53bfa3d89b75f0f9563ff1a50891de6579fa",
+    "pde/frozen.json": "4b92e78c25662bda6b330fcee2f63b447daebe7c1d7b54c4a4a8fdf5e9387a72"
+  },
+  "script": "27f8a467a46a493610555e37623464285df0ef43ebfacc2a2340f05651a905ab",
+  "parameters": 1720574976,
+  "config": {
+    "num_hidden_layers": 28,
+    "hidden_size": 2048,
+    "intermediate_size": 6144,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "vocab_size": 151936,
+    "tie_word_embeddings": true
+  },
+  "setup_seconds": 1.3312739169923589,
+  "device": "mps",
+  "weight_mps_bytes": 3456354560,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "transformers": "4.54.1",
+  "precision": "bfloat16",
+  "attention": "causal SDPA, use_cache=False",
+  "label_ids": [
+    362,
+    425,
+    356,
+    422
+  ],
+  "scoring": "Direct logits at last unpadded position for A-D prefixed with one space.",
+  "rotations": "Columns 0..3 are aligned to original choices after each left-shift of the options. Average probabilities over all four shifts, including identity.",
+  "timing": "Synchronized elapsed time from batch packing to four logits per prompt on CPU.",
+  "pilot": {
+    "trials": [
+      {
+        "batch": 8,
+        "policy": "pad",
+        "max_abs_probability_diff": 0.06150251923306582,
+        "mismatches": 2,
+        "diff_by_prompt": [
+          0.0,
+          0.0,
+          0.05234536800261835,
+          0.06150251923306582,
+          0.05363704829833982,
+          0.0,
+          0.05158234085726793,
+          0.0
+        ]
+      },
+      {
+        "batch": 8,
+        "policy": "exact",
+        "max_abs_probability_diff": 0.06150251923306582,
+        "mismatches": 2,
+        "diff_by_prompt": [
+          0.0038817426617873303,
+          0.028771856387012407,
+          0.05234536800261835,
+          0.06150251923306582,
+          0.05363704829833982,
+          0.0,
+          0.05158234085726793,
+          0.0
+        ]
+      },
+      {
+        "batch": 4,
+        "policy": "exact",
+        "max_abs_probability_diff": 0.06150251923306582,
+        "mismatches": 0,
+        "diff_by_prompt": [
+          0.0,
+          0.0,
+          0.05234536800261835,
+          0.06150251923306582,
+          0.0,
+          0.0,
+          0.0,
+          0.044171849917733264
+        ]
+      },
+      {
+        "batch": 1,
+        "policy": "exact",
+        "max_abs_probability_diff": 0.0,
+        "mismatches": 0,
+        "diff_by_prompt": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "selected": {
+      "batch": 1,
+      "policy": "exact",
+      "max_abs_probability_diff": 0.0,
+      "mismatches": 0,
+      "diff_by_prompt": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ids": [
+      "pilot-addition-000",
+      "pilot-addition-001",
+      "pilot-addition-002",
+      "pilot-addition-003",
+      "pilot-relations-000",
+      "pilot-relations-001",
+      "pilot-relations-002",
+      "pilot-relations-003"
+    ]
+  },
+  "trace_sha256": "0570be7b3c46c028f67111400fea412194fadb9d4393d252965b48f768d20967",
+  "tasks": {
+    "addition": {
+      "n": 256,
+      "lengths": {
+        "min": 36,
+        "max": 46
+      },
+      "rotations": [
+        {
+          "shift": 0,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 17.282000028470065,
+          "median_batch_seconds": 0.05891764548141509
+        },
+        {
+          "shift": 1,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 14.625242704933044,
+          "median_batch_seconds": 0.05691241650492884
+        },
+        {
+          "shift": 2,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 14.593277290754486,
+          "median_batch_seconds": 0.05650558351771906
+        },
+        {
+          "shift": 3,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 15.821273416338954,
+          "median_batch_seconds": 0.061586374969920143
+        }
+      ],
+      "accuracy": 0.328125,
+      "loss": 1.38208950402008,
+      "entropy": 1.17391725933359,
+      "ensemble_accuracy": 0.35546875,
+      "ensemble_loss": 1.2761870451723187,
+      "ensemble_entropy": 1.245041042601171
+    },
+    "relations": {
+      "n": 256,
+      "lengths": {
+        "min": 97,
+        "max": 97
+      },
+      "rotations": [
+        {
+          "shift": 0,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 21.61809182545403,
+          "median_batch_seconds": 0.08404545849771239
+        },
+        {
+          "shift": 1,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 20.75472175498726,
+          "median_batch_seconds": 0.0809914999990724
+        },
+        {
+          "shift": 2,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 22.63571924524149,
+          "median_batch_seconds": 0.08839454100234434
+        },
+        {
+          "shift": 3,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 23.144252510392107,
+          "median_batch_seconds": 0.09020108301774599
+        }
+      ],
+      "accuracy": 0.28515625,
+      "loss": 1.437962033832755,
+      "entropy": 1.3249494283421241,
+      "ensemble_accuracy": 0.26953125,
+      "ensemble_loss": 1.4015968799902039,
+      "ensemble_entropy": 1.3564236104185
+    },
+    "pooled": {
+      "n": 512,
+      "lengths": {
+        "min": 36,
+        "max": 97
+      },
+      "rotations": [
+        {
+          "shift": 0,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 38.900091853924096,
+          "median_batch_seconds": 0.08208933347486891
+        },
+        {
+          "shift": 1,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 35.3799644599203,
+          "median_batch_seconds": 0.07138570849201642
+        },
+        {
+          "shift": 2,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 37.228996535995975,
+          "median_batch_seconds": 0.07985700049903244
+        },
+        {
+          "shift": 3,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 38.96552592673106,
+          "median_batch_seconds": 0.07703543751267716
+        }
+      ],
+      "accuracy": 0.306640625,
+      "loss": 1.4100257689264175,
+      "entropy": 1.249433343837857,
+      "ensemble_accuracy": 0.3125,
+      "ensemble_loss": 1.3388919625812612,
+      "ensemble_entropy": 1.3007323265098356
+    }
+  }
+}

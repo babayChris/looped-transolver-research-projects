@@ -1,0 +1,8 @@
+{
+  "description": "CPU time for slopes, ranks, all three frozen scores and one top-half selection on precomputed state summaries. Excludes network, tracing, ID hashing and data transfer.",
+  "cases_per_call": 32,
+  "depth": 8,
+  "timed_calls": 300,
+  "median_ms": 0.04579196684062481,
+  "p95_ms": 0.05141046131029726
+}

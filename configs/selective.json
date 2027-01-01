@@ -1,0 +1,105 @@
+{
+  "tag": "selective500",
+  "dataset": "Native Elasticity",
+  "data": {
+    "Random_UnitCell_XY_10.npy": "29c615b7c8b0ef94252e4def4cd9999653b8759104619eb728b91a1cac5b665f",
+    "Random_UnitCell_sigma_10.npy": "eb8102b580001bab80ee99bfc33289f727491e1d8edab2a4a94abc37a348fa1a"
+  },
+  "splits": {
+    "fit": [
+      0,
+      1000
+    ],
+    "validation": [
+      1000,
+      1100
+    ],
+    "test": [
+      1132,
+      1800
+    ]
+  },
+  "model": {
+    "width": 128,
+    "heads": 8,
+    "slices": 64,
+    "mlp_ratio": 1,
+    "channels": 2
+  },
+  "blocks": [
+    "ABABACCC",
+    "ABCABCAB",
+    "ABBBBBBC",
+    "ABCCCCCD"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "batch": 8,
+  "lr": 0.001,
+  "epochs": 500,
+  "val_iter": 10,
+  "draws": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "primary": "ABABACCC vs ABCDEFGH. Reuse the top three positions in proportion to 5% sensitivity using largest remainder. Alternate 1 and 2 five times, then repeat 8 three times. Compare final mean relative L2 and paired 95% interval to the original 2% margin.",
+  "retention": "Upper paired 95% percentile bound on relative increase at most 2%, inherited from the repository parameter-reduction study. Report compression separately.",
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 20261226
+  },
+  "ranking_sha256": "ace53ec103f00d76217f1936e332fcab1adbd1a62481f14376392fd371e2781a",
+  "ranking": [
+    1,
+    8,
+    2,
+    3,
+    4,
+    7,
+    6,
+    5
+  ],
+  "sources": {
+    "ABABACCC": [
+      1,
+      2,
+      8
+    ],
+    "ABCABCAB": [
+      1,
+      2,
+      8
+    ],
+    "ABBBBBBC": [
+      1,
+      2,
+      8
+    ],
+    "ABCCCCCD": [
+      1,
+      2,
+      3,
+      8
+    ]
+  },
+  "secondary": "Compare to ABCABCAB and ABBBBBBC with identical initialization and number of weights, plus ABCCCCCD vs ABCDABCD at the four-block budget. Compare retraining vs immediate substitution on frozen models.",
+  "previous": {
+    "k8_s0": "faf3897934298ccf82668c8d38919d7d150f88e73e12f8b5fa3c7a72361b4b11",
+    "k8_s1": "02f66344416ffe757ec8fd1e52ed06772803d88792c42a741249004cacb43a82",
+    "k8_s2": "cadd8d8312c790d6036d72be039a7fdf84624c014bca5d0d5a480c2b56496348",
+    "k4_s0": "4c0c2c51aa5faaca6b5f9602dba3b26f0e91adc9674ca97766daea971653bae6",
+    "k4_s1": "4ea0bd18af94074aad06aecc23640ab1d848f2cbe7966d890d072cd1e0e6663e",
+    "k4_s2": "1a50d94d2ac116d1c5f69e00755b9d291dd88099de4c528567115a7f9e083b1f",
+    "k2_s0": "367fd8512e8e852dc67baf92063460de1e32f0265b15375c7501d3629a195027",
+    "k2_s1": "9194ab679892144f3eb1b06fb8fd9b4c66c16867ecdc988d28eb519103c86bff",
+    "k2_s2": "592d2228919699e1631d2113a16678f60b983351174dba2a22f54c585b648845",
+    "k1_s0": "22ca539c3abb8676457cdeefe988f8a67148a312eae853660aa94304ea41fb5b",
+    "k1_s1": "5823c6f67bca49145720cfebd50ef5a20ce4caede29ca3992da67e88d80a90b1",
+    "k1_s2": "d0bf5ccedfd034da340c014e9f5bd1386d516d9838f27aabb111922513413646"
+  }
+}

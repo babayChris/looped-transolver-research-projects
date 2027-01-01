@@ -1,0 +1,110 @@
+{
+  "dataset": "elasticity",
+  "selected": {
+    "scale": 1.0,
+    "sigma": 3.2226416712434194,
+    "ridge": 0.001,
+    "rank": "full",
+    "val_error": 0.03764921985565056
+  },
+  "validation_count": 968,
+  "median_train_distance": 3.2226416712434194,
+  "error": 0.038383149144292916,
+  "ci95_error": [
+    0.03657207403625083,
+    0.04030156173195695
+  ],
+  "lf8i8_error": 0.043510933611541985,
+  "ci95_lf8i8": [
+    0.03658111378946342,
+    0.049555251327964164
+  ],
+  "lf8i8_seed_errors": [
+    0.049487636825069785,
+    0.03625460936687887,
+    0.04479055464267731
+  ],
+  "difference": 0.005127784467249069,
+  "ci95_difference": [
+    -0.0019131966785321084,
+    0.010970614672064581
+  ],
+  "gain_vs_lf8i8": 0.11785048128429132,
+  "ci95_vs_lf8i8": [
+    -0.052881293601276615,
+    0.22305100477724096
+  ],
+  "metadata": {
+    "data": {
+      "file": "elasticity.npz",
+      "sha256": "fe2c9b1d7c4ecf7528f52f7012b77650e7d0e40efdf64bf3c3991deae544e78f",
+      "shapes": {
+        "train_x": [
+          900,
+          972,
+          2
+        ],
+        "train_y": [
+          900,
+          972,
+          1
+        ],
+        "val_x": [
+          100,
+          972,
+          2
+        ],
+        "val_y": [
+          100,
+          972,
+          1
+        ],
+        "test_x": [
+          200,
+          972,
+          2
+        ],
+        "test_y": [
+          200,
+          972,
+          1
+        ]
+      },
+      "splits": {
+        "train": [
+          0,
+          900
+        ],
+        "val": [
+          900,
+          1000
+        ],
+        "test": [
+          1800,
+          2000
+        ]
+      },
+      "split_convention": "zero-based half-open raw row ranges",
+      "val_fraction": 0.1,
+      "exact_input_overlap_across_splits": 0,
+      "sampling": "native 972 points"
+    },
+    "accuracy_sha256": "6b8f3630c5b9db1a8a22c4e9c47c976ac478f686557ed1905861ed02e116830a",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "reference": "LF8I at loop 8, seeds 0,1,2. Within-seed errors average slice draws 1001-1004.",
+    "error": "Mean per-case relative L2 in physical units. All results use fractions.",
+    "difference": "LF8I mean minus POD mean. Positive favors POD.",
+    "gain_vs_lf8i8": "One minus POD mean divided by LF8I mean. Positive favors POD.",
+    "kernel": "Flatten XY standardized by training channel. exp(-distance^2/(2*sigma^2)), sigma = scale times median pair distance. Add ridge times I to training Gram.",
+    "pod": "Subtract training mean field by node. Keep leading right singular vectors of the centered training fields. Full uses direct field regression without truncation.",
+    "selection": "Minimum mean validation error. First grid row breaks ties. No validation refit.",
+    "bootstrap": {
+      "replicates": 5000,
+      "seed": 20261225,
+      "coverage": 0.95,
+      "method": "Percentile. Resample paired whole test cases and LF8I training seeds independently, crossing them. The POD model is deterministic. Conditional on trained models and validation selection."
+    },
+    "ordering": "This model depends on the supplied point order. Pipe has corresponding grid indices. Elasticity uses raw node indices on irregular meshes, with no extra registration. Independent point permutations would change the model."
+  }
+}

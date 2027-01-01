@@ -1,0 +1,76 @@
+{
+  "phase": "accuracy",
+  "policy_order": [
+    "fixed5",
+    "adaptive",
+    "fixed32"
+  ],
+  "tau": 0.012589254117941675,
+  "cap": 64,
+  "seeds": [
+    1
+  ],
+  "torch": "2.15.0",
+  "python": "3.12.13",
+  "device": "cpu",
+  "threads": 2,
+  "train_sha256": "fb5ab824b96958bc70ee1c86f7216f960c86e5c9dc881fbfaefb709333e44713",
+  "normalization": {
+    "log_a_mean": 1.7920681238174438,
+    "log_a_std": 0.7263681888580322,
+    "u_mean": 0.005323030054569244,
+    "u_std": 0.00392880430445075
+  },
+  "config_sha256": "ee354b0247fa1be5867d21ab81d46851fc09616626c54700d5924d13bee92326",
+  "fresh_sha256": {
+    "c4_g33": "85d0f59f6d07fb45155d139b67a3f556437e4bbab5371b30b260fb364f59b785",
+    "c8_g33": "7af123ef65ce28c489c91ba4d38ac2248a8e5c37a2639a2b7986c68611b4da61",
+    "c12_g33": "c6f10a3131c38bbead2c82dae32c5ee898072dff50be50d9d4ac35aaa64476bd",
+    "c16_g33": "a76d24d05df3f5efe1f0cd14f9054a10dcd8e0df8b090332287b77615cc40183",
+    "c24_g33": "39adf83a64144e9c13242c95ef034ac4d371ac559e2bc163a00586e4064d7141",
+    "c32_g33": "972603bd055d5b62239425281f364e610ee691e92631c8211b9ee0781476dd0f",
+    "c64_g33": "d168ed755e03cbc0b98cfa47304428a4003f1247d08934bd2636465751923f29",
+    "c256_g33": "163c2e0e772ddedd9e4e29f6ae05eb2aaa51db46b6c2b71cfeb65cd909a87ff1",
+    "c4_g65": "bb25d06118c1ad9f897790c36eb5c18c622e1fd1fe4193678ff5dad4e776c39f",
+    "c4_g129": "20a9b6dbbab631d2da8b85f581c58678700e21906f98a504e2500411b96641eb",
+    "c256_g129": "df3aeced852e8dba148e862c7162ee8317a0b40f5d827e6e50063d9ae5f7f157"
+  },
+  "checkpoint_sha256": {
+    "1": "88f8e3cf49197f127fd28574de8159f738d56fa04463674ddac2ff0f7563443f"
+  },
+  "batches": {
+    "c4_g33": [
+      8
+    ],
+    "c8_g33": [
+      8
+    ],
+    "c12_g33": [
+      8
+    ],
+    "c16_g33": [
+      8
+    ],
+    "c24_g33": [
+      8
+    ],
+    "c32_g33": [
+      8
+    ],
+    "c64_g33": [
+      8
+    ],
+    "c256_g33": [
+      8
+    ],
+    "c4_g65": [
+      2
+    ],
+    "c4_g129": [
+      1
+    ],
+    "c256_g129": [
+      1
+    ]
+  }
+}

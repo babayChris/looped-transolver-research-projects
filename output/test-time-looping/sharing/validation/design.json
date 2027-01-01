@@ -1,0 +1,72 @@
+{
+  "plan": {
+    "tag": "validation",
+    "dataset": "Native Elasticity",
+    "data": {
+      "Random_UnitCell_XY_10.npy": "29c615b7c8b0ef94252e4def4cd9999653b8759104619eb728b91a1cac5b665f",
+      "Random_UnitCell_sigma_10.npy": "eb8102b580001bab80ee99bfc33289f727491e1d8edab2a4a94abc37a348fa1a"
+    },
+    "splits": {
+      "fit": [
+        0,
+        64
+      ],
+      "validation": [
+        1000,
+        1016
+      ],
+      "test": [
+        1100,
+        1132
+      ]
+    },
+    "model": {
+      "width": 128,
+      "heads": 8,
+      "slices": 64,
+      "mlp_ratio": 1,
+      "channels": 2
+    },
+    "blocks": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "seeds": [
+      0
+    ],
+    "batch": 8,
+    "lr": 0.001,
+    "epochs": 2,
+    "val_iter": 10,
+    "draws": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "primary": "Pipeline and score validation on unused rows only. No claim about final accuracy.",
+    "retention": "Upper paired 95% percentile bound on relative increase at most 2%, inherited from the repository parameter-reduction study. Report compression separately.",
+    "bootstrap": {
+      "replicates": 5000,
+      "seed": 20261225
+    }
+  },
+  "release": "d5a23bc734a0ebac56384cf72049a26af9673452",
+  "upstream": {
+    "Transolver_plus.py": "b5b73c2b1f21f06397bd53d800bb70627033920e5c95d4ecb2b0527cfc225a24",
+    "train_airplane.py": "d48d3f2d236e8edc4a135931e32ee0d34ca4ec29bf4b647e800c16aa95024399"
+  },
+  "implementation": {
+    "train_direct_sharing.py": "75e9d626de2808ea1cc27a63bac1369040d0f66896046c838971bc992c1f8ac8",
+    "direct_sharing.py": "d293be84286b42bdf7582a5e6abdd1067908007dad620bdd53cf60105b08bdc8"
+  },
+  "device": "mps",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "actual_worker_seed": null,
+  "parallel": 1,
+  "gpu": null,
+  "hparam_steps": 18
+}

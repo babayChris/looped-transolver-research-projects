@@ -1,0 +1,585 @@
+{
+  "metadata": {
+    "description": "Exploratory inference-only sharing of THUML's public Elasticity checkpoint.",
+    "sources": {
+      "checkpoint": "https://drive.google.com/file/d/1VqFxAEM-C83h5GEHEMw7Z7AnCWFrm-2F/view",
+      "release": "https://github.com/thuml/Transolver_plus/blob/d5a23bc734a0ebac56384cf72049a26af9673452/README.md#L31-L32",
+      "authors_reply": "https://github.com/thuml/Transolver_plus/issues/8#issuecomment-4550999907",
+      "aircraft_attention": "https://github.com/thuml/Transolver_plus/blob/d5a23bc734a0ebac56384cf72049a26af9673452/models/Transolver_plus.py#L16-L81",
+      "original_attention": "https://github.com/thuml/Transolver/blob/75e0f67643806a81cd1d3f6adc88dd8c02416fe7/PDE-Solving-StandardBenchmark/model/Physics_Attention.py#L6-L56",
+      "original_model": "https://github.com/thuml/Transolver/blob/75e0f67643806a81cd1d3f6adc88dd8c02416fe7/PDE-Solving-StandardBenchmark/model/Transolver_Irregular_Mesh.py",
+      "original_elasticity": "https://github.com/thuml/Transolver/blob/75e0f67643806a81cd1d3f6adc88dd8c02416fe7/PDE-Solving-StandardBenchmark/exp_elas.py",
+      "paper": "https://arxiv.org/html/2502.02414v2#A1.T5"
+    },
+    "checkpoint_sha256": "5e3b1c0052bb20acf64b378567c19a50f864dd0f980b52c16680cd36c3b02561",
+    "cache_sha256": "fe2c9b1d7c4ecf7528f52f7012b77650e7d0e40efdf64bf3c3991deae544e78f",
+    "torch": "2.15.0",
+    "device": "cpu",
+    "test_indices": [
+      1800,
+      2000
+    ],
+    "evaluation_batch": 8,
+    "gumbel_draws": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "loading": "torch.load(weights_only=True, map_location='cpu'). No author scripts executed.",
+    "architecture": "Eight pre-LN blocks, dimension 128, 8 heads, 64 slices, MLP ratio 1. Independent routing and feature projections. Preserve the coordinate encoder, placeholder and final LayerNorm plus scalar head for all variants.",
+    "rule": "For k distinct blocks at 8 calls, first uses original block t mod k at zero-based call t. Mean uses the elementwise average of original blocks with the same index modulo k. All per-block parameters are included. No fitting, matching or recalibration.",
+    "counts": "parameters counts stored scalar values including unused temperature MLP tensors. active_parameters excludes those only when projection is disabled.",
+    "primary": "static",
+    "calibration": {
+      "train_range": [
+        0,
+        32
+      ],
+      "schema": {
+        "scalar_temperatures_above_one": 51,
+        "projection_bias_values": 520,
+        "nonzero_projection_bias_values": 0,
+        "fx_x_projections_differ": true
+      },
+      "rows": [
+        {
+          "projected": false,
+          "noisy": false,
+          "error": 0.004397544558742084
+        },
+        {
+          "projected": false,
+          "noisy": true,
+          "error": 0.3247688430128619
+        },
+        {
+          "projected": true,
+          "noisy": false,
+          "error": 0.004471643165743444
+        },
+        {
+          "projected": true,
+          "noisy": true,
+          "error": 0.3237257102737203
+        }
+      ]
+    },
+    "reconstruction": "Chosen before evaluating the test set using checkpoint structure, source code and training rows 0:32. Global output mean and sample SD from rows 0:1000. Static uses headwise bias clamped to [0.01,1], deterministic softmax, two projections. All 520 temperature-MLP biases are exactly zero and 51/64 head biases exceed one. These are clues, not proof of how the release was trained.",
+    "sensitivities": "Projected adds the publicly described temperature MLP to the head bias, lower bound 0.01. Gumbel control also adds the AirCraft slicing noise using the same random draws across all arms. Both keep the two projections in the Elasticity weights. Deterministic results are evaluated once because no random numbers are consumed.",
+    "caveat": "The standard-benchmark forward is unavailable. The public AirCraft implementation has one feature projection and is incompatible with this checkpoint. The noisy control has poor unmodified accuracy even on training meshes. This tests immediate cyclic substitution in one trained model. It cannot estimate the performance of training with tied weights.",
+    "reference_error": 0.0052,
+    "metric": "Mean per-case relative L2, in fractions. Changes are candidate minus untied on the same meshes.",
+    "bootstrap": {
+      "seed": 20261225,
+      "reps": 5000,
+      "method": "Paired 95% percentile intervals over test cases only. One checkpoint, averaging all draws before resampling. No training-seed uncertainty."
+    }
+  },
+  "rows": [
+    {
+      "mode": "static",
+      "arm": "untied",
+      "unique": 8,
+      "calls": 8,
+      "parameters": 722889,
+      "active_parameters": 713665,
+      "error": 0.005656755300005898,
+      "median": 0.005049468716606498,
+      "error_by_draw": [
+        0.005656755300005898
+      ],
+      "ci95": [
+        0.005354893549112603,
+        0.005981167679681676
+      ],
+      "difference": 0.0,
+      "difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "cases_worse": 0
+    },
+    {
+      "mode": "static",
+      "arm": "first_4",
+      "unique": 4,
+      "calls": 8,
+      "parameters": 378533,
+      "active_parameters": 373921,
+      "error": 1.2575440359115602,
+      "median": 1.254481017589569,
+      "error_by_draw": [
+        1.2575440359115602
+      ],
+      "ci95": [
+        1.2333678210899235,
+        1.2817620907500387
+      ],
+      "difference": 1.2518872806115542,
+      "difference_ci95": [
+        1.2276688642505031,
+        1.2761072960908348
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "static",
+      "arm": "first_2",
+      "unique": 2,
+      "calls": 8,
+      "parameters": 206355,
+      "active_parameters": 204049,
+      "error": 1.1310246235132217,
+      "median": 1.127852439880371,
+      "error_by_draw": [
+        1.1310246235132217
+      ],
+      "ci95": [
+        1.112160040177405,
+        1.150066072538495
+      ],
+      "difference": 1.1253678682132158,
+      "difference_ci95": [
+        1.1065375867843976,
+        1.1444368164514598
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "static",
+      "arm": "first_1",
+      "unique": 1,
+      "calls": 8,
+      "parameters": 120266,
+      "active_parameters": 119113,
+      "error": 1.779927950501442,
+      "median": 1.7772408723831177,
+      "error_by_draw": [
+        1.779927950501442
+      ],
+      "ci95": [
+        1.750968486249447,
+        1.8088494997918605
+      ],
+      "difference": 1.774271195201436,
+      "difference_ci95": [
+        1.7453315786774912,
+        1.8031019759014888
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "static",
+      "arm": "mean_4",
+      "unique": 4,
+      "calls": 8,
+      "parameters": 378533,
+      "active_parameters": 373921,
+      "error": 0.7586947086453438,
+      "median": 0.7519469261169434,
+      "error_by_draw": [
+        0.7586947086453438
+      ],
+      "ci95": [
+        0.7497115499600767,
+        0.7677353414967656
+      ],
+      "difference": 0.7530379533453379,
+      "difference_ci95": [
+        0.7440125540567387,
+        0.7620790689117275
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "static",
+      "arm": "mean_2",
+      "unique": 2,
+      "calls": 8,
+      "parameters": 206355,
+      "active_parameters": 204049,
+      "error": 0.6403217840194703,
+      "median": 0.6378385722637177,
+      "error_by_draw": [
+        0.6403217840194703
+      ],
+      "ci95": [
+        0.6338815085068346,
+        0.6466528466939926
+      ],
+      "difference": 0.6346650287194643,
+      "difference_ci95": [
+        0.6282105758777179,
+        0.6410153030308721
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "static",
+      "arm": "mean_1",
+      "unique": 1,
+      "calls": 8,
+      "parameters": 120266,
+      "active_parameters": 119113,
+      "error": 1.1425584217905997,
+      "median": 1.1410009264945984,
+      "error_by_draw": [
+        1.1425584217905997
+      ],
+      "ci95": [
+        1.1281010753735898,
+        1.1571091885492206
+      ],
+      "difference": 1.136901666490594,
+      "difference_ci95": [
+        1.1224789849372754,
+        1.1515448857041481
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "projected",
+      "arm": "untied",
+      "unique": 8,
+      "calls": 8,
+      "parameters": 722889,
+      "active_parameters": 722889,
+      "error": 0.005702289398759604,
+      "median": 0.005099757574498653,
+      "error_by_draw": [
+        0.005702289398759604
+      ],
+      "ci95": [
+        0.005398876227962319,
+        0.0060236179941857695
+      ],
+      "difference": 0.0,
+      "difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "cases_worse": 0
+    },
+    {
+      "mode": "projected",
+      "arm": "first_4",
+      "unique": 4,
+      "calls": 8,
+      "parameters": 378533,
+      "active_parameters": 378533,
+      "error": 1.2644752153754235,
+      "median": 1.2620258927345276,
+      "error_by_draw": [
+        1.2644752153754235
+      ],
+      "ci95": [
+        1.2405532010495663,
+        1.2885347175747157
+      ],
+      "difference": 1.2587729259766638,
+      "difference_ci95": [
+        1.2347288511340158,
+        1.2828224478405321
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "projected",
+      "arm": "first_2",
+      "unique": 2,
+      "calls": 8,
+      "parameters": 206355,
+      "active_parameters": 206355,
+      "error": 1.1304190900921822,
+      "median": 1.1269400119781494,
+      "error_by_draw": [
+        1.1304190900921822
+      ],
+      "ci95": [
+        1.111615972571075,
+        1.1495286609381439
+      ],
+      "difference": 1.1247168006934225,
+      "difference_ci95": [
+        1.105891126636503,
+        1.1438004359565968
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "projected",
+      "arm": "first_1",
+      "unique": 1,
+      "calls": 8,
+      "parameters": 120266,
+      "active_parameters": 120266,
+      "error": 1.7799279510974884,
+      "median": 1.7772408723831177,
+      "error_by_draw": [
+        1.7799279510974884
+      ],
+      "ci95": [
+        1.7509684887379406,
+        1.8088495004624128
+      ],
+      "difference": 1.7742256616987289,
+      "difference_ci95": [
+        1.7452917864653281,
+        1.8030538006642893
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "projected",
+      "arm": "mean_4",
+      "unique": 4,
+      "calls": 8,
+      "parameters": 378533,
+      "active_parameters": 378533,
+      "error": 0.7564214435219765,
+      "median": 0.7499055564403534,
+      "error_by_draw": [
+        0.7564214435219765
+      ],
+      "ci95": [
+        0.7474425513297318,
+        0.7654263747856019
+      ],
+      "difference": 0.7507191541232169,
+      "difference_ci95": [
+        0.7417141878057447,
+        0.7597333908163709
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "projected",
+      "arm": "mean_2",
+      "unique": 2,
+      "calls": 8,
+      "parameters": 206355,
+      "active_parameters": 206355,
+      "error": 0.6401203736662865,
+      "median": 0.6381874978542328,
+      "error_by_draw": [
+        0.6401203736662865
+      ],
+      "ci95": [
+        0.6336782906800509,
+        0.6464926826953887
+      ],
+      "difference": 0.6344180842675269,
+      "difference_ci95": [
+        0.6279362265899254,
+        0.6407918026333209
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "projected",
+      "arm": "mean_1",
+      "unique": 1,
+      "calls": 8,
+      "parameters": 120266,
+      "active_parameters": 120266,
+      "error": 1.1424978411197662,
+      "median": 1.140948235988617,
+      "error_by_draw": [
+        1.1424978411197662
+      ],
+      "ci95": [
+        1.1280420936495066,
+        1.1570465275496242
+      ],
+      "difference": 1.1367955517210067,
+      "difference_ci95": [
+        1.1223741222712562,
+        1.1514357299198457
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "untied",
+      "unique": 8,
+      "calls": 8,
+      "parameters": 722889,
+      "active_parameters": 722889,
+      "error": 0.30937992084771393,
+      "median": 0.302046088501811,
+      "error_by_draw": [
+        0.3302640156075358,
+        0.2950188385695219,
+        0.3032058449462056,
+        0.30903098426759246
+      ],
+      "ci95": [
+        0.29872161809145475,
+        0.3206983539790381
+      ],
+      "difference": 0.0,
+      "difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "cases_worse": 0
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "first_4",
+      "unique": 4,
+      "calls": 8,
+      "parameters": 378533,
+      "active_parameters": 378533,
+      "error": 1.2670061218738555,
+      "median": 1.2663636654615402,
+      "error_by_draw": [
+        1.2672378620505333,
+        1.2662906974554062,
+        1.2653806808590888,
+        1.269115247130394
+      ],
+      "ci95": [
+        1.2440703654587268,
+        1.2897375002168119
+      ],
+      "difference": 0.9576262010261416,
+      "difference_ci95": [
+        0.9351030777720735,
+        0.9806062217578292
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "first_2",
+      "unique": 2,
+      "calls": 8,
+      "parameters": 206355,
+      "active_parameters": 206355,
+      "error": 1.1899511386454105,
+      "median": 1.1972512006759644,
+      "error_by_draw": [
+        1.1935685420036315,
+        1.1883382293581963,
+        1.188831042945385,
+        1.1890667402744293
+      ],
+      "ci95": [
+        1.1703358445651828,
+        1.20930483670719
+      ],
+      "difference": 0.8805712177976965,
+      "difference_ci95": [
+        0.8613746816101483,
+        0.899966226926539
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "first_1",
+      "unique": 1,
+      "calls": 8,
+      "parameters": 120266,
+      "active_parameters": 120266,
+      "error": 1.7799649500846864,
+      "median": 1.7773168832063675,
+      "error_by_draw": [
+        1.779963916540146,
+        1.779968453645706,
+        1.7799610763788223,
+        1.7799663537740706
+      ],
+      "ci95": [
+        1.7510003484636545,
+        1.808884810257703
+      ],
+      "difference": 1.4705850292369724,
+      "difference_ci95": [
+        1.442661809406476,
+        1.4990241867098957
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "mean_4",
+      "unique": 4,
+      "calls": 8,
+      "parameters": 378533,
+      "active_parameters": 378533,
+      "error": 0.7866260826587677,
+      "median": 0.7837854772806168,
+      "error_by_draw": [
+        0.7902693834900856,
+        0.7866454431414605,
+        0.785375916659832,
+        0.7842135873436927
+      ],
+      "ci95": [
+        0.7768287614602596,
+        0.7965474060326815
+      ],
+      "difference": 0.4772461618110537,
+      "difference_ci95": [
+        0.4643153444267809,
+        0.4903811282999813
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "mean_2",
+      "unique": 2,
+      "calls": 8,
+      "parameters": 206355,
+      "active_parameters": 206355,
+      "error": 0.6853518133610487,
+      "median": 0.6824990883469582,
+      "error_by_draw": [
+        0.6858167448639869,
+        0.685187811255455,
+        0.685097496509552,
+        0.6853052008152009
+      ],
+      "ci95": [
+        0.6775570644717663,
+        0.6931242668367922
+      ],
+      "difference": 0.37597189251333474,
+      "difference_ci95": [
+        0.36364481439325025,
+        0.38790219183894803
+      ],
+      "cases_worse": 200
+    },
+    {
+      "mode": "gumbel_control",
+      "arm": "mean_1",
+      "unique": 1,
+      "calls": 8,
+      "parameters": 120266,
+      "active_parameters": 120266,
+      "error": 1.1487482196092607,
+      "median": 1.1462636590003967,
+      "error_by_draw": [
+        1.148722474873066,
+        1.148775063753128,
+        1.148713261783123,
+        1.1487820780277251
+      ],
+      "ci95": [
+        1.1341546791214496,
+        1.1633552677761763
+      ],
+      "difference": 0.8393682987615466,
+      "difference_ci95": [
+        0.822696287107654,
+        0.8560168120819144
+      ],
+      "cases_worse": 200
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "task": "addition",
+    "bucket": "2d_no_carry",
+    "operands": [
+      72,
+      25
+    ],
+    "choices": [
+      67,
+      97,
+      62,
+      92
+    ],
+    "answer": 1,
+    "prompt": "What is 72 + 25?\nA) 67\nB) 97\nC) 62\nD) 92\nAnswer:",
+    "id": "pilot-addition-000"
+  },
+  {
+    "task": "addition",
+    "bucket": "2d_carry",
+    "operands": [
+      55,
+      66
+    ],
+    "choices": [
+      121,
+      185,
+      125,
+      181
+    ],
+    "answer": 0,
+    "prompt": "What is 55 + 66?\nA) 121\nB) 185\nC) 125\nD) 181\nAnswer:",
+    "id": "pilot-addition-001"
+  },
+  {
+    "task": "addition",
+    "bucket": "3d_carry",
+    "operands": [
+      515,
+      976
+    ],
+    "choices": [
+      1792,
+      1791,
+      1492,
+      1491
+    ],
+    "answer": 3,
+    "prompt": "What is 515 + 976?\nA) 1792\nB) 1791\nC) 1492\nD) 1491\nAnswer:",
+    "id": "pilot-addition-002"
+  },
+  {
+    "task": "addition",
+    "bucket": "3d_no_carry",
+    "operands": [
+      324,
+      450
+    ],
+    "choices": [
+      374,
+      772,
+      774,
+      372
+    ],
+    "answer": 2,
+    "prompt": "What is 324 + 450?\nA) 374\nB) 772\nC) 774\nD) 372\nAnswer:",
+    "id": "pilot-addition-003"
+  },
+  {
+    "task": "relations",
+    "bucket": "1_hop",
+    "edges": [
+      [
+        "G",
+        "S"
+      ],
+      [
+        "P",
+        "E"
+      ],
+      [
+        "H",
+        "V"
+      ],
+      [
+        "J",
+        "F"
+      ],
+      [
+        "U",
+        "M"
+      ],
+      [
+        "M",
+        "P"
+      ],
+      [
+        "S",
+        "U"
+      ],
+      [
+        "T",
+        "J"
+      ],
+      [
+        "E",
+        "T"
+      ],
+      [
+        "L",
+        "G"
+      ],
+      [
+        "K",
+        "H"
+      ],
+      [
+        "R",
+        "N"
+      ],
+      [
+        "F",
+        "K"
+      ],
+      [
+        "V",
+        "Q"
+      ],
+      [
+        "N",
+        "L"
+      ],
+      [
+        "Q",
+        "R"
+      ]
+    ],
+    "start": "R",
+    "hops": 1,
+    "choices": [
+      "N",
+      "J",
+      "P",
+      "V"
+    ],
+    "answer": 0,
+    "prompt": "Follow the arrows from R for 1 step. Where do you end?\nG->S, P->E, H->V, J->F, U->M, M->P, S->U, T->J, E->T, L->G, K->H, R->N, F->K, V->Q, N->L, Q->R\nA) N\nB) J\nC) P\nD) V\nAnswer:",
+    "id": "pilot-relations-000"
+  },
+  {
+    "task": "relations",
+    "bucket": "2_hop",
+    "edges": [
+      [
+        "G",
+        "Q"
+      ],
+      [
+        "M",
+        "V"
+      ],
+      [
+        "T",
+        "H"
+      ],
+      [
+        "U",
+        "R"
+      ],
+      [
+        "R",
+        "T"
+      ],
+      [
+        "E",
+        "M"
+      ],
+      [
+        "F",
+        "E"
+      ],
+      [
+        "Q",
+        "S"
+      ],
+      [
+        "S",
+        "U"
+      ],
+      [
+        "H",
+        "F"
+      ],
+      [
+        "P",
+        "G"
+      ],
+      [
+        "N",
+        "K"
+      ],
+      [
+        "V",
+        "N"
+      ],
+      [
+        "L",
+        "J"
+      ],
+      [
+        "K",
+        "L"
+      ],
+      [
+        "J",
+        "P"
+      ]
+    ],
+    "start": "E",
+    "hops": 2,
+    "choices": [
+      "Q",
+      "P",
+      "V",
+      "J"
+    ],
+    "answer": 2,
+    "prompt": "Follow the arrows from E for 2 steps. Where do you end?\nG->Q, M->V, T->H, U->R, R->T, E->M, F->E, Q->S, S->U, H->F, P->G, N->K, V->N, L->J, K->L, J->P\nA) Q\nB) P\nC) V\nD) J\nAnswer:",
+    "id": "pilot-relations-001"
+  },
+  {
+    "task": "relations",
+    "bucket": "8_hop",
+    "edges": [
+      [
+        "E",
+        "R"
+      ],
+      [
+        "V",
+        "H"
+      ],
+      [
+        "T",
+        "J"
+      ],
+      [
+        "P",
+        "L"
+      ],
+      [
+        "G",
+        "K"
+      ],
+      [
+        "N",
+        "F"
+      ],
+      [
+        "K",
+        "U"
+      ],
+      [
+        "S",
+        "G"
+      ],
+      [
+        "R",
+        "S"
+      ],
+      [
+        "Q",
+        "M"
+      ],
+      [
+        "J",
+        "N"
+      ],
+      [
+        "F",
+        "Q"
+      ],
+      [
+        "H",
+        "E"
+      ],
+      [
+        "L",
+        "V"
+      ],
+      [
+        "M",
+        "P"
+      ],
+      [
+        "U",
+        "T"
+      ]
+    ],
+    "start": "N",
+    "hops": 8,
+    "choices": [
+      "F",
+      "S",
+      "T",
+      "E"
+    ],
+    "answer": 3,
+    "prompt": "Follow the arrows from N for 8 steps. Where do you end?\nE->R, V->H, T->J, P->L, G->K, N->F, K->U, S->G, R->S, Q->M, J->N, F->Q, H->E, L->V, M->P, U->T\nA) F\nB) S\nC) T\nD) E\nAnswer:",
+    "id": "pilot-relations-002"
+  },
+  {
+    "task": "relations",
+    "bucket": "4_hop",
+    "edges": [
+      [
+        "N",
+        "F"
+      ],
+      [
+        "S",
+        "P"
+      ],
+      [
+        "E",
+        "J"
+      ],
+      [
+        "L",
+        "R"
+      ],
+      [
+        "U",
+        "N"
+      ],
+      [
+        "Q",
+        "U"
+      ],
+      [
+        "T",
+        "M"
+      ],
+      [
+        "G",
+        "S"
+      ],
+      [
+        "F",
+        "H"
+      ],
+      [
+        "V",
+        "L"
+      ],
+      [
+        "M",
+        "V"
+      ],
+      [
+        "K",
+        "G"
+      ],
+      [
+        "R",
+        "E"
+      ],
+      [
+        "J",
+        "K"
+      ],
+      [
+        "P",
+        "Q"
+      ],
+      [
+        "H",
+        "T"
+      ]
+    ],
+    "start": "R",
+    "hops": 4,
+    "choices": [
+      "K",
+      "G",
+      "T",
+      "Q"
+    ],
+    "answer": 1,
+    "prompt": "Follow the arrows from R for 4 steps. Where do you end?\nN->F, S->P, E->J, L->R, U->N, Q->U, T->M, G->S, F->H, V->L, M->V, K->G, R->E, J->K, P->Q, H->T\nA) K\nB) G\nC) T\nD) Q\nAnswer:",
+    "id": "pilot-relations-003"
+  }
+]

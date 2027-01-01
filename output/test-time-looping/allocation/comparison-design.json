@@ -1,0 +1,35 @@
+{
+  "scope": "Supplementary comparisons on the existing frozen prompts, specified before collecting any language scores. No model selection on these scores.",
+  "primary": "Ouro-1.4B at 4 steps vs Qwen3-1.7B-Base once. Huginn-0125 at 32 steps vs Qwen3-4B-Base once. These pair roughly similar total parameters and use the recurrent models' configured depths. Neither training compute nor inference compute is matched.",
+  "secondary": "Show all fixed depths 4, 8, 12, 16, 32 and the frozen 8-to-16 half allocation vs the same references. Also compare the mean aligned probabilities over four cyclic permutations of answer choices on each dense checkpoint.",
+  "metrics": "Mean four-option NLL (nats) and top-1 accuracy. Paired differences (recurrent minus dense) with 5000 percentile resamples of prompt IDs within each task, seed 20261225, equal task weights. Recompute ranks and half allocations for each resample. Report task and pooled results. Intervals are descriptive and unadjusted.",
+  "compute": "Estimate QKV, output projection, gated MLP and recurrent adapter forward FLOPs per question using actual nonpadding input lengths and 2 operations per multiply-add. Excludes attention dot products, readout, option scoring, embeddings, normalizations, reductions and overhead. Report synchronized total times separately.",
+  "pairs": {
+    "ouro": "qwen17",
+    "huginn": "qwen4"
+  },
+  "defaults": {
+    "ouro": 4,
+    "huginn": 32
+  },
+  "blocks": {
+    "ouro": {
+      "head_dim": 128,
+      "num_key_value_heads": 16,
+      "num_hidden_layers": 24,
+      "hidden_size": 2048,
+      "num_attention_heads": 16,
+      "intermediate_size": 5632
+    },
+    "huginn": {
+      "n_embd": 5280,
+      "n_layers_in_recurrent_block": 4,
+      "n_layers_in_prelude": 2,
+      "n_layers_in_coda": 2,
+      "n_heads": 55,
+      "head_dim": 96,
+      "num_key_value_heads": 55,
+      "intermediate_size": 17920
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "sequence": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "expanded": 591305,
+  "unique": 591305,
+  "condition_embedding": 512,
+  "seed": 0,
+  "blocks": 8,
+  "init_sha256": "8380e8cf1cc11d106dccdac8e2df83591e8c3532f29399e04b52cedb0e6804dc",
+  "active_parameters": 590793,
+  "peak_gpu_memory": 298406400,
+  "seconds": 3301.6794323529975,
+  "updates": 62500,
+  "permutation_sha256": "3b11de8ce0d49a8f9236b16c9939b164893e716b44a80f702cad6309edd1e639",
+  "final_rng_sha256": "636f4702ff527fbd5eb322470ea4e64814edc43ee0e9dc58d7135a2ae632af7c",
+  "sha256": "faf3897934298ccf82668c8d38919d7d150f88e73e12f8b5fa3c7a72361b4b11",
+  "trainer_log": {
+    "nb_parameters": 591305.0,
+    "time_elapsed": 3301.6396477222443,
+    "hparams": {
+      "lr": 0.001,
+      "batch_size": 8,
+      "nb_epochs": 500
+    },
+    "train_loss": 0.0006318053863942623,
+    "val_loss_mse": 0.0011262910982343154,
+    "val_loss_l2re": 0.018192672958740823
+  }
+}

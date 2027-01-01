@@ -1,0 +1,74 @@
+{
+  "model": [
+    "tomg-group-umd/huginn-0125",
+    "bb6621b65e90b6a4b9b29ef88dc83866d450470c"
+  ],
+  "design": "38a5be832bd393239d1e972bd9f814c6ff2d2102a1614a448f29da775bba22f9",
+  "script": "3ff4ada9255f1af0bc2ee5e485f902ba15bbc077dace14de2735aef745311e9f",
+  "version": "2.15.0",
+  "transformers": "4.54.1",
+  "hardware": "macOS-27.2.1-arm64-arm-64bit",
+  "device": "mps",
+  "label_ids": [
+    394,
+    446,
+    417,
+    533
+  ],
+  "depths": [
+    4,
+    8,
+    12,
+    16,
+    32
+  ],
+  "fields": [
+    "s",
+    "u",
+    "d",
+    "unused_nan",
+    "c"
+  ],
+  "states": "carried across iterations",
+  "raw": "same initial state then input to last recurrent normalization",
+  "scoring": "logits for single-token continuations space A,B,C,D at last real prompt position",
+  "padding": "right padding excluded by causal attention and masked in state reductions",
+  "parameters": 3564976800,
+  "weight_mps_bytes": 7245660672,
+  "setup_seconds": 47.02035250002518,
+  "run_key": "944630236615989a7d294251db5d38d959693785f2188c1d2a3a24ab182d0710",
+  "pilot_sha256": "7761c141c08507e422c5d72660513d7803da2436c1ed662f2fafea38134137c2",
+  "tasks": {
+    "addition": {
+      "prompts": 256,
+      "padded_tokens": 10752,
+      "seconds_by_component": [
+        354.1316922879778,
+        28.426652298367117,
+        3.486301587545313
+      ],
+      "median_batch_seconds": 1.4510773330111988
+    },
+    "relations": {
+      "prompts": 256,
+      "padded_tokens": 25344,
+      "seconds_by_component": [
+        499.2337189541431,
+        38.653689084982034,
+        7.942034300242085
+      ],
+      "median_batch_seconds": 2.107791938004084
+    }
+  },
+  "seconds_fields": [
+    "forward_32_including_load_batch_and_final_readout",
+    "other_four_readouts",
+    "trace_reductions"
+  ],
+  "seconds": 931.8740885132574,
+  "trace_sha256": "ea4c0ebda3170dc28b7affa93338837fe49e0748b37240bd586b7af65dab5f1f",
+  "floor_hits": {
+    "states": 0,
+    "raw": 0
+  }
+}

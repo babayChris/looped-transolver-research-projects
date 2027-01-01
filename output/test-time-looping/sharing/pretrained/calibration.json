@@ -1,0 +1,34 @@
+{
+  "train_range": [
+    0,
+    32
+  ],
+  "schema": {
+    "scalar_temperatures_above_one": 51,
+    "projection_bias_values": 520,
+    "nonzero_projection_bias_values": 0,
+    "fx_x_projections_differ": true
+  },
+  "rows": [
+    {
+      "projected": false,
+      "noisy": false,
+      "error": 0.004397544558742084
+    },
+    {
+      "projected": false,
+      "noisy": true,
+      "error": 0.3247688430128619
+    },
+    {
+      "projected": true,
+      "noisy": false,
+      "error": 0.004471643165743444
+    },
+    {
+      "projected": true,
+      "noisy": true,
+      "error": 0.3237257102737203
+    }
+  ]
+}

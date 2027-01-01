@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "paper": "https://arxiv.org/abs/2511.06294",
+    "release": "https://github.com/HiPRL/LinearNO/blob/3f2b80df13c17a09e250f2ebe4d4ecdfd4acf269/README.md#checkpoint",
+    "code": {
+      "model/LinearAttnNeuralOperator.py": "https://github.com/HiPRL/LinearNO/blob/3f2b80df13c17a09e250f2ebe4d4ecdfd4acf269/Standard_PDE_Benchmark/model/LinearAttnNeuralOperator.py",
+      "scripts/LinearNO_Elas.sh": "https://github.com/HiPRL/LinearNO/blob/3f2b80df13c17a09e250f2ebe4d4ecdfd4acf269/Standard_PDE_Benchmark/scripts/LinearNO_Elas.sh",
+      "exp_elas.py": "https://github.com/HiPRL/LinearNO/blob/3f2b80df13c17a09e250f2ebe4d4ecdfd4acf269/Standard_PDE_Benchmark/exp_elas.py",
+      "utils/normalizer.py": "https://github.com/HiPRL/LinearNO/blob/3f2b80df13c17a09e250f2ebe4d4ecdfd4acf269/Standard_PDE_Benchmark/utils/normalizer.py",
+      "utils/testloss.py": "https://github.com/HiPRL/LinearNO/blob/3f2b80df13c17a09e250f2ebe4d4ecdfd4acf269/Standard_PDE_Benchmark/utils/testloss.py"
+    },
+    "checkpoint": "https://drive.google.com/file/d/1C8pqtT9H1CgQgt0hIMOM1JUa_Ofd2335/view",
+    "checkpoint_sha256": "09428b63667b4c6f469ab946cf993c941922bce2073094c125eb5d256072b7c4",
+    "checkpoint_hash_source": "Pinned on first local download from the official public Drive folder.",
+    "device": "cpu",
+    "torch": "2.15.0",
+    "cache": {
+      "file": "elasticity.npz",
+      "sha256": "fe2c9b1d7c4ecf7528f52f7012b77650e7d0e40efdf64bf3c3991deae544e78f",
+      "shapes": {
+        "train_x": [
+          900,
+          972,
+          2
+        ],
+        "train_y": [
+          900,
+          972,
+          1
+        ],
+        "val_x": [
+          100,
+          972,
+          2
+        ],
+        "val_y": [
+          100,
+          972,
+          1
+        ],
+        "test_x": [
+          200,
+          972,
+          2
+        ],
+        "test_y": [
+          200,
+          972,
+          1
+        ]
+      },
+      "splits": {
+        "train": [
+          0,
+          900
+        ],
+        "val": [
+          900,
+          1000
+        ],
+        "test": [
+          1800,
+          2000
+        ]
+      },
+      "split_convention": "zero-based half-open raw row ranges",
+      "val_fraction": 0.1,
+      "exact_input_overlap_across_splits": 0,
+      "sampling": "native 972 points"
+    },
+    "archive": "output/test-time-looping/recipe-scaling/elasticity",
+    "accuracy_sha256": "6b8f3630c5b9db1a8a22c4e9c47c976ac478f686557ed1905861ed02e116830a",
+    "lf8i_device": "NVIDIA B200",
+    "lf8i_training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "lf8i_eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "target_normalization": {
+      "mean": 187.73873901367188,
+      "std": 127.08287811279297
+    },
+    "metric": "Mean per-mesh relative L2 on 200 meshes in fractional units. Gain = 1 - LinearNO/LF8I8.",
+    "bootstrap": {
+      "seed": 20261225,
+      "replicates": 5000,
+      "coverage": 0.95,
+      "method": "Paired geometry resampling and independent LF8I seed resampling. Conditional on one fixed LinearNO checkpoint."
+    },
+    "flops": "PyTorch forward count per mesh per draw. Excludes uncounted elementwise and other operations.",
+    "caveats": [
+      "Official training uses rows 0:1000. LF8I uses 0:900 for fitting and 900:1000 for validation. Both evaluate the last 200 meshes, rows 1800:2000.",
+      "The authors' script checks test loss every epoch and saves periodically and at training end. Run and seed selection for this public file are unknown. Different training protocols.",
+      "LinearNO is a single deterministic model. LF8I uses three seeds and four stochastic draws per seed. This is not a controlled architectural comparison."
+    ]
+  },
+  "linearno": {
+    "parameters": 585217,
+    "flops": 1625619456,
+    "error": 0.005007066027028486,
+    "ci95_error": [
+      0.004712471426435515,
+      0.0053103666013339535
+    ],
+    "gain_vs_lf8i8": 0.884923957924445,
+    "ci95_vs_lf8i8": [
+      0.863075290949788,
+      0.8986356233234082
+    ]
+  },
+  "lf8i8": {
+    "parameters": 137162,
+    "flops": 2134408192,
+    "error": 0.043510933611541985,
+    "ci95_error": [
+      0.03658111378946342,
+      0.04955525132796416
+    ],
+    "seed_errors": [
+      0.049487636825069785,
+      0.03625460936687887,
+      0.04479055464267731
+    ],
+    "gain_vs_lf8i8": 0.0,
+    "ci95_vs_lf8i8": [
+      0.0,
+      0.0
+    ]
+  }
+}

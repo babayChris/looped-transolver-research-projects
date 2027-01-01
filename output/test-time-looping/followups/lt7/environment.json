@@ -1,0 +1,79 @@
+{
+  "config": {
+    "protocol": "docs/test-time-looping/protocol.md#lt7",
+    "data_shape": [
+      987,
+      101,
+      31,
+      20,
+      4
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "width": 128,
+    "heads": 8,
+    "slices": 64,
+    "mlp_ratio": 2,
+    "reference_depth": 8,
+    "epochs": 500,
+    "batch_size": 8,
+    "lr": 0.001,
+    "eval_batch": 4,
+    "eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "bootstrap_reps": 5000,
+    "bootstrap_seed": 0,
+    "support_ratio": 1.5,
+    "published_reference": 0.0011
+  },
+  "train_end_exclusive": {
+    "U8": 808,
+    "U8-legacy": 900
+  },
+  "test_ranges": {
+    "clean": [
+      808,
+      888
+    ],
+    "copied": [
+      907,
+      987
+    ]
+  },
+  "file_sha256": "b58681e7777531b34889da46b506d2f18845c5d7b194859394dfd958cf28178f",
+  "torch": "2.15.0+cu132",
+  "python": "3.13.13",
+  "device": "NVIDIA B200",
+  "source_manifest": {
+    "git_base": "7c87d2130085984e0babb93f7248caa2b7f6ae94",
+    "sha256": {
+      "configs/lt1.json": "ee354b0247fa1be5867d21ab81d46851fc09616626c54700d5924d13bee92326",
+      "configs/lt7.json": "3f4d6a40eb128268b129f7be365f2968a6afaf9813a7557e354508bcdd901b67",
+      "looped_transolver/__init__.py": "aec5b3b5eff43ea49cfc68f4fa8f6427aeada66f5c3cd69cc846343351993056",
+      "looped_transolver/baselines.py": "0372fde54437d05433dc1234f9f30d416604f19c281cd0baba9187e09b94deb3",
+      "looped_transolver/benchmarks.py": "78b144c9968e49d7e40d1abca3cc829c7e341cbae1772c00d59427c8e9d3ad21",
+      "looped_transolver/contrast.py": "b76186464703d5ec5d5325cabde510e87e276290d1061650dcccd81ae04a2ebe",
+      "looped_transolver/data.py": "d2d1bd48730ba37288151de18411a89fb65572df41944e7023887d096ea6d1b1",
+      "looped_transolver/fresh_darcy.py": "30cc69476221355535dbde453c5e842be9f693cf58c49dbf9f642ed76bdea6ef",
+      "looped_transolver/looping.py": "87637efc98c9ce00d3c510c363d55b5f63e344315303cdcb6cbd00987c9d8f7c",
+      "looped_transolver/lt0.py": "18e93115e4bab6dfec6708be90423bb936b4939b018e32e610633665f4836916",
+      "looped_transolver/lt1.py": "3c4d61d7d36ce20ce7f32de9f26ee651f2b5bef6d42aa8d80c365dc391506804",
+      "looped_transolver/lt7.py": "0feeadebc00103a94a2b2764c2245b5cffbbff88bf71f98d776b7cd52ef52c6e",
+      "looped_transolver/lt_analysis.py": "107d46d1e77d100298112efcdfb9c6974778fd30a95822322ff398300fe4f392",
+      "looped_transolver/model.py": "85c351b423cd9cb8b6376e2be06edfbb71a1b959284a7bd65cc58d9e9125046d",
+      "lt7.yaml": "9814b67b5c8492bde2d8e955817caa42d4f1ad3597fbdbb5a81e7d631d6a5a3e",
+      "protocol/followups.md": "cef8e5fa106cc0fcaee1b05cb388e4befd2c92eff907678602d8a1a034a64655",
+      "protocol/protocol.md": "e5279db8e401089b5df4b97418073cadbc99edb8c07fbee8caf04833de724565",
+      "pyproject.toml": "2ffe76062f6eb805b24f03186aa9b93784b13ab872b0e98972aa684c5f243050",
+      "run_followup.sh": "cfc21b3c6f9989bb433c622686010deb6bf94e95e34447ef6fd8b4f99700c232",
+      "uv.lock": "5d236aebbef5ae396c6839ccb18680d00b322f21c50404db303d92686c1bd0aa"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "protocol": "docs/test-time-looping/compute-allocation.md",
+  "training": "Noise-free Transolver traces. Equal family weights, then equal groups.",
+  "inputs_sha256": {
+    "darcy8/traces.npz": "4284ee7ea287d0ed0e1d836ad590dcda10c885bdb6d43d18de9e1462c9f7e056",
+    "darcy8/traces_noise.npz": "daa51c19697c7afb151bea1f67338adfe2925df2e66930c012da6aadaee58fde",
+    "elasticity/traces.npz": "04f7b3e7cf19fd71b10f66b5e4fa6e6745fd870f8129304f6c49c3864d58e2d7",
+    "elasticity/traces_noise.npz": "7f21da4887080ea1cca63aa92c0e49babcc943b6e019b4379e2d2dc22afcc1a9",
+    "pipe33/traces.npz": "9b065d74c24ad39e7623e50807e374750708c908f3b1b1e7d060fa48058e48b3",
+    "pipe33/traces_noise.npz": "b150799d167a096b5651651da7fcc996d239b04fff25856b923696ff3e80fd76"
+  },
+  "ridge_penalty": 0.01,
+  "floor": 1e-12,
+  "fields": [
+    "state_norm_before_step",
+    "update_norm",
+    "relative_update",
+    "relative_error",
+    "cosine"
+  ],
+  "features": [
+    "log_d",
+    "cosine",
+    "alpha",
+    "gamma",
+    "beta"
+  ],
+  "columns": {
+    "current": [
+      0,
+      1
+    ],
+    "slopes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "beta": [
+      0,
+      1,
+      4
+    ]
+  },
+  "window": "inclusive k/2 through k, beta = alpha - gamma",
+  "rank": "(average 1-based rank - 0.5) / group size - 0.5",
+  "selection": "Highest half. Break ties by ascending first 8 bytes of SHA-256 of UTF-8 case ID.",
+  "coefficients": {
+    "8": {
+      "current": [
+        0.12297794259423028,
+        0.0673662418899129
+      ],
+      "slopes": [
+        0.10049082494887797,
+        0.05174687050641884,
+        0.035950909903448264,
+        0.02603094820480969
+      ],
+      "beta": [
+        0.1190549439547054,
+        0.06917194959184754,
+        -0.00923434822006523
+      ]
+    },
+    "4": {
+      "current": [
+        -0.050430343162845316,
+        0.012940481352599559
+      ],
+      "slopes": [
+        -0.02710498801751432,
+        0.025711690576912014,
+        -0.033102674120569005,
+        -0.042582640490532515
+      ],
+      "beta": [
+        -0.05565928222305535,
+        0.013398088510254539,
+        -0.008000944440454889
+      ]
+    },
+    "16": {
+      "current": [
+        0.03935693448514803,
+        0.12073666045207283
+      ],
+      "slopes": [
+        0.05215346183491669,
+        0.10887769473113504,
+        0.0233256224294022,
+        -0.03427372508169592
+      ],
+      "beta": [
+        0.0569374631416172,
+        0.1042179910698324,
+        0.058892460516125573
+      ]
+    }
+  }
+}

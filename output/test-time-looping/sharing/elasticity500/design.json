@@ -1,0 +1,143 @@
+{
+  "plan": {
+    "tag": "elasticity500",
+    "dataset": "Native Elasticity",
+    "data": {
+      "Random_UnitCell_XY_10.npy": "29c615b7c8b0ef94252e4def4cd9999653b8759104619eb728b91a1cac5b665f",
+      "Random_UnitCell_sigma_10.npy": "eb8102b580001bab80ee99bfc33289f727491e1d8edab2a4a94abc37a348fa1a"
+    },
+    "splits": {
+      "fit": [
+        0,
+        1000
+      ],
+      "validation": [
+        1000,
+        1100
+      ],
+      "test": [
+        1800,
+        2000
+      ]
+    },
+    "model": {
+      "width": 128,
+      "heads": 8,
+      "slices": 64,
+      "mlp_ratio": 1,
+      "channels": 2
+    },
+    "blocks": [
+      8,
+      4,
+      2,
+      1
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "batch": 8,
+    "lr": 0.001,
+    "epochs": 500,
+    "val_iter": 10,
+    "draws": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "primary": "Two unique blocks vs eight, relative change in mean per-case relative L2 at final epoch. Additional comparisons four and one vs eight.",
+    "retention": "Upper paired 95% percentile bound on relative increase at most 2%, inherited from the repository parameter-reduction study. Report compression separately.",
+    "bootstrap": {
+      "replicates": 5000,
+      "seed": 20261225
+    }
+  },
+  "release": "d5a23bc734a0ebac56384cf72049a26af9673452",
+  "upstream": {
+    "Transolver_plus.py": "b5b73c2b1f21f06397bd53d800bb70627033920e5c95d4ecb2b0527cfc225a24",
+    "train_airplane.py": "d48d3f2d236e8edc4a135931e32ee0d34ca4ec29bf4b647e800c16aa95024399"
+  },
+  "implementation": {
+    "train_direct_sharing.py": "75e9d626de2808ea1cc27a63bac1369040d0f66896046c838971bc992c1f8ac8",
+    "direct_sharing.py": "d293be84286b42bdf7582a5e6abdd1067908007dad620bdd53cf60105b08bdc8"
+  },
+  "device": "cuda",
+  "torch": "2.15.0+cu132",
+  "parallel": 4,
+  "hparam_steps": 63000,
+  "workers": [
+    {
+      "actual_worker_seed": 0,
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "gpu": "NVIDIA B200",
+      "results_sha256": {
+        "design.json": "2f1c28b7c72e5859d066debeb077911869d8dfb93a2de856002ed9637c65400e",
+        "source_manifest.json": "b9f54a82e22c94a966278d3f618caa0e287b3524176d03b3f39e97a5f72ba99b",
+        "errors.npz": "f3db2e4cc299ebc9c11f300e413613adf23c9bdb199d380e6c444eba6beac2ac",
+        "k8_s0.json": "9581b0f55f13eddd4765dda5208d64b7fc04d51044fc84bd26f5a2a5a7384de1",
+        "k8_s0.log": "ea18390b4db049759e2981283c7eff254af0b7a260a4d104963e8d6804e87743",
+        "final/k8_s0.pt": "faf3897934298ccf82668c8d38919d7d150f88e73e12f8b5fa3c7a72361b4b11",
+        "k4_s0.json": "5f8ec573cd224b7725b69d4cf2752c0664b3306a7595ec7bcd1070f1f4df7f59",
+        "k4_s0.log": "70a68931ec7fd758a2a9211afb8982aea94097c5c5b0961568c851eb70d9aa35",
+        "final/k4_s0.pt": "4c0c2c51aa5faaca6b5f9602dba3b26f0e91adc9674ca97766daea971653bae6",
+        "k2_s0.json": "267b74aa57489cde0bdde79efc64e8f94a22dd97e6bbbad21f5b060e1270177f",
+        "k2_s0.log": "71733372a0643b72e5c22f0dc1cfe5aa687ff7cb00b7b0e41597cb28f0dbd084",
+        "final/k2_s0.pt": "367fd8512e8e852dc67baf92063460de1e32f0265b15375c7501d3629a195027",
+        "k1_s0.json": "7c7dd673d827ae655dd7262f4763f59e34266adfa775cd55a06fb2b02ef44be7",
+        "k1_s0.log": "2d4713729c879fccbfabd320b71f4b500605a7d1f857c743814fa29758b6dc68",
+        "final/k1_s0.pt": "22ca539c3abb8676457cdeefe988f8a67148a312eae853660aa94304ea41fb5b"
+      }
+    },
+    {
+      "actual_worker_seed": 1,
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "gpu": "NVIDIA B200",
+      "results_sha256": {
+        "design.json": "284d43732c5daa339fabb94abe9b1b8a8a8476c76c739c6b702e31615dd2c32e",
+        "source_manifest.json": "b9f54a82e22c94a966278d3f618caa0e287b3524176d03b3f39e97a5f72ba99b",
+        "errors.npz": "9c34123fa1550d57996f09caa1c683ccf046bc5ff41dbc70706c1682dcce2c0d",
+        "k8_s1.json": "6c275acfa650be472d342f9cd8f3291d2582bf972640c706aafae9506e81f1bf",
+        "k8_s1.log": "9c2261b03cd093ad5adffc9ea75eb6f7c367584f9d3584391a4e9af64d79c375",
+        "final/k8_s1.pt": "02f66344416ffe757ec8fd1e52ed06772803d88792c42a741249004cacb43a82",
+        "k4_s1.json": "21e269fdb34091a5a45a54ef8cb8e22dcd1aea758b88b65794441773c04f05c0",
+        "k4_s1.log": "80cd10ac2fd6477f9dbe44896478cb95d1196d5014c9321318b52dee12d5770e",
+        "final/k4_s1.pt": "4ea0bd18af94074aad06aecc23640ab1d848f2cbe7966d890d072cd1e0e6663e",
+        "k2_s1.json": "35911ef8b803e4e5a064619188cbbc92e9b16cac4a83bf36ef230863e031ff17",
+        "k2_s1.log": "9478fa9c628b6f05cded700b3bfc75ae495ecbf13713d731faf4c734fad32787",
+        "final/k2_s1.pt": "9194ab679892144f3eb1b06fb8fd9b4c66c16867ecdc988d28eb519103c86bff",
+        "k1_s1.json": "32a877552b330ad57d67ba00a9f56b74f723c4c4b6bcb355fca3f8084f48a85c",
+        "k1_s1.log": "0f909ecf046f5915ff26de721f411f3a38fcd79ba7d58c95b2ce200958285fba",
+        "final/k1_s1.pt": "5823c6f67bca49145720cfebd50ef5a20ce4caede29ca3992da67e88d80a90b1"
+      }
+    },
+    {
+      "actual_worker_seed": 2,
+      "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+      "gpu": "NVIDIA B200",
+      "results_sha256": {
+        "design.json": "5f1144ba61081146034f82ecb71d0aa18a093d88cab7f5ee6668883521f56c0c",
+        "source_manifest.json": "b9f54a82e22c94a966278d3f618caa0e287b3524176d03b3f39e97a5f72ba99b",
+        "errors.npz": "273f372038e4d1164ffd87f2c89e030a6ce293e30a187f3e1d77656b9dd92a2a",
+        "k8_s2.json": "b4d13bdf183cf4c5d1a077c68ce6154dd67d4f85bf281c840df5c2eb806289e6",
+        "k8_s2.log": "9ddedeac5d8a94c1f5d19ae5171e3165ace5192b4e727ac76aa90bed185b0808",
+        "final/k8_s2.pt": "cadd8d8312c790d6036d72be039a7fdf84624c014bca5d0d5a480c2b56496348",
+        "k4_s2.json": "a947e9b81df0cf9cd85e1ba0f8c75b003c4f28095b6e95d810f8a8a3f02cf511",
+        "k4_s2.log": "066849e2a931f0a62ee4c348a8436439f5af643ada7e547c6fbabf31fc9bb6bf",
+        "final/k4_s2.pt": "1a50d94d2ac116d1c5f69e00755b9d291dd88099de4c528567115a7f9e083b1f",
+        "k2_s2.json": "4f5d29bca15886dc00d984ec819db7d1f8170049531a5cb3b1c5fdbff399e26c",
+        "k2_s2.log": "008b85ad833b341109c64bed2ffee4619d680b777a27c7b37429b5229c047253",
+        "final/k2_s2.pt": "592d2228919699e1631d2113a16678f60b983351174dba2a22f54c585b648845",
+        "k1_s2.json": "95296c529c60a8c14af230f2616ccfd154995081ae273f0293ebea090a2724db",
+        "k1_s2.log": "72afae6e1fd9d538b385f688287e2f9b63239f3717424547621082d419578711",
+        "final/k1_s2.pt": "d0bf5ccedfd034da340c014e9f5bd1386d516d9838f27aabb111922513413646"
+      }
+    }
+  ],
+  "analysis": {
+    "merge_sharing.py": "70f9126801621c0a7186707f8049cb8f213f5af8e13611e5a86e8f5b2012f739",
+    "analyze_direct_sharing.py": "341647e2d179a305ae5317c21f4191f901794bdca12f7b9c0e43ae493196ceed"
+  }
+}

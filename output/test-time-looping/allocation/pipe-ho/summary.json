@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "source": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/tree/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/results",
+    "sources": {
+      "config/config.yaml": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/config/config.yaml",
+      "scripts/common.py": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/scripts/common.py",
+      "scripts/train.py": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/scripts/train.py",
+      "scripts/inference.py": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/scripts/inference.py",
+      "model/ho_fno_pipe.py": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/model/ho_fno_pipe.py",
+      "results/inference_metrics.json": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/results/inference_metrics.json",
+      "results/best_metrics.json": "https://huggingface.co/OneScience-Group/HO-FNO-Pipe-Flow/blob/379fcf4f7c5de748d52a1d4fb1a9ee67ae300ec5/results/best_metrics.json"
+    },
+    "sha256": {
+      "inputs": "4d727a1b4081fa15a2c56edc913f1c86e7229cf3436078e8e51e68d2a6f10b4b",
+      "targets": "ee13aeee2d26f69fb80e364a47c016181312395326440148b27af8ce04ebb442",
+      "predictions": "9f0c6082b7adf5943503cf446a1c7e934e05d4bae9a638d13a3aad69bd81c46b"
+    },
+    "archive": "output/test-time-looping/recipe-scaling/pipe33",
+    "cache": {
+      "file": "pipe33.npz",
+      "sha256": "fec98bccd9b040dca3ac34af0adc247528a87ad9c441136083c1bd8b8040758f",
+      "shapes": {
+        "train_x": [
+          900,
+          1089,
+          2
+        ],
+        "train_y": [
+          900,
+          1089,
+          1
+        ],
+        "val_x": [
+          100,
+          1089,
+          2
+        ],
+        "val_y": [
+          100,
+          1089,
+          1
+        ],
+        "test_x": [
+          200,
+          1089,
+          2
+        ],
+        "test_y": [
+          200,
+          1089,
+          1
+        ]
+      },
+      "splits": {
+        "train": [
+          0,
+          900
+        ],
+        "val": [
+          900,
+          1000
+        ],
+        "test": [
+          1000,
+          1200
+        ]
+      },
+      "split_convention": "zero-based half-open raw row ranges",
+      "val_fraction": 0.1,
+      "exact_input_overlap_across_splits": 0,
+      "sampling": "129x129 grid, [::4, ::4], C-order, Q channel 0"
+    },
+    "accuracy_sha256": "a8bd7a2bb6d09b31a2b402c8fabf7238cf63695c8f486b4eacd744bdea8fdaa9",
+    "alignment": "Rows 1000:1200, Q channel 0. Full meshes and targets identical after float32 conversion. Every fourth point on each axis matches the exact cached Pipe33 test inputs and targets.",
+    "model": "OneScience HO-FNO, order 2, width 128, 8 layers, 50x24 modes, seed 2026. Only the public prediction arrays were scored.",
+    "lf8i_training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "lf8i_eval_seeds": [
+      1001,
+      1002,
+      1003,
+      1004
+    ],
+    "lf8i_device": "NVIDIA B200",
+    "metric": "Mean case-relative L2 in fractions. Gain = 1 - HO-FNO stride-four mean / LF8I8 mean.",
+    "bootstrap": {
+      "seed": 20261225,
+      "replicates": 5000,
+      "coverage": 0.95,
+      "method": "Paired geometry resampling and independent LF8I seed resampling. Conditional on the single published HO-FNO prediction set."
+    },
+    "cost": "HO-FNO architecture estimate counts real parameters including two per complex value, pointwise matmuls, 5CN log2(N) per FFT pair and six real FLOPs per depthwise complex product. LF8I uses the PyTorch FLOP counter. Per-case, per-draw estimates omit nonspectral elementwise operations.",
+    "caveats": [
+      "OneScience selected epoch 494 of 500 on the same test metric. The interval does not account for test-set selection or variability across HO-FNO training seeds.",
+      "HO-FNO trained on 1000 cases and received full 129x129 inputs. LF8I trained on 900, validated on 100 and received only 33x33 inputs. The comparison matches scoring points, not input resolution or computational budget. The full-grid mean is context only."
+    ]
+  },
+  "hofno": {
+    "parameters": 6235905,
+    "estimated_flops": 44854169168,
+    "full_error": 0.004887734847021862,
+    "full_median": 0.0007863330590939188,
+    "subset_median": 0.000833982716431041,
+    "error": 0.00680329629622813,
+    "ci95_error": [
+      0.004474919534602771,
+      0.009381533273063371
+    ],
+    "gain_vs_lf8i8": 0.5479873560132542,
+    "ci95_vs_lf8i8": [
+      0.4140710635427641,
+      0.6754290960296322
+    ]
+  },
+  "lf8i8": {
+    "parameters": 137162,
+    "flops": 2388550912,
+    "error": 0.015051119447064895,
+    "ci95_error": [
+      0.013267048563148517,
+      0.017110736531574133
+    ],
+    "seed_errors": [
+      0.01621483714086935,
+      0.014531986601650716,
+      0.014406534598674626
+    ],
+    "gain_vs_lf8i8": 0.0,
+    "ci95_vs_lf8i8": [
+      0.0,
+      0.0
+    ]
+  }
+}

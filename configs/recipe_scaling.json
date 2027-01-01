@@ -1,0 +1,8 @@
+{
+  "recipe": "lt1.json",
+  "arms_to_use": ["LF8I", "LF4", "LF4I", "LR", "LRI"],
+  "LF8I": {"kind": "looped", "inject": true, "sampling": "fixed", "loops": 8},
+  "datasets": ["elasticity", "pipe33", "darcy8"],
+  "val_fraction": 0.1,
+  "test_counts": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 24, 32, 48, 64, 128, 256]
+}

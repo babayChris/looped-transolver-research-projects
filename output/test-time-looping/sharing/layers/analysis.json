@@ -1,0 +1,113 @@
+{
+  "device": "mps",
+  "original": "3681bc3d0c1cbcaf97890858f55f7747980f42a5d334438446d53af3b64c605a",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "split": {
+    "fit": [
+      0,
+      1000
+    ],
+    "validation": [
+      1000,
+      1100
+    ],
+    "test": [
+      1800,
+      2000
+    ]
+  },
+  "calls": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "factors": [
+    0.0,
+    0.95
+  ],
+  "baseline_difference_vs_cuda": {
+    "8": [
+      -2.6924974631473836e-05,
+      3.4561052704856765e-06,
+      -2.7490926195913173e-05
+    ],
+    "4": [
+      5.5839375554742054e-06,
+      -3.309482168357275e-06,
+      3.3404100039196444e-05
+    ],
+    "2": [
+      -1.78026259617034e-05,
+      2.4523350178780323e-06,
+      1.4129261430944479e-05
+    ],
+    "1": [
+      -3.047997257366042e-09,
+      -7.398520160982469e-06,
+      -9.064996146942311e-06
+    ]
+  },
+  "bootstrap_seed": 20261226,
+  "replicates": 5000,
+  "units": "Fractions. Increases are absolute differences.",
+  "intervention_draws": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "probe_draws": {
+    "fit": 2001,
+    "test": 1001
+  },
+  "transfer_draw": 1001,
+  "estimator": "Resample training seeds and whole geometries independently with replacement. Keep both directions of each transfer pair together. Average routing draws first.",
+  "sha256": {
+    "ablation/k1_s0.npz": "547c9247fc8e15ad8f43b0c3e50477afb84ec69004fa60523ce0d6f2dd047448",
+    "ablation/k1_s1.npz": "f1ae6ab4f072b0f531b3f3a10f6e335bce3c9c2e5814ed52c3d1a9667d355a03",
+    "ablation/k1_s2.npz": "9b52e64900992062b77923ab0282471d14e8eec8689d8acfa2f6d6a12a952e41",
+    "ablation/k2_s0.npz": "280a09e92802140d7dc44e3806a8bda7f2d511f91bebe23808809bb53c06fe43",
+    "ablation/k2_s1.npz": "4aadfd30089b0dd43b588d999c3f0840a75e0891266833c17d624b7e4cc22fac",
+    "ablation/k2_s2.npz": "699c45f56d74c056db391f72311d2beba6db7f1412336e612516169833e788f4",
+    "ablation/k4_s0.npz": "aa81db289aa95b93b24215d279133cf9c7330714fa2ee92de0edb5064d891623",
+    "ablation/k4_s1.npz": "9bda9d63834a1c0f6ce0cc8955db2c54be8fa6437e3a65c4007e4fb83aa118b5",
+    "ablation/k4_s2.npz": "3e25ea1d90d84eeb4305589431700dd9acee640b3bba4c878f8e58d5fa126dbd",
+    "ablation/k8_s0.npz": "2b9fa2847fb76bac885699713a6f98975e8fa660464953bbaff00de76846b5e0",
+    "ablation/k8_s1.npz": "f4cefb07e8d40aeb2a7c69c3ea953157b7f66f2a09233cd0934599a9f198388b",
+    "ablation/k8_s2.npz": "0e71d7c26b061aa58c58e7a0ce83ea1821d585f57b3ba481c4f61e149c784bdc",
+    "patch/k2_s0.npz": "6e26520822a2640f00ec99348d1d80c100416e6e19f16f9ebbb7c2a9289c54c7",
+    "patch/k2_s1.npz": "488ad404b25b2034c24494ff72eb3a25e91ceeb9dfb0042a270bda166fc76a8f",
+    "patch/k2_s2.npz": "2ce49c5ec9fabf48fbafa1c03bd5559d0f8a0e7cd8ef8ee9cb33ccb078ab31b7",
+    "patch/k8_s0.npz": "f488b6a8f005bd552939dfcfe55355949f37e7adb23a51f02966015a01d953be",
+    "patch/k8_s1.npz": "34a34138a829639626365641dd8bf62a957934d371548978d2b9d653c422a24e",
+    "patch/k8_s2.npz": "914e365e505d8404a40c6e9a82d12a62bd26e0265942c98f6dca32d94a38fc92",
+    "probes/k2_s0_random.npz": "10fb9a5db1a300e7e5adefcd9d9378a3f57a744554b0fe7238b4d71725d42343",
+    "probes/k2_s0_trained.npz": "561f4508a977da67ccd63d33fd830d739bea59182c7f87ddef01b8fdc75fcab6",
+    "probes/k2_s1_random.npz": "49d8fbd6ec52cc5caaf0ac14e4ae82ecade840ac79d24580a1f5e6b916ff1733",
+    "probes/k2_s1_trained.npz": "ce096aa19e48109626c7de7c79a3367343531e24f6b620226b5675ec513413c6",
+    "probes/k2_s2_random.npz": "0b69f47117c01c368c2c4be9136fcb356ceb0931eedf3c8da9f3a9fec8b2b060",
+    "probes/k2_s2_trained.npz": "aaf4cde4e0bdfdd48c5f5aa00a9a752d1f6e24447cb2793d583cecf73dba5699",
+    "probes/k8_s0_random.npz": "1a3ecb78ba581d8047202aa07afb59d0b98d28fa29e26964a3926043e41842b2",
+    "probes/k8_s0_trained.npz": "30f0fc59e0340ac1b87f7b5e0ab6db991d3f667d6c11e5fa5ec54462dd544e7f",
+    "probes/k8_s1_random.npz": "77c3558f12dab784f2c73d8f63f6b6eda604fceadd7a8ab8699af2bdce459151",
+    "probes/k8_s1_trained.npz": "d6696e736d96c72866a1b661cdbdbe825d8997e065e22d5af12c53b495bdfb7b",
+    "probes/k8_s2_random.npz": "be720a61af53d86cb648f61f674c4d7ae98702a72d88a79566332f8f1379551c",
+    "probes/k8_s2_trained.npz": "8b05e6f4b3107be1efc8a2cd76245ceb95122704ac2a13ddc3799369b63a0d08"
+  },
+  "scripts": {
+    "layer_ablation": "2febe3ba35e71930c791b68362be49f19bf716809b8c823360b75ecd0e4ad307",
+    "layer_probe": "f0ced8e7163b85d5c7125cd212f15c614b9786ff5f29e1242ed9228c3e032547",
+    "probe_elasticity": "9026de0f9aa8e359a73a3c54e59df9949d166f21bc06f90488380735947c03aa",
+    "patch_elasticity": "9f5eaf38b1f756ac8811b9126070a30b64f45ccd9ccb49025be6745b8294368c",
+    "analyze_layers": "4354f821391b50e7dffe147725bbc2057d1b8503726ea4179ff47519f76dd09f"
+  }
+}

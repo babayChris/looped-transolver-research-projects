@@ -1,0 +1,19 @@
+{
+  "git_base": "7c87d2130085984e0babb93f7248caa2b7f6ae94",
+  "sha256": {
+    "configs/direct_sharing.json": "cdefa38dd2d8db07bad3bc19e4c9fc019c97895f4c02a12b548a892ccb99d1b2",
+    "looped_transolver/__init__.py": "aec5b3b5eff43ea49cfc68f4fa8f6427aeada66f5c3cd69cc846343351993056",
+    "looped_transolver/direct_sharing.py": "d293be84286b42bdf7582a5e6abdd1067908007dad620bdd53cf60105b08bdc8",
+    "manifest.py": "3fd6c2d88d8fa7c4b84d211632145007bd1349eef84120015cc88d29dbbac54e",
+    "pyproject.toml": "f0fe3344b07c197e480f6ae187b03c2ca3bfec58c22fdee045c84def98cd64a5",
+    "run.sh": "e5800abc717429e0d7851d985a4fb204dedebe55791262c5aa7d8a7cfa115473",
+    "scripts/train_direct_sharing.py": "75e9d626de2808ea1cc27a63bac1369040d0f66896046c838971bc992c1f8ac8",
+    "seed0.yaml": "520a151f60675969223da3984ebf5e397230bd2314a560ec3633afe50c208a6b",
+    "seed1.yaml": "2c0aeec8fe105dfc9d4a8c67155f23ceca2b98130f39a8ed5cab87a7c66f8b20",
+    "seed2.yaml": "b158d9b5f11edd554411bb7aba82483d6eeb5bc4f583a73ca90f2a2894972483",
+    "third_party/Transolver_plus/LICENSE": "996b7ed7b544265d5759c96e1918588129d7a1c50024a80afc111c2324755e8c",
+    "third_party/Transolver_plus/Transolver_plus.py": "b5b73c2b1f21f06397bd53d800bb70627033920e5c95d4ecb2b0527cfc225a24",
+    "third_party/Transolver_plus/train_airplane.py": "d48d3f2d236e8edc4a135931e32ee0d34ca4ec29bf4b647e800c16aa95024399",
+    "uv.lock": "915c3d6fff8e9cc442da3dfd02cc4955759c9d3a4c8a7606a8069d1e8b1ea77b"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "model": [
+    "Qwen/Qwen3-4B-Base",
+    "906bfd4b4dc7f14ee4320094d8b41684abff8539"
+  ],
+  "source": {
+    "repo": "Qwen/Qwen3-4B-Base",
+    "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539",
+    "sha256": {
+      "config.json": "304b2545a258d35620f1d4bf46940c0471d9baa00715ff8e77f84c2fca5057c1",
+      "generation_config.json": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "3c04ed3ca964ea2f6b2b5faf0dc4d31aec1cb1e8b4bcf63f402d295046b422b5",
+      "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c",
+      "model-00001-of-00003.safetensors": "4c807e2503d68ae373d508689d00a41f4b33f33c2536da97ab81a20caddc1241",
+      "model-00002-of-00003.safetensors": "f4707585548b2fc75a6b1d732e8465c62040a8699903c32850781beeb9b27826",
+      "model-00003-of-00003.safetensors": "c7b1aa8fb672de2e00423c99876926022e50b18d4f0d140670788510a27f9965"
+    },
+    "safetensors": {
+      "parameters": {
+        "BF16": 4022468096
+      },
+      "total": 4022468096,
+      "totalFileSize": 8045014819
+    }
+  },
+  "frozen": {
+    "prompts.json": "7734b6677cd668b7a8c337534daea29ee3c6b137576f3407aebd8c2ac6402b46",
+    "pilot.json": "8b7ab7d4a3b3d238c429bf066e1c53bfa3d89b75f0f9563ff1a50891de6579fa",
+    "pde/frozen.json": "4b92e78c25662bda6b330fcee2f63b447daebe7c1d7b54c4a4a8fdf5e9387a72"
+  },
+  "script": "27f8a467a46a493610555e37623464285df0ef43ebfacc2a2340f05651a905ab",
+  "parameters": 4022468096,
+  "config": {
+    "num_hidden_layers": 36,
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "vocab_size": 151936,
+    "tie_word_embeddings": true
+  },
+  "setup_seconds": 5.521673625044059,
+  "device": "mps",
+  "weight_mps_bytes": 8112176384,
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "transformers": "4.54.1",
+  "precision": "bfloat16",
+  "attention": "causal SDPA, use_cache=False",
+  "label_ids": [
+    362,
+    425,
+    356,
+    422
+  ],
+  "scoring": "Direct logits at last unpadded position for A-D prefixed with one space.",
+  "rotations": "Columns 0..3 are aligned to original choices after each left-shift of the options. Average probabilities over all four shifts, including identity.",
+  "timing": "Synchronized elapsed time from batch packing to four logits per prompt on CPU.",
+  "pilot": {
+    "trials": [
+      {
+        "batch": 8,
+        "policy": "pad",
+        "max_abs_probability_diff": 0.031164260210839956,
+        "mismatches": 0,
+        "diff_by_prompt": [
+          0.0,
+          0.031164260210839956,
+          0.0,
+          0.002268775461767361,
+          0.00516163355773392,
+          0.025963623875488284,
+          0.019310751600310982,
+          0.0
+        ]
+      },
+      {
+        "batch": 8,
+        "policy": "exact",
+        "max_abs_probability_diff": 0.031164260210839956,
+        "mismatches": 0,
+        "diff_by_prompt": [
+          0.0,
+          0.031164260210839956,
+          0.0,
+          0.0,
+          0.00516163355773392,
+          0.025963623875488284,
+          0.019310751600310982,
+          0.0
+        ]
+      },
+      {
+        "batch": 4,
+        "policy": "exact",
+        "max_abs_probability_diff": 0.031164260210839956,
+        "mismatches": 0,
+        "diff_by_prompt": [
+          0.0,
+          0.031164260210839956,
+          0.0,
+          0.0,
+          0.0,
+          0.021132763336775995,
+          0.024198476164225047,
+          0.023051092399425793
+        ]
+      },
+      {
+        "batch": 1,
+        "policy": "exact",
+        "max_abs_probability_diff": 0.0,
+        "mismatches": 0,
+        "diff_by_prompt": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "selected": {
+      "batch": 1,
+      "policy": "exact",
+      "max_abs_probability_diff": 0.0,
+      "mismatches": 0,
+      "diff_by_prompt": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ids": [
+      "pilot-addition-000",
+      "pilot-addition-001",
+      "pilot-addition-002",
+      "pilot-addition-003",
+      "pilot-relations-000",
+      "pilot-relations-001",
+      "pilot-relations-002",
+      "pilot-relations-003"
+    ]
+  },
+  "trace_sha256": "ca2ac0be14eccef37647d4a7f481e180b675fcf5c5ee9bfdc8522a9a69aed620",
+  "tasks": {
+    "addition": {
+      "n": 256,
+      "lengths": {
+        "min": 36,
+        "max": 46
+      },
+      "rotations": [
+        {
+          "shift": 0,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 36.02216482948279,
+          "median_batch_seconds": 0.13488102098926902
+        },
+        {
+          "shift": 1,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 31.858430286403745,
+          "median_batch_seconds": 0.12232797898468561
+        },
+        {
+          "shift": 2,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 35.96606846025679,
+          "median_batch_seconds": 0.12779329149634577
+        },
+        {
+          "shift": 3,
+          "tokens": 10240,
+          "padded_tokens": 10240,
+          "batches": 256,
+          "seconds": 33.363491043506656,
+          "median_batch_seconds": 0.12422445853007957
+        }
+      ],
+      "accuracy": 0.6171875,
+      "loss": 0.9261961789329374,
+      "entropy": 0.9886020173423131,
+      "ensemble_accuracy": 0.71875,
+      "ensemble_loss": 0.8379701027286756,
+      "ensemble_entropy": 1.08802459342091
+    },
+    "relations": {
+      "n": 256,
+      "lengths": {
+        "min": 97,
+        "max": 97
+      },
+      "rotations": [
+        {
+          "shift": 0,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 48.381241037976,
+          "median_batch_seconds": 0.1855518955271691
+        },
+        {
+          "shift": 1,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 46.431054126354866,
+          "median_batch_seconds": 0.17938756197690964
+        },
+        {
+          "shift": 2,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 53.34422808146337,
+          "median_batch_seconds": 0.20216129149775952
+        },
+        {
+          "shift": 3,
+          "tokens": 24832,
+          "padded_tokens": 24832,
+          "batches": 256,
+          "seconds": 49.45853333955165,
+          "median_batch_seconds": 0.1871623755141627
+        }
+      ],
+      "accuracy": 0.31640625,
+      "loss": 1.3618465758607363,
+      "entropy": 1.3405560120490547,
+      "ensemble_accuracy": 0.328125,
+      "ensemble_loss": 1.3387685080805376,
+      "ensemble_entropy": 1.3669988659364247
+    },
+    "pooled": {
+      "n": 512,
+      "lengths": {
+        "min": 36,
+        "max": 97
+      },
+      "rotations": [
+        {
+          "shift": 0,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 84.40340586745879,
+          "median_batch_seconds": 0.17864431251655333
+        },
+        {
+          "shift": 1,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 78.28948441275861,
+          "median_batch_seconds": 0.17245339549845085
+        },
+        {
+          "shift": 2,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 89.31029654172016,
+          "median_batch_seconds": 0.19048399999155663
+        },
+        {
+          "shift": 3,
+          "tokens": 35072,
+          "padded_tokens": 35072,
+          "batches": 512,
+          "seconds": 82.8220243830583,
+          "median_batch_seconds": 0.17620616703061387
+        }
+      ],
+      "accuracy": 0.466796875,
+      "loss": 1.1440213773968368,
+      "entropy": 1.164579014695684,
+      "ensemble_accuracy": 0.5234375,
+      "ensemble_loss": 1.0883693054046066,
+      "ensemble_entropy": 1.2275117296786675
+    }
+  }
+}

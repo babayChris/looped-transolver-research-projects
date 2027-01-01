@@ -1,0 +1,39 @@
+{
+  "model": [
+    "tomg-group-umd/huginn-0125",
+    "bb6621b65e90b6a4b9b29ef88dc83866d450470c"
+  ],
+  "design": "38a5be832bd393239d1e972bd9f814c6ff2d2102a1614a448f29da775bba22f9",
+  "script": "3ff4ada9255f1af0bc2ee5e485f902ba15bbc077dace14de2735aef745311e9f",
+  "version": "2.15.0",
+  "transformers": "4.54.1",
+  "hardware": "macOS-27.2.1-arm64-arm-64bit",
+  "device": "mps",
+  "label_ids": [
+    394,
+    446,
+    417,
+    533
+  ],
+  "depths": [
+    4,
+    8,
+    12,
+    16,
+    32
+  ],
+  "fields": [
+    "s",
+    "u",
+    "d",
+    "unused_nan",
+    "c"
+  ],
+  "states": "carried across iterations",
+  "raw": "same initial state then input to last recurrent normalization",
+  "scoring": "logits for single-token continuations space A,B,C,D at last real prompt position",
+  "padding": "right padding excluded by causal attention and masked in state reductions",
+  "parameters": 3564976800,
+  "weight_mps_bytes": 7245660672,
+  "setup_seconds": 49.905846250010654
+}

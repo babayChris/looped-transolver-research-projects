@@ -1,0 +1,94 @@
+{
+  "trials": [
+    {
+      "batch": 8,
+      "policy": "pad",
+      "max_abs_probability_diff": 0.06150251923306582,
+      "mismatches": 2,
+      "diff_by_prompt": [
+        0.0,
+        0.0,
+        0.05234536800261835,
+        0.06150251923306582,
+        0.05363704829833982,
+        0.0,
+        0.05158234085726793,
+        0.0
+      ]
+    },
+    {
+      "batch": 8,
+      "policy": "exact",
+      "max_abs_probability_diff": 0.06150251923306582,
+      "mismatches": 2,
+      "diff_by_prompt": [
+        0.0038817426617873303,
+        0.028771856387012407,
+        0.05234536800261835,
+        0.06150251923306582,
+        0.05363704829833982,
+        0.0,
+        0.05158234085726793,
+        0.0
+      ]
+    },
+    {
+      "batch": 4,
+      "policy": "exact",
+      "max_abs_probability_diff": 0.06150251923306582,
+      "mismatches": 0,
+      "diff_by_prompt": [
+        0.0,
+        0.0,
+        0.05234536800261835,
+        0.06150251923306582,
+        0.0,
+        0.0,
+        0.0,
+        0.044171849917733264
+      ]
+    },
+    {
+      "batch": 1,
+      "policy": "exact",
+      "max_abs_probability_diff": 0.0,
+      "mismatches": 0,
+      "diff_by_prompt": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "selected": {
+    "batch": 1,
+    "policy": "exact",
+    "max_abs_probability_diff": 0.0,
+    "mismatches": 0,
+    "diff_by_prompt": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "ids": [
+    "pilot-addition-000",
+    "pilot-addition-001",
+    "pilot-addition-002",
+    "pilot-addition-003",
+    "pilot-relations-000",
+    "pilot-relations-001",
+    "pilot-relations-002",
+    "pilot-relations-003"
+  ]
+}

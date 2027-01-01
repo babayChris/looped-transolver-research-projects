@@ -1,0 +1,56 @@
+{
+  "tag": "elasticity500",
+  "dataset": "Native Elasticity",
+  "data": {
+    "Random_UnitCell_XY_10.npy": "29c615b7c8b0ef94252e4def4cd9999653b8759104619eb728b91a1cac5b665f",
+    "Random_UnitCell_sigma_10.npy": "eb8102b580001bab80ee99bfc33289f727491e1d8edab2a4a94abc37a348fa1a"
+  },
+  "splits": {
+    "fit": [
+      0,
+      1000
+    ],
+    "validation": [
+      1000,
+      1100
+    ],
+    "test": [
+      1800,
+      2000
+    ]
+  },
+  "model": {
+    "width": 128,
+    "heads": 8,
+    "slices": 64,
+    "mlp_ratio": 1,
+    "channels": 2
+  },
+  "blocks": [
+    8,
+    4,
+    2,
+    1
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "batch": 8,
+  "lr": 0.001,
+  "epochs": 500,
+  "val_iter": 10,
+  "draws": [
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "primary": "Two unique blocks vs eight, relative change in mean per-case relative L2 at final epoch. Additional comparisons four and one vs eight.",
+  "retention": "Upper paired 95% percentile bound on relative increase at most 2%, inherited from the repository parameter-reduction study. Report compression separately.",
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 20261225
+  }
+}

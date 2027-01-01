@@ -1,0 +1,19 @@
+[project]
+name = "direct-sharing-workload"
+version = "0.1.0"
+description = "cluster GPU workload for the direct weight-sharing comparison"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "torch==2.15.0",
+    "torchvision==0.29.2",
+    "timm==1.0.32",
+    "einops==0.8.2",
+    "numpy==2.5.5",
+    "tqdm==4.70.2",
+]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'darwin' and platform_machine == 'arm64' and python_version == '3.12'",
+]

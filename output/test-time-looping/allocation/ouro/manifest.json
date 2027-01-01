@@ -1,0 +1,74 @@
+{
+  "model": [
+    "ByteDance/Ouro-1.4B",
+    "574fa66cb8bf5abdc979642d01cf2b79b16bfab1"
+  ],
+  "design": "38a5be832bd393239d1e972bd9f814c6ff2d2102a1614a448f29da775bba22f9",
+  "script": "3ff4ada9255f1af0bc2ee5e485f902ba15bbc077dace14de2735aef745311e9f",
+  "version": "2.15.0",
+  "transformers": "4.54.1",
+  "hardware": "macOS-27.2.1-arm64-arm-64bit",
+  "device": "mps",
+  "label_ids": [
+    330,
+    389,
+    340,
+    422
+  ],
+  "depths": [
+    4,
+    8,
+    12,
+    16,
+    32
+  ],
+  "fields": [
+    "s",
+    "u",
+    "d",
+    "unused_nan",
+    "c"
+  ],
+  "states": "carried across iterations",
+  "raw": "same initial state then input to last recurrent normalization",
+  "scoring": "logits for single-token continuations space A,B,C,D at last real prompt position",
+  "padding": "right padding excluded by causal attention and masked in state reductions",
+  "parameters": 1434652673,
+  "weight_mps_bytes": 2869305856,
+  "setup_seconds": 3.9096535840071738,
+  "run_key": "944630236615989a7d294251db5d38d959693785f2188c1d2a3a24ab182d0710",
+  "pilot_sha256": "5262c5b4c9a8d1a4c7c898fc239849b9ab09b550ca8eabc63506c3fa7a6a2282",
+  "tasks": {
+    "addition": {
+      "prompts": 256,
+      "padded_tokens": 12032,
+      "seconds_by_component": [
+        440.726949416101,
+        2.963400952750817,
+        2.488026677048765
+      ],
+      "median_batch_seconds": 1.6969475834921468
+    },
+    "relations": {
+      "prompts": 256,
+      "padded_tokens": 25088,
+      "seconds_by_component": [
+        577.2949832045124,
+        2.9151547524961643,
+        3.204638201277703
+      ],
+      "median_batch_seconds": 2.2504827294906136
+    }
+  },
+  "seconds_fields": [
+    "forward_32_including_load_batch_and_final_readout",
+    "other_four_readouts",
+    "trace_reductions"
+  ],
+  "seconds": 1029.5931532041868,
+  "trace_sha256": "f81bfd9eccd4cda5d5c7977c64287de990a9ba52d6554b1c9d60961dbcc8e761",
+  "floor_hits": {
+    "states": 0,
+    "raw": 0
+  }
+}

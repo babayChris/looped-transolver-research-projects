@@ -1,0 +1,19 @@
+{
+  "protocol": "docs/test-time-looping/protocol.md#lt7",
+  "data_shape": [987, 101, 31, 20, 4],
+  "seeds": [0, 1, 2],
+  "width": 128,
+  "heads": 8,
+  "slices": 64,
+  "mlp_ratio": 2,
+  "reference_depth": 8,
+  "epochs": 500,
+  "batch_size": 8,
+  "lr": 0.001,
+  "eval_batch": 4,
+  "eval_seeds": [1001, 1002, 1003, 1004],
+  "bootstrap_reps": 5000,
+  "bootstrap_seed": 0,
+  "support_ratio": 1.5,
+  "published_reference": 0.0011
+}
