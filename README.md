@@ -8,7 +8,7 @@ A looped transformer applies the same block again and again, so you can make it 
 
 1. **Extra loops did not help.** Looped Transolvers trained with up to 8 loops never improved on average past their training depth, even on harder Darcy problems. This held for all 20 combinations of training recipe and test setting.
 2. **Small updates did not mean convergence.** The relative change per loop kept shrinking while the error grew, so it is a poor signal for when to stop.
-3. **Plain block sharing cost accuracy on elasticity.** Reusing two blocks four times removed 71% of the parameters and raised error from 1.69% to 2.51%. Other work finds that sharing can help when the input is fed back in on each pass.
+3. **Plain block sharing cost accuracy on elasticity.** Reusing two blocks four times removed 71% of the parameters and raised error from 1.69% to 2.51%. CONO [1] found the opposite on other PDEs, in a setup that feeds the input back in on each pass.
 4. **Stress information appears early.** In the unshared model, block 2 already encodes stress far from the hole, and later blocks refine it.
 
 These are small benchmarks with three training seeds per model. The findings apply to the setups below, not to looped PDE models in general.
